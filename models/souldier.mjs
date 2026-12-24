@@ -1,4 +1,4 @@
-// The Souldier. After Arthur's painting: a low bell of a helmet over an empty hollow, carved plates around it, pale ribs,
+// The Souldier. After Arthur's painting: a low bell of a helmet over an empty hollow, carved plates around it, worn armour,
 // a narrow waist, long thin horns, and a black sword held point down. There is no face. There is only dark.
 import { abs, at, ball, both, box, bumpy, carve, clamp, cos, drum, egg, hypot, limb, max, meet, melt, min, noise, part, piping, puff, ring, shell, sin, size, spots, tube, turn, turned } from './clay.mjs';
 
@@ -12,7 +12,6 @@ const hollow = melt(0.12, at(egg(0.24, 0.3, 0.19), 0.22, 1.02, 0), at(egg(0.17, 
 const plate = (x, y, z, lean, long, wide) => both(at(turn(box(0.045, long, wide, 0.022), lean, 0, -0.16), x, y, z));
 const collar = melt(0.012, both(tube([0.06, 1.24, 0.21, 0.05], [0.2, 1.17, 0.25, 0.052], [0.3, 1.0, 0.245, 0.05], [0.35, 0.8, 0.17, 0.042], [0.36, 0.62, 0.07, 0.036], [0.36, 0.55, 0.0, 0.032])), plate(0.27, 0.98, 0.35, -0.5, 0.23, 0.075), plate(0.24, 0.95, 0.49, -0.42, 0.21, 0.05));
 const runes = both(melt(0.004, ...[[1.13, 0.292], [1.05, 0.33], [0.97, 0.37], [0.89, 0.415], [0.81, 0.455]].flatMap(([y, z], i) => { const x = 0.325 - (1.0 - y) * 0.13 + (y > 1.05 ? -0.012 : 0), t = 0.0075, o = [[[-0.026, -0.03], [-0.026, 0.02], [0.026, 0.02], [0.026, -0.02]], [[-0.028, 0.02], [0.028, 0.02], [0.0, 0.02], [0.0, -0.03]], [[0.026, 0.026], [-0.026, 0.026], [-0.026, -0.024], [0.02, -0.024]]][i % 3]; return [tube(...o.map(([a, b]) => [x + 0.02 - b * 0.12, y + b - a * 0.42, z + a * 0.9 + b * 0.35, t]))]; })));
-const rib = (y0, w, r) => meet(0.012, piping(puff(trunk, 0.012), (x, y, z) => y - y0 - z * z * 1.15, r), (x, y, z) => max(abs(z) - w, 0.02 - x));
 const layers = (z0) => melt(0.012, ...[[0.0, 0.21, 0.0], [-0.13, 0.195, 0.035], [-0.26, 0.17, 0.045], [-0.38, 0.14, 0.035]].map(([dy, r, dz], i) => meet(0.012, shell(at(egg(r * 1.12, r * 0.92, r), 0, 1.0 + dy, z0 + dz), 0.02), (x, y) => 1.0 + dy - 0.03 - y)));
 const point = (...p) => tube(...p);
 
@@ -23,14 +22,13 @@ export const PIECES = {
     // Bands of old iron sweep from his shoulders to his waist
     part('armour', shade(IRON, PLUM), worn(meet(0.012, melt(0.006, ...[0.3, 0.385, 0.47].map((o, i) => both(piping(puff(trunk, 0.004), (x, y, z) => (z - (o * 0.55 + (y - 0.05) * (0.3 + i * 0.09))) * 0.55, 0.03)))), (x, y) => max(0.08 - y, y - 0.98, -x)), 0.005, 12)),
     part('armour', shade(IRON, PLUM), worn(collar, 0.004, 14)), part('gold', RUNE, runes, 0.009),
-    part('bone', BONE, melt(0.004, rib(0.335, 0.245, 0.02), rib(0.245, 0.215, 0.019), rib(0.16, 0.185, 0.018), rib(0.085, 0.15, 0.016)), 0.012),
-    // A broken cross over his heart
-    part('bone', '#9FB4BC', at(turn(melt(0.004, ...[0, 1, 2, 3].map((i) => turn(at(box(0.018, 0.052, 0.024, 0.008), 0, 0.074, 0), i * 1.571, 0, 0))), 0.785, 0, -0.1), 0.315, 0.445, 0), 0.01), part('glow', '#7A2A8E', at(turn(box(0.02, 0.024, 0.024, 0.006), 0.785, 0, -0.1), 0.318, 0.445, 0), 0.01),
+    // Overlapping plates down his front, worn pale along their lower edges
+    ...[[0.44, 0.27], [0.345, 0.25], [0.255, 0.225], [0.17, 0.195], [0.09, 0.165]].map(([y0, w], i) => { const low = (z) => y0 - 0.055 + z * z * 1.15, f = worn(meet(0.012, (x, y, z) => trunk(x, y, z) - 0.012 - 0.022 * clamp((y0 + 0.055 + z * z * 1.15 - y) / 0.11), (x, y, z) => max(low(z) - y, y - y0 - 0.06 - z * z * 1.15, abs(z) - w, 0.02 - x)), 0.005, 13); return part('armour', (x, y, z) => ['#7C7F92', IRON, clamp((y - low(z)) / 0.03 + noise(x * 14, y * 14, z * 14) * 0.7 - 0.1)], f, 0.011); }),
     part('armour', shade(BLACK, PLUM), both(worn(layers(0.67), 0.004, 12))),
     part('armour', shade(BLACK, '#5A4A78'), melt(0.03, both(point([0, 1.1, 0.72, 0.085], [-0.01, 1.32, 0.8, 0.062], [0, 1.56, 0.86, 0.032], [0.01, 1.78, 0.885, 0.004])), both(point([0, 1.0, 0.82, 0.05], [0, 1.16, 0.95, 0.034], [0, 1.31, 1.05, 0.004])), both(point([0, 0.86, 0.83, 0.045], [0, 0.96, 0.96, 0.028], [0, 1.06, 1.07, 0.004])))),
     part('armour', shade(BLACK, '#5A4A78'), both(point([-0.03, 1.1, 0.33, 0.085], [-0.03, 1.22, 0.4, 0.05], [-0.03, 1.34, 0.405, 0.036], [-0.035, 1.75, 0.385, 0.024], [-0.03, 2.12, 0.4, 0.003])), 0.014),
     // Waist: a plated belt, with a claw of bone at the front
-    part('armour', shade(IRON, PLUM), melt(0.01, at(size(ring(0.165, 0.045), 1, 1.1, 1.4), 0, -0.02, 0), at(size(ring(0.15, 0.03), 1, 1.1, 1.4), 0, 0.075, 0))), part('bone', BONE, melt(0.01, ...[-0.8, -0.35, 0.35, 0.8, 2.6, 3.7].map((a) => point([0.2, -0.02, 0, 0.022], [0.215, -0.02 + cos(a) * 0.05, sin(a) * 0.06, 0.017], [0.2, -0.02 + cos(a) * 0.1, sin(a) * 0.1, 0.004]))), 0.01),
+    part('armour', shade(IRON, PLUM), melt(0.01, at(size(ring(0.165, 0.045), 1, 1.1, 1.4), 0, -0.02, 0), at(size(ring(0.15, 0.03), 1, 1.1, 1.4), 0, 0.075, 0))), part('armour', shade(IRON, PLUM), melt(0.01, ...[-0.8, -0.35, 0.35, 0.8, 2.6, 3.7].map((a) => point([0.2, -0.02, 0, 0.022], [0.215, -0.02 + cos(a) * 0.05, sin(a) * 0.06, 0.017], [0.2, -0.02 + cos(a) * 0.1, sin(a) * 0.1, 0.004]))), 0.01),
   ], 0.017, [[-0.45, -0.25, -1.15], [0.55, 2.2, 1.15]], { ao: 0.3 }],
   helmet: [[
     part('armour', (x, y, z, g) => [IRON, '#6A4F86', clamp(y * 1.5 + noise(x * 9, y * 9, z * 9) * 0.3)], carve(worn(turned([-0.02, 0.262, 0.25], [0.04, 0.25, 0.24], [0.14, 0.22, 0.212], [0.24, 0.15, 0.145], [0.32, 0.075, 0.072], [0.4, 0.032, 0.032], [0.47, 0.026, 0.026]), 0.004, 11), 0.012, at(egg(0.235, 0.2, 0.222), 0.02, -0.06, 0))),
