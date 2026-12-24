@@ -59,5 +59,7 @@ export const PIECES = {
   ], 0.04, [[-2.15, -0.1, -2.15], [2.15, 3.2, 2.15]], { ao: 0.5 }],
   barrel: [[part('wood', (x, y, z) => [PALE, DARKWOOD, clamp(0.35 + noise(Math.floor(Math.atan2(z, x) * 2.4) * 3.1, 2, 2) * 0.4)], bumpy(turned([0, 0.25, 0.25], [0.35, 0.31, 0.31], [0.7, 0.25, 0.25]), (x, y, z) => { const u = Math.atan2(z, x) * 2.4, e = abs(u - Math.floor(u) - 0.5) * 2; return 0.018 * max(0, (e - 0.85) / 0.15); })), part('steel', '#6A6F78', melt(0.003, at(ring(0.283, 0.024), 0, 0.13, 0), at(ring(0.283, 0.024), 0, 0.57, 0)))], 0.018, [[-0.36, -0.04, -0.36], [0.36, 0.76, 0.36]]],
 };
+// Lighter ones, for the distance
+for (const [name, cell] of [['tree', 0.085], ['house', 0.11], ['bush', 0.07]]) { const [parts, , ...rest] = PIECES[name]; PIECES[`${name}Far`] = [parts.map((p) => ({ ...p, cell: p.cell ? cell * 0.8 : undefined })), cell, ...rest]; }
 function drum2(r) { return (x, y, z) => max(hypot(x, y) - r, abs(z) - 0.1); }
 function both2(...p) { return melt(0.004, ...p.map(([x, y, z]) => at(box(0.36, 0.035, 0.012, 0.008), x, y, z))); }

@@ -38,9 +38,9 @@ export async function makeTitle(canvas, { small = false } = {}) {
   const rock = [2.55, 0.35], clear = (x, z) => Math.hypot((x - rock[0]) / 1.5, z - rock[1]) > 1; put(scene, solid(K.crag), rock[0], rock[1], -0.35, height(...rock) + 0.02);
   grow(scene, P, land, roll, { tufts: 26000, flowers: 380, area: [24, 14], middle: [0, -0.6], size: 0.2, open: clear, beds: [[4.9, 0.2, 9, 0.8, 1.0], [-0.4, -1.5, 8, 0.8, 0.85], [-7.4, -1.4, 8, 0.9, 0.9], [0.1, 2.9, 4, 0.5, 0.6], [6.6, 1.6, 6, 0.7]] });
   const spread = (n, seed, z0, z1, wide, s) => { const d = dice(seed), o = []; while (o.length < n) { const z = z0 + (z1 - z0) * d(), x = (d() - 0.5) * wide; if (Math.abs(x - river(z)) > 2.4 && height(x, z) > -6 && z > COAST + 6) o.push([x, z, s * (0.8 + d() * 0.5)]); } return o; };
-  plant(scene, P.tree, STUFF, spread(small ? 26 : 44, 5, -11, -28, 62, 1.25), { ground: height, roll, sink: 0.1 }); plant(scene, P.bush, STUFF, spread(18, 8, -9, -22, 40, 1.3), { ground: height, roll });
-  for (const [x, z, a] of [[-1.6, -17, 0.3], [1.9, -19.5, -0.2], [4.4, -16.6, -0.5], [-0.2, -22, 0.4], [8.6, -20.5, -0.4], [3.6, -23.5, 0.1]]) put(scene, solid(P.house), x, z, a, height(x, z) - 0.15);
-  const mills = MILLS.map(([x, z, s], i) => { const m = put(scene, solid(K.mill), x, z, 0.25 - i * 0.2, height(x, z) - 0.1), sails = solid(K.sails); m.scale.setScalar(s); sails.position.set(0, 3.42, 1.15); m.add(sails); return sails; });
+  plant(scene, P.treeFar, STUFF, spread(small ? 26 : 44, 5, -11, -28, 62, 1.25), { ground: height, roll, sink: 0.1, shadow: false }); plant(scene, P.bushFar, STUFF, spread(18, 8, -9, -22, 40, 1.3), { ground: height, roll, shadow: false });
+  for (const [x, z, a] of [[-1.6, -17, 0.3], [1.9, -19.5, -0.2], [4.4, -16.6, -0.5], [-0.2, -22, 0.4], [8.6, -20.5, -0.4], [3.6, -23.5, 0.1]]) put(scene, solid(P.houseFar, STUFF, false), x, z, a, height(x, z) - 0.15);
+  const mills = MILLS.map(([x, z, s], i) => { const m = put(scene, solid(K.mill, STUFF, false), x, z, 0.25 - i * 0.2, height(x, z) - 0.1), sails = solid(K.sails, STUFF, false); m.scale.setScalar(s); sails.position.set(0, 3.42, 1.15); m.add(sails); return sails; });
   const dial = put(scene, solid(P.dial), -3.6, -11.5, 0.5, height(-3.6, -11.5) - 0.1); dial.scale.setScalar(0.8);
 
   const f = makeFox(F); put(scene, f.root, rock[0] - 0.2, rock[1], -2.1, height(...rock) + 0.93); f.root.scale.setScalar(1.36);
@@ -48,6 +48,9 @@ export async function makeTitle(canvas, { small = false } = {}) {
 
   const k = makeKing(K), light = halo(); scene.add(k.root); light.position.copy(k.sun.position); light.scale.setScalar(9); k.body.add(light); const lamp = new PointLight('#FFC860', 7, 6); lamp.position.set(0.5, -1.0, 0); k.body.add(lamp);
   const flock = [[-3.6, 1.0, -1.5, 0.62], [-4.9, 2.2, -4, 0.6], [3.9, 1.9, -2.5, 0.7], [5.4, 0.4, -4.5, 0.62], [2.9, -1.7, -3, 0.55], [6.6, 2.6, -7, 0.65]].slice(0, small ? 3 : 6).map(([x, y, z, s], i) => { const j = makeJackdaw(E); j.root.scale.setScalar(s * 1.25); j.at = new Vector3(x, y, z); j.i = i; j.spoon.visible = i % 2 === 0; scene.add(j.root); return j; });
+
+  // Nothing up there is near enough to cast a shadow on the hill
+  for (const m of [k.root, dial, ...flock.map((j) => j.root)]) m.traverse((q) => { q.castShadow = false; });
 
   // Petals on the wind
   const petal = made(new PlaneGeometry(0.13, 0.095, 6, 2), 'glow', '#ffffff'), pp = petal.attributes.position; for (let i = 0; i < pp.count; i++) { pp.setY(i, pp.getY(i) * (1 - (pp.getX(i) / 0.078) ** 2)); pp.setZ(i, -((pp.getX(i) * 7) ** 2) * 0.035); } petal.computeVertexNormals(); const N = small ? 40 : 90, petals = new InstancedMesh(petal, THIN, N), o = new Object3D(), seeds = Array.from({ length: N }, () => [roll(), roll(), roll(), roll()]), tones = ['#F6B8E6', '#E274D4', '#FFFFFF', '#FFD94A'].map((c) => new Color(c).multiplyScalar(0.4)); seeds.forEach((s, i) => petals.setColorAt(i, tones[i % 4])); petals.frustumCulled = false; scene.add(petals);
