@@ -3,7 +3,7 @@
 **Now:** Arthur approved the look and agreed this order on 24 December 2026:
 1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Arthur chose **Nimbler**, now `PLAN` in `sim/feel.js` and used everywhere.
 2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): 69 squares, 22 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
-3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Waiting for the numbers he likes, which go in `PLAN` in `sim/fight.js`.
+3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Arthur likes it at **Nimbler** as it stands, with damage numbers shown by default (24 December 2026).
 4. **Dungeons, bosses and where enemies stand,** once fighting feels good.
 
 This replaces the order in SPEC.md section 19.

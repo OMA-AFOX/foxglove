@@ -756,6 +756,27 @@ Plain files with no build step, like the other experiments, so it's published by
 
 ---
 
+### The bigger valley: stronger enemies and two more dungeons
+
+*Started 24 December 2026. Arthur wants more dungeons now the map is larger, each with the theme of its country. The details below are a proposal until he's agreed them.*
+
+| Order | Country | Dungeon | Theme | Ordinary enemies' health | Sword by then |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Meadow, orchards | The Great Hive | Honey and wax | 4 to 10 | Wooden, 7 a combo |
+| 2 | Lagoon | The Sunken Temple | Water and tides | 8 to 16 | Thorn, 11 |
+| 3 | Desert | **The Hourglass** | Sand, mirrors and time: turn the glass over and the rooms fill or empty with sand | 12 to 20 | Thorn, 11 |
+| 4 | Volcano | **The Kettle** | Fire, forges and steam: water on lava makes a path for a few seconds | 16 to 26 | **New: Emberthorn, 4 / 4 / 6, spin 9, 14 a combo.** Clinker reforges Thorn in Little Scorching |
+| 5 | Snowy mountains | The Windworks | Wind and ice | 20 to 32 | Emberthorn, 14 |
+| End | The clouds | Cloudnest | Night | 24 to 40 | Sunthorn, 18 |
+
+- With the right sword an ordinary enemy takes 3 to 6 hits everywhere. Coming early is allowed and hard. Going back is easy, which is the reward.
+- New countries get enemies of their own, not the same ones with more health.
+- Later bosses need their health raised to match. Sections 10 to 12 still have the old numbers.
+- If each dungeon returns a Golden Hour there are five, not three. That changes lines in sections 2 and 13 and in `world/people.js`.
+- Rough length: 5.5 to 6 hours, up from 3.5. Each new country with its dungeon is 50 to 60 minutes, and the wider map adds 20 to 30 of looking round. Nobody has timed any of it.
+
+---
+
 ## 19. Build order
 
 Each step ends with something that works and is published. [PROGRESS.md](PROGRESS.md) has the live checklist.

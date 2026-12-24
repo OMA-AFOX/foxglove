@@ -66,9 +66,9 @@ export const ROADS = [
 /** Bridges and jetties you can walk on: middle, turn (0 runs east), length, half width, heights at each end, arch */
 export const DECKS = [
   { kind: 'stone', x: 144.3, z: 144, turn: 0, long: 7.4, half: 1.5, y: [2.62, 2.62], arch: 0.55 }, { kind: 'wood', x: 154.7, z: 177.5, turn: 0, long: 6.4, half: 0.95, y: [1.85, 1.85], arch: 0.35 }, { kind: 'wood', x: 145.6, z: 193.2, turn: Math.PI / 2, long: 6.4, half: 0.95, y: [1.35, 1.35], arch: 0.35 }, { kind: 'wood', x: 142.9, z: 85.4, turn: 0, long: 6.6, half: 0.95, y: [4.3, 4.3], arch: 0.35 },
-  { kind: 'draw', x: 64.1, z: 146.5, turn: 0, long: 7.6, half: 1.3, y: [1.98, 2.18], arch: 0 }, { kind: 'rope', x: 146.6, z: 47.2, turn: 0, long: 9.6, half: 0.8, y: [11.75, 11.8], arch: -0.45 }, { kind: 'rope', x: 148.8, z: 38, turn: 0, long: 9.6, half: 0.8, y: [11.85, 11.95], arch: -0.45 },
+  { kind: 'draw', x: 64.1, z: 146.5, turn: 0, long: 7.6, half: 1.3, y: [1.98, 2.18], arch: 0 }, { kind: 'rope', x: 146.6, z: 47.2, turn: 0, long: 9.6, half: 0.8, y: [11.75, 11.8], arch: -0.45 }, { kind: 'rope', x: 148.8, z: 38, turn: 0, long: 9.6, half: 0.8, y: [13.05, 13.05], arch: -0.45 },
   { kind: 'jetty', x: 108.5, z: 214, turn: Math.PI / 2, long: 10, half: 1.3, y: [0.95, 0.95], arch: 0 }, { kind: 'jetty', x: 116.5, z: 213.5, turn: Math.PI / 2, long: 8, half: 1.1, y: [0.95, 0.95], arch: 0 }, { kind: 'jetty', x: 78.5, z: 214.5, turn: Math.PI / 2, long: 7, half: 0.9, y: [0.85, 0.85], arch: 0 },
-  { kind: 'plank', x: 175.5, z: 204.6, turn: 0.1, long: 7, half: 0.55, y: [0.72, 0.72], arch: 0 }, { kind: 'plank', x: 206.5, z: 171.5, turn: 0.3, long: 5.5, half: 0.55, y: [1.25, 1.25], arch: 0 },
+  { kind: 'plank', x: 175.5, z: 204.6, turn: 0.1, long: 7, half: 0.55, y: [0.72, 0.72], arch: 0 }, { kind: 'plank', x: 206.5, z: 171.5, turn: 0.3, long: 5.5, half: 0.55, y: [1.12, 1.12], arch: 0 },
   { kind: 'plank', x: 28.4, z: 155.4, turn: 0, long: 12, half: 0.85, y: [0.62, 0.62], arch: 0 }, { kind: 'plank', x: 23.2, z: 151, turn: Math.PI / 2, long: 8, half: 0.85, y: [0.62, 0.62], arch: 0 },
   { kind: 'none', x: 23.2, z: 145.1, turn: 0, long: 4, half: 1.9, y: [0.63, 0.63], arch: 0 }, { kind: 'none', x: 20.4, z: 155.4, turn: 0, long: 4, half: 1.9, y: [0.63, 0.63], arch: 0 },
 ];

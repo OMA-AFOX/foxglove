@@ -51,6 +51,9 @@ for (const [kind, x, z, a, b] of P.PATCHES) blob(x, z, a, b, 1.3, (k, d) => { co
 
 for (const [x, z, a, b] of P.LEVEL) { const y = high[Math.floor(z / CELL) * W + Math.floor(x / CELL)]; for (let k = 0; k < N; k++) { const d = max(abs(X(k) - x) - a, abs(Z(k) - z) - b); if (d < 1.6) high[k] = mix(y, high[k], smooth(0, 1.6, d)); } }
 
+// ---- The ground comes up, or down, to meet the end of every bridge and jetty, so he can walk on and off
+for (const d of P.DECKS) for (const e of [-1, 1]) { const c = Math.cos(d.turn) * e, n = Math.sin(d.turn) * e, ex = d.x + c * d.long / 2, ez = d.z + n * d.long / 2, y = d.y[e > 0 ? 1 : 0] - 0.06, far = Math.floor((ez + n * 2.2) / CELL) * W + Math.floor((ex + c * 2.2) / CELL); if (water[far] > high[far] || abs(high[far] - y) > 2) continue; for (let k = 0; k < N; k++) { const dx = X(k) - ex, dz = Z(k) - ez, u = dx * c + dz * n, v = abs(dz * c - dx * n); if (u < -0.5 || u > 3.4 || v > d.half + 1.8) continue; high[k] = mix(high[k], y, smooth(3.4, 0.5, u) * smooth(d.half + 1.8, d.half + 0.3, v)); } }
+
 // ---- What it's all made of
 const rgb = (h) => [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }), PAL = Object.fromEntries(Object.entries(P.GRASS).map(([k, v]) => [k, v.map(rgb)])), look = (i, j) => PAL[P.LOOKS[P.COLS[clamp(i, 0, P.COLS.length - 1)] + (clamp(j, 0, 6) + 1)] ?? 'meadow'];
 const TURF = Object.fromEntries(Object.entries(P.TURF).map(([k, v]) => [k, v.map(rgb)])), surf = new Uint8Array(N * 4), w2 = W / 2, h2 = H / 2, tint = new Uint8Array(w2 * h2 * 4), steep = new Float32Array(N);

@@ -9,7 +9,7 @@ import { playFight, quietFight, wakeFight } from '../sound/fight.js';
 const $ = (id) => document.getElementById(id), canvas = $('stage'), still = new URLSearchParams(location.search).has('still'), KEEP = 'foxglove-fight', STARTS = { LIGHT, FIRST, HEAVY }, small = Math.min(innerWidth, innerHeight) < 600;
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) ?? {}; } catch { return {}; } }, kept = still ? {} : read(KEEP), feel = { ...PLAN }, move = { ...MOVE.PLAN }, all = Object.entries(SLIDERS).flatMap(([group, set]) => Object.entries(set).map(([k, v]) => [k, v, group]));
 const take = (to, from, list) => { for (const [k, [, lo, hi]] of list) if (typeof from?.[k] === 'number') to[k] = Math.min(hi, Math.max(lo, from[k])); }; take(feel, kept.feel, all); if (!still) take(move, read('foxglove-feel').feel, Object.values(MOVE.SLIDERS).flatMap(Object.entries));
-let g, view, land, place, show, sky, before, quiet = !!kept.quiet, numbers = !!kept.numbers, over = 0, last, clock = 3, best = kept.best ?? 0;
+let g, view, land, place, show, sky, before, quiet = !!kept.quiet, numbers = kept.numbers ?? true, over = 0, last, clock = 3, best = kept.best ?? 0;
 const save = () => { if (still) return; try { localStorage.setItem(KEEP, JSON.stringify({ feel, quiet, numbers, best, sword: g?.sword, immortal: g?.immortal })); } catch { /* it just won't be remembered */ } };
 const input = makeInput(canvas, { stick: $('stick'), tap: 'sword', onFirst: () => { wake(); wakeFight(); } });
 
