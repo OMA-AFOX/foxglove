@@ -1,0 +1,149 @@
+// Fighting: the sword, the tail and its four coats, and the first enemies. Plays on top of sim/walk.js, with no drawing.
+import { SLICE, body, walk, wrap } from './walk.js';
+export { SLICE };
+
+export const FIRST = { quick: 1, reach: 1.7, lunge: 0.35, freeze: 0.05, knock: 1, shake: 1, hold: 0.7, tail: 2.2, pace: 1, warn: 1, health: 1, together: 2, hurt: 1 };
+export const LIGHT = { ...FIRST, quick: 1.3, reach: 1.85, lunge: 0.5, freeze: 0.045, hold: 0.5, tail: 2.4, pace: 1.12, warn: 0.95 };
+export const HEAVY = { ...FIRST, quick: 0.8, lunge: 0.28, freeze: 0.09, knock: 1.5, shake: 1.7, hold: 0.9, pace: 0.9, warn: 1.1 };
+export const PLAN = LIGHT;
+export const SLIDERS = {
+  Sword: { quick: ['Swing speed', 0.5, 2, 0.05, '×'], reach: ['Reach', 1.1, 3, 0.05, 'm'], lunge: ['Step forward', 0, 1.2, 0.05, 'm'], hold: ['Charge for a spin', 0.2, 1.4, 0.05, 's'] },
+  'Every hit': { freeze: ['Freeze', 0, 0.16, 0.005, 's'], knock: ['Knock back', 0, 3, 0.1, '×'], shake: ['Shake', 0, 3, 0.1, '×'] },
+  Tail: { tail: ['Reach', 1.2, 4, 0.1, 'm'] },
+  Enemies: { pace: ['Speed', 0.4, 2, 0.05, '×'], warn: ['Warning before a hit', 0.4, 2, 0.05, '×'], health: ['Health', 0.5, 3, 0.25, '×'], together: ['Attack at once', 1, 6, 1, ''], hurt: ['How much they hurt', 0, 3, 0.5, '×'] },
+};
+/** Damage for the three swings and the spin */
+export const SWORDS = { wooden: [2, 2, 3, 4], thorn: [3, 3, 5, 7], sunthorn: [5, 5, 8, 12] };
+const TIMES = [0.28, 0.28, 0.42], LANDS = 0.1, ARC = 0.96, FULL = 8;
+export const COATS = { fire: { swishes: 6, lasts: 25 }, water: { swishes: 6, lasts: 60 }, honey: { swishes: 5, lasts: 1e9 }, spark: { swishes: 4, lasts: 40 } };
+export const FOES = {
+  jackdaw: { hp: 4, hits: 1, speed: 3.4, warn: 0.5, dash: 1.5, reach: 0.95, from: 1.75, rest: 0.75, r: 0.27, light: 1, turn: 12 },
+  guard: { hp: 10, hits: 2, speed: 2.4, warn: 0.6, dash: 1.25, reach: 1.25, from: 1.75, rest: 1.0, r: 0.4, light: 0.45, turn: 2.7 },
+  rattler: { hp: 6, hits: 1, speed: 2.6, warn: 0.6, dash: 0.6, reach: 1.4, from: 1.55, rest: 0.85, r: 0.34, light: 0.8, turn: 7 },
+  dummy: { hp: 1e9, hits: 0, speed: 0, warn: 9, dash: 0, reach: 0, from: 0, rest: 1, r: 0.32, light: 0, turn: 0 },
+};
+export const WAVES = [['jackdaw', 'jackdaw'], ['jackdaw', 'jackdaw', 'jackdaw', 'jackdaw'], ['guard', 'jackdaw', 'jackdaw'], ['rattler', 'rattler', 'rattler'], ['guard', 'guard', 'rattler', 'rattler', 'jackdaw', 'jackdaw']];
+export const CELL = 0.5;
+
+/** yard: { x, z, wide, deep, dry(x, z), springs: [[coat, x, z, reach]] } is where it happens */
+export function begin(place, yard, at) {
+  const W = Math.round(yard.wide / CELL), H = Math.round(yard.deep / CELL), s = body({ ...at, y: place.top(at.x, at.z) }); s.safe = [s.x, s.z, s.y];
+  const g = { place, yard, s, W, H, dry: new Uint8Array(W * H), fire: new Float32Array(W * H), ash: new Float32Array(W * H), honey: new Float32Array(W * H), wet: new Float32Array(W * H), foes: [], hearts: [], sheep: [], news: [], hp: FULL, safe: 0, coat: null, act: null, combo: 0, since: 9, queue: null, asked: 0, charge: 0, ready: false, still: 0, kx: 0, kz: 0, out: 0, tick: 0, seed: 91, id: 1, wave: null, sword: 'wooden', immortal: false, dodged: 0, time: 0 };
+  for (let k = 0; k < W * H; k++) { const [x, z] = spot(g, k); g.dry[k] = yard.dry(x, z) && place.wet(x, z, place.land.height(x, z)) < -0.1 ? 1 : 0; } return g;
+}
+export const spot = (g, k) => [g.yard.x - g.yard.wide / 2 + ((k % g.W) + 0.5) * CELL, g.yard.z - g.yard.deep / 2 + (Math.floor(k / g.W) + 0.5) * CELL];
+const cell = (g, x, z) => { const i = Math.floor((x - g.yard.x + g.yard.wide / 2) / CELL), j = Math.floor((z - g.yard.z + g.yard.deep / 2) / CELL); return i < 0 || j < 0 || i >= g.W || j >= g.H ? -1 : j * g.W + i; };
+const chance = (g) => (g.seed = (g.seed * 16807) % 2147483647) / 2147483647, angle = (a, b) => Math.atan2(b.z - a.z, b.x - a.x), apart = (a, b) => Math.hypot(b.x - a.x, b.z - a.z), alive = (f) => f.st !== 'dead';
+
+export function bring(g, k, x, z) {
+  if (x === undefined) for (let i = 0; i < 60; i++) { const a = chance(g) * 6.283, d = 5.5 + chance(g) * 3.5; x = g.s.x + Math.cos(a) * d; z = g.s.z + Math.sin(a) * d; if (inside(g, x, z) && open(g, x, z)) break; if (i > 40) { x = g.yard.x + (chance(g) - 0.5) * 8; z = g.yard.z + (chance(g) - 0.5) * 6; } }
+  const f = { id: g.id++, k, x, z, y: g.place.top(x, z), vx: 0, vz: 0, face: angle({ x, z }, g.s), hp: FOES[k].hp, most: FOES[k].hp, st: 'arrive', t: 0, burn: 0, tick: 0, lid: k === 'guard', wait: chance(g) * 0.8, side: chance(g) < 0.5 ? 1 : -1, pace: 0, ran: 0, wetAt: -9 }; f.safe = [x, z, f.y]; g.foes.push(f); g.news.push(['arrive', x, f.y, z, k]); return f;
+}
+const inside = (g, x, z, m = 1.5) => Math.abs(x - g.yard.x) < g.yard.wide / 2 - m && Math.abs(z - g.yard.z) < g.yard.deep / 2 - m;
+const open = (g, x, z) => { const y = g.place.land.height(x, z), p = { x, z, y, up: false }; if (g.place.shut(x, z, y) > -0.1 || g.place.wet(x, z, y) > -0.05) return false; g.place.bump(p); return Math.hypot(p.x - x, p.z - z) < 0.02; };
+export const refill = (g) => { g.hp = FULL; }, clear = (g) => { g.foes.length = 0; g.hearts.length = 0; g.wave = null; };
+export function waves(g) { clear(g); refill(g); g.wave = { n: 0, rest: 1.2, start: g.time, best: g.wave?.best }; }
+
+/**
+ * One slice of time. push is the stick; hits is what's just been pressed: { sword, tail, roll }; holding is true while the
+ * sword button is down; aim is a direction to face when attacking, if there's a mouse.
+ */
+export function step(g, push, hits, holding, aim, move, feel) {
+  const dt = SLICE, s = g.s; g.time += dt; if (hits.sword) { g.asked = 0.15; g.queue = 'sword'; } else if (hits.tail) { g.asked = 0.15; g.queue = 'tail'; } if (hits.roll) g.rollAsked = 0.15;
+  if (g.still > 0) { g.still -= dt; return; }
+  g.asked = Math.max(0, g.asked - dt); g.safe = Math.max(0, g.safe - dt); g.since += dt; if (g.coat && (g.coat.left -= dt) <= 0) shed(g);
+  if (g.out > 0) { g.out -= dt; walk(s, { x: 0, z: 0 }, false, move, g.place); if (g.out <= 0) { g.hp = FULL; g.safe = 2; g.news.push(['up', s.x, s.y, s.z]); if (g.wave) { g.foes.length = 0; g.wave.rest = 1; g.wave.again = true; } } world(g, dt, feel); return; }
+
+  // ---- What he's doing
+  const speed = feel.quick; if (g.act) { const a = g.act; a.t += dt * speed; if (a.kind === 'sword' || a.kind === 'spin') { if (!a.done && a.t >= LANDS) { a.done = true; swing(g, a, feel); } } else if (!a.done && a.t >= 0.12) { a.done = true; swish(g, feel); } if (a.t >= a.long) { g.act = null; g.since = 0; } }
+  const busy = g.act && g.act.t < g.act.long * 0.72;
+  if (g.asked > 0 && !busy && !s.rolling && !s.up) { const kind = g.queue; g.asked = 0; turnTo(g, push, aim, kind === 'tail' ? feel.tail : feel.reach); if (kind === 'sword') { const n = g.act?.kind === 'sword' || (g.since < 0.28 && g.last === 'sword') ? (g.combo + 1) % 3 : 0; g.combo = n; g.act = { kind: 'sword', n, t: 0, long: TIMES[n] }; g.news.push(['swing', s.x, s.y, s.z, n]); g.charge = 0; g.ready = false; } else { g.act = { kind: 'tail', t: 0, long: 0.36 }; g.news.push(['swish', s.x, s.y, s.z, g.coat?.kind]); } g.last = kind; }
+  // Holding the button charges a spin
+  if (holding && !s.rolling && !g.act) { const was = g.ready; g.charge += dt; g.ready = g.charge >= feel.hold; if (g.ready && !was) g.news.push(['ready', s.x, s.y, s.z]); } else if (!holding) { if (g.ready && !g.act && !s.rolling) { g.act = { kind: 'spin', t: 0, long: 0.5 }; g.news.push(['spin', s.x, s.y, s.z]); } g.charge = 0; g.ready = false; }
+  // Moving. He plants his feet to swing, steps in, and can always roll out of it
+  let p = push; const face = s.face, roll = g.rollAsked > 0; g.rollAsked = Math.max(0, (g.rollAsked ?? 0) - dt); if (g.act) p = { x: push.x * (g.act.kind === 'spin' ? 0.55 : 0.18), z: push.z * (g.act.kind === 'spin' ? 0.55 : 0.18) }; else if (g.charge > 0.18) p = { x: push.x * 0.6, z: push.z * 0.6 };
+  const k = cell(g, s.x, s.z); if (k >= 0 && g.honey[k] > 0 && g.coat?.kind !== 'honey' && !s.rolling) p = { x: p.x * 0.5, z: p.z * 0.5 };
+  const before = !!s.rolling; if (roll && !g.out) { g.rollAsked = 0; } walk(s, p, roll, move, g.place); if (s.rolling && !before) { g.act = null; g.charge = 0; g.ready = false; g.rolledAt = g.time; } if ((g.act || g.charge > 0.18) && !s.rolling) s.face = g.act ? face : s.face;
+  if (g.act?.kind === 'sword' && g.act.t < 0.11 && !s.rolling) { const v = (feel.lunge * (g.act.n === 2 ? 1.5 : 1)) / (0.11 / speed); slide(g, s, Math.cos(face) * v * dt, Math.sin(face) * v * dt); }
+  if (Math.abs(g.kx) + Math.abs(g.kz) > 0.05) { slide(g, s, g.kx * dt, g.kz * dt); const q = Math.exp(-9 * dt); g.kx *= q; g.kz *= q; }
+  if (g.yard.fence !== false) { s.x = Math.max(g.yard.x - g.yard.wide / 2 + 0.6, Math.min(g.yard.x + g.yard.wide / 2 - 0.6, s.x)); s.z = Math.max(g.yard.z - g.yard.deep / 2 + 0.6, Math.min(g.yard.z + g.yard.deep / 2 - 0.6, s.z)); }
+  if (k >= 0 && g.fire[k] > 0 && g.coat?.kind !== 'fire' && !s.rolling) hurt(g, 1, s.x - s.vx, s.z - s.vz, feel, true); if (g.coat && g.place.wet(s.x, s.z, s.y) > 0.05) { if (g.coat.kind === 'fire') { g.news.push(['fizz', s.x, s.y, s.z]); shed(g); } else if (g.coat.kind === 'honey') shed(g); else if (g.coat.kind === 'spark') { shed(g); hurt(g, 1, s.x, s.z + 1, feel, true); g.news.push(['zap', s.x, s.y, s.z]); } }
+  world(g, dt, feel);
+}
+const slide = (g, s, x, z) => { s.x += x; s.z += z; g.place.bump(s); }, shed = (g) => { g.coat = null; g.news.push(['shed', g.s.x, g.s.y, g.s.z]); };
+
+/** Faces the pointer, or the way he's pushed, with a gentle pull towards the nearest enemy */
+function turnTo(g, push, aim, reach) { const s = g.s; if (aim !== undefined && aim !== null) s.face = aim; else if (Math.hypot(push.x, push.z) > 0.2) s.face = Math.atan2(push.z, push.x); let best, d0 = reach + 1.1; for (const f of g.foes) { if (!alive(f)) continue; const d = apart(s, f), off = Math.abs(wrap(angle(s, f) - s.face)); if (d < d0 && off < (aim === undefined || aim === null ? 0.95 : 0.44)) { d0 = d; best = f; } } if (best) { const off = wrap(angle(s, best) - s.face), most = aim === undefined || aim === null ? 0.8 : 0.44; s.face = wrap(s.face + Math.max(-most, Math.min(most, off))); } }
+
+function swing(g, a, feel) {
+  const s = g.s, spin = a.kind === 'spin', reach = spin ? feel.reach * 1.35 : feel.reach, end = spin || a.n === 2, dmg = SWORDS[g.sword][spin ? 3 : a.n]; let any = false, clang = false;
+  for (const f of g.foes) { if (!alive(f) || f.st === 'arrive' && f.t < 0.2) continue; const d = apart(s, f) - FOES[f.k].r; if (d > reach || (!spin && d > 0.15 && Math.abs(wrap(angle(s, f) - s.face)) > ARC) || Math.abs(f.y - s.y) > 1) continue; if (strike(g, f, dmg, { x: s.x, z: s.z, end, feel })) any = true; else clang = true; }
+  // Long grass falls to a sword too
+  each(g, s.x, s.z, reach, (k, off) => { if ((spin || Math.abs(wrap(off - s.face)) < ARC) && g.dry[k] && !g.ash[k] && !g.fire[k]) { g.ash[k] = 14; const [x, z] = spot(g, k); g.news.push(['cut', x, s.y, z]); if (chance(g) < 0.012) g.hearts.push({ x, z, y: s.y, t: 0 }); } });
+  if (any || clang) { g.still = feel.freeze * (end && any ? 1.8 : 1); g.news.push([clang && !any ? 'clang' : 'freeze', s.x, s.y, s.z, end]); if (clang && !any) { g.kx = -Math.cos(s.face) * 4; g.kz = -Math.sin(s.face) * 4; } }
+}
+const each = (g, x, z, reach, fn) => { const n = Math.ceil(reach / CELL); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const k = cell(g, x + i * CELL, z + j * CELL); if (k < 0) continue; const [a, b] = spot(g, k), d = Math.hypot(a - x, b - z); if (d <= reach) fn(k, Math.atan2(b - z, a - x), d); } };
+
+/** Gives true if it got through */
+export function strike(g, f, dmg, { x, z, end = false, through = false, feel, soft = false }) {
+  const F = FOES[f.k], from = Math.atan2(z - f.z, x - f.x), front = Math.cos(wrap(from - f.face)) > 0.3; if (f.st === 'pile') { f.st = 'dead'; f.t = 0; g.news.push(['gone', f.x, f.y, f.z, f.k]); reward(g, f); return true; }
+  const push = feel.knock * F.light * (end ? 9 : 5.5); if (f.lid && front && !through && !['stuck', 'stun', 'slip', 'open'].includes(f.st)) { f.vx -= Math.cos(from) * push * 0.6; f.vz -= Math.sin(from) * push * 0.6; g.news.push(['block', f.x + Math.cos(from) * 0.5, f.y + 0.7, f.z + Math.sin(from) * 0.5, f.id]); if (end) { f.st = 'open'; f.t = 0; f.token = false; g.news.push(['open', f.x, f.y, f.z, f.k]); } return false; }
+  if (f.st === 'slip' || f.st === 'open') dmg = Math.ceil(dmg * 1.5); f.hp -= dmg / feel.health; f.hit = g.time; g.news.push(['hit', f.x, f.y + 0.6, f.z, f.k, dmg, f.id, end]); if (!soft) { f.vx -= Math.cos(from) * push; f.vz -= Math.sin(from) * push; }
+  if (f.k === 'dummy') { f.hp = f.most; return true; } if (f.hp <= 0) { f.token = false; if (f.k === 'rattler') { f.st = 'pile'; f.t = 0; f.burn = 0; g.news.push(['pile', f.x, f.y, f.z, f.k]); } else { f.st = 'dead'; f.t = 0; g.news.push(['gone', f.x, f.y, f.z, f.k]); reward(g, f); } }
+  else if (!soft && !['stuck', 'stun', 'slip'].includes(f.st) && (f.k !== 'guard' || end || !front)) { f.st = 'hurt'; f.t = 0; f.token = false; } return true;
+}
+const reward = (g, f) => { if (chance(g) < (f.k === 'guard' ? 0.7 : 0.28) && g.hp < FULL) g.hearts.push({ x: f.x, z: f.z, y: f.y, t: 0 }); };
+
+// ---- The tail
+export function dip(g) { const s = g.s; let best, d0 = 99; const look = (kind, x, z, r) => { const d = Math.hypot(x - s.x, z - s.z); if (d < r && d < d0) { d0 = d; best = kind; } }; for (const [k, x, z, r] of g.yard.springs) look(k, x, z, r); for (const q of g.sheep) look('spark', q.x, q.z, 1.5); each(g, s.x, s.z, 1, (k, a, d) => { if (g.fire[k] > 0 && d < d0) { d0 = d; best = 'fire'; } }); if (!best) for (let i = 0; i < 10; i++) { const x = s.x + Math.cos(i * 0.628) * 0.95, z = s.z + Math.sin(i * 0.628) * 0.95; if (g.place.land.level(x, z) > g.place.land.height(x, z) + 0.06) return 'water'; } return best; }
+function swish(g, feel) {
+  const s = g.s, from = dip(g); if (from && (g.coat?.kind !== from || g.coat.n < COATS[from].swishes)) { const fresh = g.coat?.kind !== from; g.coat = { kind: from, n: COATS[from].swishes, left: COATS[from].lasts }; g.news.push(['dip', s.x, s.y, s.z, from]); if (fresh) return; }
+  const c = g.coat?.kind, reach = feel.tail; let any = false; if (c) { each(g, s.x, s.z, reach, (k, off, d) => { if (d > 0.5 && Math.abs(wrap(off - s.face)) < 1.22) paint(g, k, c); }); if (--g.coat.n <= 0) shed(g); }
+  for (const f of g.foes) { if (!alive(f) || apart(s, f) - FOES[f.k].r > reach || Math.abs(wrap(angle(s, f) - s.face)) > 1.22) continue; if (c) { const got = strike(g, f, 1, { x: s.x, z: s.z, feel, through: c === 'spark' }); any ||= got; if (got || c === 'honey' || c === 'fire') coat(g, f, c, feel); } else { const a = angle(s, f), v = 8 * FOES[f.k].light * feel.knock; f.vx += Math.cos(a) * v; f.vz += Math.sin(a) * v; if (!['stuck', 'stun', 'slip', 'pile'].includes(f.st) && f.k === 'jackdaw') { f.st = 'hurt'; f.t = 0; f.token = false; } g.news.push(['shove', f.x, f.y + 0.4, f.z]); } }
+  if (any) g.still = feel.freeze * 0.8;
+}
+function paint(g, k, c) { if (c === 'fire') light(g, k); else if (c === 'water') { g.wet[k] = 12; g.honey[k] = 0; if (g.fire[k]) { g.fire[k] = 0; const [x, z] = spot(g, k); g.news.push(['steam', x, g.s.y, z]); } } else if (c === 'honey') { g.honey[k] = 12; g.fire[k] = 0; } }
+export function light(g, k) { if (g.dry[k] && !g.ash[k] && !g.wet[k] && !g.fire[k] && !g.honey[k]) { g.fire[k] = 1.7; const [x, z] = spot(g, k); g.news.push(['light', x, g.place.land.height(x, z), z]); return true; } return false; }
+export function coat(g, f, c, feel) {
+  if (!alive(f) || f.st === 'pile') return; if (c === 'fire') { if (f.k !== 'dummy' || true) { f.burn = 3; f.tick = 0.5; f.hot = 0; if (f.k === 'jackdaw') { f.st = 'panic'; f.t = 0; f.token = false; } g.news.push(['alight', f.x, f.y, f.z, f.id]); } }
+  else if (c === 'water') { f.burn = 0; f.wetAt = g.time; } else if (c === 'honey') { f.st = 'stuck'; f.t = 0; f.token = false; f.vx = f.vz = 0; g.news.push(['glued', f.x, f.y, f.z, f.id]); }
+  else if (c === 'spark') { const wet = (q) => g.time - q.wetAt < 8 || g.wet[cell(g, q.x, q.z)] > 0, hitBy = new Set([f]); let from = f; stun(g, f, wet(f) ? 3 : 0, feel); for (let i = 0; i < (wet(f) ? 6 : 2); i++) { let next, d0 = 4.2; for (const q of g.foes) { if (!alive(q) || q.st === 'pile' || hitBy.has(q)) continue; const d = apart(from, q); if (d < d0) { d0 = d; next = q; } } if (!next) break; hitBy.add(next); g.news.push(['bolt', from.x, from.y + 0.7, from.z, next.x, next.y + 0.7, next.z]); stun(g, next, wet(next) ? 6 : 3, feel); from = next; } }
+}
+function stun(g, f, dmg, feel) { if (dmg) strike(g, f, dmg, { x: g.s.x, z: g.s.z, through: true, feel, soft: true }); if (alive(f) && f.st !== 'pile') { f.st = 'stun'; f.t = 0; f.token = false; g.news.push(['zap', f.x, f.y, f.z, f.id]); } }
+
+export function hurt(g, n, x, z, feel, always) {
+  const s = g.s; if (g.safe > 0 || g.out > 0) return false; if (s.rolling && !always) { if (g.time - g.dodged > 0.5) { g.dodged = g.time; g.news.push(['dodge', s.x, s.y, s.z]); } return false; } const lose = Math.round(n * feel.hurt); g.safe = 0.9; g.act = null; g.charge = 0; g.ready = false; const a = Math.atan2(s.z - z, s.x - x); g.kx = Math.cos(a) * 9; g.kz = Math.sin(a) * 9; if (!g.immortal) g.hp -= lose; g.still = feel.freeze * 1.2; g.news.push(['ouch', s.x, s.y + 0.8, s.z, lose]); if (g.hp <= 0) { g.hp = 0; g.out = 1.7; g.coat = null; g.news.push(['down', s.x, s.y, s.z]); } return true;
+}
+
+// ---- Everything else
+function world(g, dt, feel) {
+  const s = g.s, tokens = () => g.foes.filter((f) => f.token && alive(f)).length; if ((g.tick -= dt) <= 0) { g.tick = 0.25; const next = []; for (let k = 0; k < g.fire.length; k++) if (g.fire[k] > 0) for (const q of [k - 1, k + 1, k - g.W, k + g.W]) if (q >= 0 && q < g.fire.length && Math.abs((q % g.W) - (k % g.W)) < 2 && g.dry[q] && chance(g) < 0.35) next.push(q); for (const q of next) light(g, q); }
+  for (let k = 0; k < g.fire.length; k++) { if (g.fire[k] > 0 && (g.fire[k] -= dt) <= 0) { g.fire[k] = 0; g.ash[k] = 16; } if (g.ash[k] > 0) g.ash[k] = Math.max(0, g.ash[k] - dt); if (g.honey[k] > 0) g.honey[k] = Math.max(0, g.honey[k] - dt); if (g.wet[k] > 0) g.wet[k] = Math.max(0, g.wet[k] - dt); }
+  for (const h of g.hearts) { h.t += dt; if (h.t > 0.35 && Math.hypot(h.x - s.x, h.z - s.z) < 0.8 && g.hp < FULL && !g.out) { h.t = 99; g.hp = Math.min(FULL, g.hp + 2); g.news.push(['heart', s.x, s.y, s.z]); } } g.hearts = g.hearts.filter((h) => h.t < 14);
+  for (const f of g.foes) foe(g, f, dt, feel, tokens); g.foes = g.foes.filter((f) => f.st !== 'dead' || f.t < 0.6);
+  // Nobody stands on top of anybody
+  for (let i = 0; i < g.foes.length; i++) { const a = g.foes[i]; if (!alive(a) || a.st === 'pile') continue; for (let j = i + 1; j < g.foes.length; j++) { const b = g.foes[j]; if (!alive(b) || b.st === 'pile') continue; const d = apart(a, b) || 0.01, r = FOES[a.k].r + FOES[b.k].r + 0.12; if (d < r) { const q = ((r - d) / d) * 0.5, x = (b.x - a.x) * q, z = (b.z - a.z) * q; if (a.k !== 'dummy') { a.x -= x; a.z -= z; } if (b.k !== 'dummy') { b.x += x; b.z += z; } } } if (!s.rolling && !g.out) { const d = apart(a, s) || 0.01, r = FOES[a.k].r + 0.27; if (d < r) { const q = (r - d) / d, w = a.k === 'guard' || a.k === 'dummy' ? 1 : 0.5, x = (s.x - a.x) * q, z = (s.z - a.z) * q; s.x += x * w; s.z += z * w; if (w < 1) { a.x -= x * 0.5; a.z -= z * 0.5; } g.place.bump(s); } } }
+  const w = g.wave; if (w && !g.out) { if (w.rest > 0) { if ((w.rest -= dt) <= 0) { for (const k of WAVES[w.n]) bring(g, k); w.on = true; g.news.push(['wave', s.x, s.y, s.z, w.n]); } } else if (w.on && !g.foes.some(alive)) { w.on = false; if (++w.n >= WAVES.length) { g.wave = null; g.won = g.time - w.start; g.news.push(['won', s.x, s.y, s.z, g.won]); } else { w.rest = 2; g.news.push(['cleared', s.x, s.y, s.z, w.n]); } } }
+}
+function foe(g, f, dt, feel, tokens) {
+  const F = FOES[f.k], s = g.s; f.t += dt; if (f.st === 'dead') return; const ox = f.x, oz = f.z, d = apart(f, s), to = angle(f, s), k = cell(g, f.x, f.z), glue = k >= 0 && g.honey[k] > 0; let go = 0, way = to; const face = (a, rate = F.turn) => { const q = wrap(a - f.face), m = rate * dt; f.face = wrap(f.face + Math.max(-m, Math.min(m, q))); };
+  if (f.burn > 0) { f.burn -= dt; f.hot = (f.hot ?? 0) + dt; if ((f.tick -= dt) <= 0) { f.tick = 0.5; strike(g, f, 1, { x: s.x, z: s.z, through: true, soft: true, feel }); } if (f.lid && f.hot > 1) { f.lid = false; g.news.push(['lid', f.x, f.y, f.z, f.id]); } if (k >= 0) light(g, k); for (const q of g.foes) if (q !== f && q.k === 'jackdaw' && alive(q) && !(q.burn > 0) && apart(f, q) < 0.8) coat(g, q, 'fire', feel); if (f.burn <= 0 && f.st === 'panic') { f.st = 'come'; f.t = 0; } if (!alive(f) || f.st === 'pile') return; } else if (k >= 0 && g.fire[k] > 0 && f.st !== 'pile' && f.k !== 'dummy') coat(g, f, 'fire', feel);
+  if (f.k === 'dummy') { f.vx = f.vz = 0; return; }
+  if (g.wet[k] > 0 && f.pace > 1.2 && !(f.slipped > g.time) && ['come', 'panic', 'strike'].includes(f.st)) { f.slipped = g.time + 4; f.st = 'slip'; f.t = 0; f.token = false; const v = Math.max(3, f.pace); f.vx += Math.cos(f.face) * v; f.vz += Math.sin(f.face) * v; g.news.push(['slip', f.x, f.y, f.z]); }
+  switch (f.st) {
+    case 'arrive': if (f.t > 0.55) { f.st = 'come'; f.t = 0; } break;
+    case 'come': {
+      f.wait -= dt; if (g.out > 0) { go = d < 4 ? -0.4 : 0; face(to); break; } const near = d < 5; if (!f.token && near && f.wait <= 0 && tokens() < feel.together) f.token = true; if (f.token) { if (d <= F.from) { face(to, F.turn * 1.5); if (Math.abs(wrap(to - f.face)) < 0.35) { f.st = 'warn'; f.t = 0; g.news.push(['warn', f.x, f.y, f.z, f.k, f.id]); } } else { go = 1; } } else { const ring = f.k === 'guard' ? 2.9 : 3.5; if (d > ring + 0.5) go = 0.9; else { way = to + f.side * (1.57 + (d < ring - 0.4 ? 0.7 : 0)); go = f.k === 'guard' ? 0.35 : 0.5; if (chance(g) < 0.004) f.side *= -1; } face(d < 5 ? to : way); } if (f.token) face(to); break; }
+    case 'warn': if (f.t < F.warn * feel.warn * 0.65) face(to, F.turn * 0.7); if (f.t >= F.warn * feel.warn) { f.st = 'strike'; f.t = 0; f.landed = false; g.news.push(['lunge', f.x, f.y, f.z, f.k]); } break;
+    case 'strike': { const long = 0.17; if (f.t < long) { const v = F.dash / long; f.x += Math.cos(f.face) * v * dt; f.z += Math.sin(f.face) * v * dt; } if (!f.landed && f.t > 0.05 && d < F.reach && Math.abs(wrap(to - f.face)) < 1.05) { f.landed = true; if (hurt(g, F.hits, f.x, f.z, feel) && f.k === 'guard') { g.kx *= 1.6; g.kz *= 1.6; } } if (f.t > long + 0.12) { f.st = 'rest'; f.t = 0; f.token = false; f.wait = 0.5 + chance(g) * 1.3; } break; }
+    case 'rest': if (f.t > F.rest / feel.pace) { f.st = 'come'; f.t = 0; } break;
+    case 'hurt': if (f.t > (f.k === 'guard' ? 0.35 : 0.3)) { f.st = 'come'; f.t = 0; f.wait = Math.max(f.wait, 0.25 + chance(g) * 0.4); } break;
+    case 'open': if (f.t > 1.1) { f.st = 'come'; f.t = 0; } break;
+    case 'stun': if (f.t > 1.5) { f.st = 'come'; f.t = 0; } break;
+    case 'slip': if (f.t > 1.25) { f.st = 'come'; f.t = 0; } break;
+    case 'stuck': if (f.t > 4) { f.st = 'come'; f.t = 0; if (f.lid) { f.lid = false; g.news.push(['lid', f.x, f.y, f.z, f.id]); } } break;
+    case 'panic': way = to + 3.14 + Math.sin(g.time * 5 + f.id * 2) * 1.3; go = 1.5; face(way, 14); break;
+    case 'pile': if (f.t > 4) { f.st = 'come'; f.t = 0; f.hp = f.most; f.wait = 0.8; g.news.push(['rise', f.x, f.y, f.z]); } f.vx *= 0.9; f.vz *= 0.9; break;
+  }
+  const v = go * F.speed * feel.pace * (glue ? 0.4 : 1); f.x += Math.cos(way) * v * dt + f.vx * dt; f.z += Math.sin(way) * v * dt + f.vz * dt; const q = Math.exp(-7 * dt); f.vx *= q; f.vz *= q; f.up = false; g.place.bump(f); if (!inside(g, f.x, f.z, 0.6)) { f.x = Math.max(g.yard.x - g.yard.wide / 2 + 0.6, Math.min(g.yard.x + g.yard.wide / 2 - 0.6, f.x)); f.z = Math.max(g.yard.z - g.yard.deep / 2 + 0.6, Math.min(g.yard.z + g.yard.deep / 2 - 0.6, f.z)); } f.y = g.place.floor(f.x, f.z, f.y); const went = Math.hypot(f.x - ox, f.z - oz); f.pace = went / dt; f.ran += go ? went : 0;
+}

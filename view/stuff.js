@@ -30,10 +30,10 @@ export const FEET = { value: Array.from({ length: 4 }, () => new Vector4(0, 999,
 export const DUSK = { value: 0 };
 /** Where to see through things: middle of the hole on the screen in pixels, its size, and how far away the fox is */
 export const HOLE = { value: new Vector4(0, 0, 0, 0) };
-export function dress(m, { wind, extra = '', fade = '', see = false, lit = false, carpet } = {}) {
+export function dress(m, { wind, extra = '', fade = '', see = false, lit = false, carpet, flash, dye } = {}) {
   m.onBeforeCompile = (s) => {
     if (lit) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); // both sides of a blade catch the light
-    s.uniforms.sheet = sheet; s.uniforms.dusk = DUSK; if (wind) { s.uniforms.time = wind.time; s.uniforms.feet = FEET; } if (see) s.uniforms.hole = HOLE;
+    s.uniforms.sheet = sheet; s.uniforms.dusk = DUSK; if (wind) { s.uniforms.time = wind.time; s.uniforms.feet = FEET; } if (see) s.uniforms.hole = HOLE; if (flash) s.uniforms.flash = flash; if (dye) s.uniforms.dye = dye;
     s.vertexShader = `attribute float kind; attribute float open; ${wind ? 'uniform float time; uniform vec4 feet[4];' : ''} ${VARY}\n${s.vertexShader}`
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vAt = position; vFace = normal; vKind = kind; vOpen = open; vTurn = normalMatrix;
@@ -43,19 +43,19 @@ export function dress(m, { wind, extra = '', fade = '', see = false, lit = false
           ${wind ? `vec3 foot = place[3].xyz; float gust = sin(foot.x * 0.35 + foot.z * 0.22 - time * 1.9) * 0.6 + sin(foot.x * 1.3 + foot.z * 0.9 - time * 3.4) * 0.3, bend = (gust + 0.3) * ${wind.reach.toFixed(3)} * position.y * position.y; vec2 part = vec2(0.0); for (int i = 0; i < 4; i++) { vec2 gone = foot.xz - feet[i].xz; float r = length(gone) + 0.001, k = (1.0 - smoothstep(0.12, 0.62, r)) * (1.0 - smoothstep(0.2, 0.7, abs(foot.y - feet[i].y))) * feet[i].w; part += gone / r * k; } float flat0 = min(1.0, length(part)); transformed += transpose(own) * vec3(bend + part.x * position.y * 0.9, -position.y * flat0 * 0.45, bend * 0.4 + part.y * position.y * 0.9);` : ''}
         #endif`);
     if (carpet) { Object.assign(s.uniforms, carpet.share); s.vertexShader = `${carpet.lookup} uniform sampler2D surf0, tint0; uniform vec2 middle0, extent;\n${s.vertexShader}`.replace('#include <project_vertex>', 'vec4 mvPosition = viewMatrix * place * vec4(transformed, 1.0); gl_Position = projectionMatrix * mvPosition;').replace('#include <worldpos_vertex>', 'vec4 worldPosition = place * vec4(transformed, 1.0);'); }
-    s.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray sheet; uniform float dusk; ${see ? 'uniform vec4 hole;' : ''} ${VARY}\n const float ROUGH[16] = ${glsl(1)}; const float METAL[16] = ${glsl(2)}; const float SIZE[16] = ${glsl(3)}; const float DEEP[16] = ${glsl(4)}; const float TONE[16] = ${glsl(5)}; const float FUZZ[16] = ${glsl(6)};\n vec3 slope; int K;\n${s.fragmentShader}`
+    s.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray sheet; uniform float dusk; ${flash ? 'uniform vec4 flash;' : ''} ${dye ? 'uniform vec4 dye;' : ''} ${see ? 'uniform vec4 hole;' : ''} ${VARY}\n const float ROUGH[16] = ${glsl(1)}; const float METAL[16] = ${glsl(2)}; const float SIZE[16] = ${glsl(3)}; const float DEEP[16] = ${glsl(4)}; const float TONE[16] = ${glsl(5)}; const float FUZZ[16] = ${glsl(6)};\n vec3 slope; int K;\n${s.fragmentShader}`
       .replace('#include <color_fragment>', `#include <color_fragment>
         K = int(vKind + 0.5); { vec3 w = pow(abs(normalize(vFace)), vec3(5.0)); w /= w.x + w.y + w.z; vec3 p = vAt * SIZE[K]; float l = float(K);
           vec3 a = texture(sheet, vec3(p.zy, l)).rgb, b = texture(sheet, vec3(p.zx, l)).rgb, c = texture(sheet, vec3(p.xy, l)).rgb; float tone = a.b * w.x + b.b * w.y + c.b * w.z;
           diffuseColor.rgb *= 1.0 + (tone - 0.5) * 2.0 * TONE[K]; vec2 u = (a.rg - 0.502) * w.x, v = (b.rg - 0.502) * w.y, t = (c.rg - 0.502) * w.z; slope = (vec3(0.0, u.y, u.x) + vec3(v.y, 0.0, v.x) + vec3(t.x, t.y, 0.0)) * 2.0 * DEEP[K]; }
-        ${see ? 'if (vViewPosition.z < hole.w) { float k = 1.0 - smoothstep(0.7, 1.0, length((gl_FragCoord.xy - hole.xy) * vec2(1.0, 0.8)) / hole.z); if (k * 1.01 > fract(52.9829 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711, 0.00584))))) discard; }' : ''}${fade}`)
+        ${see ? 'if (vViewPosition.z < hole.w) { float k = 1.0 - smoothstep(0.7, 1.0, length((gl_FragCoord.xy - hole.xy) * vec2(1.0, 0.8)) / hole.z); if (k * 1.01 > fract(52.9829 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711, 0.00584))))) discard; }' : ''}${dye ? 'diffuseColor.rgb = mix(diffuseColor.rgb, dye.rgb * (0.35 + 0.65 * dot(diffuseColor.rgb, vec3(0.34))), dye.a);' : ''}${fade}`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = ROUGH[K];').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = METAL[K];')
       .replace('#include <normal_fragment_maps>', 'normal = normalize(normal - vTurn * (slope - vFace * dot(slope, vFace)) * faceDirection);')
       .replace('#include <aomap_fragment>', 'float shut = vOpen; reflectedLight.indirectDiffuse *= shut * mix(diffuseColor.rgb * 0.35 + 0.65, vec3(1.0), shut); reflectedLight.indirectSpecular *= shut * shut; reflectedLight.directDiffuse *= mix(0.55, 1.0, shut); reflectedLight.directSpecular *= mix(0.3, 1.0, shut);')
       .replace('#include <opaque_fragment>', `{ float rim = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6); outgoingLight += (diffuseColor.rgb * 0.75 + 0.25) * rim * FUZZ[K] * shut * (irradiance * 0.32 + 0.05); if (K == 11) outgoingLight = diffuseColor.rgb * 2.4; if (K == 12 && diffuseColor.r > 0.35 && diffuseColor.b < 0.22) outgoingLight += diffuseColor.rgb * dusk * 2.2; if (!(dot(outgoingLight, vec3(1.0)) < 1e4)) outgoingLight = diffuseColor.rgb * 0.3; if (!(dot(outgoingLight, vec3(1.0)) < 1e4)) outgoingLight = vec3(0.1); outgoingLight = min(outgoingLight, vec3(K == 4 || K == 5 || K == 11 || K == 12 || K == 14 ? 4.0 : 1.7)); }
-        ${extra}\n#include <opaque_fragment>`);
+        ${flash ? 'outgoingLight = mix(outgoingLight, flash.rgb, flash.a);' : ''}${extra}\n#include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => `stuff ${wind?.reach} ${extra} ${fade} ${see} ${lit} ${carpet ? `${carpet.span} ${carpet.flowers}` : ''}`; return m;
+  m.customProgramCacheKey = () => `stuff ${wind?.reach} ${extra} ${fade} ${see} ${lit} ${carpet ? `${carpet.span} ${carpet.flowers}` : ''} ${!!flash} ${!!dye}`; return m;
 }
 export const STUFF = dress(new MeshStandardMaterial({ vertexColors: true }));
 export const GLASS = dress(new MeshStandardMaterial({ vertexColors: true }), { see: true });

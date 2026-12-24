@@ -1,9 +1,9 @@
 # Where the build has got to
 
 **Now:** Arthur approved the look and agreed this order on 24 December 2026:
-1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Waiting for the numbers he likes. They go in `sim/feel.js`.
+1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Arthur chose **Nimbler**, now `PLAN` in `sim/feel.js` and used everywhere.
 2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): all 48 squares, 17 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
-3. **Combat test:** sword, tail coats and enemies, in a real corner of the valley.
+3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Waiting for the numbers he likes, which go in `PLAN` in `sim/fight.js`.
 4. **Dungeons, bosses and where enemies stand,** once fighting feels good.
 
 This replaces the order in SPEC.md section 19.
@@ -27,9 +27,15 @@ This replaces the order in SPEC.md section 19.
 - `sim/walk.js` moves the fox anywhere. `sim/valley.js` says what's in the way.
 - `valley/?still&fresh` gives you `__valley.go(x, z, { hour, part })` for pictures.
 
+## How fighting works
+
+- `sim/fight.js` is all the rules, with no drawing. It runs on top of `sim/walk.js`. `sim/yard.js` is the test's corner of the valley, by the Stone Bridge.
+- `view/fight.js` draws enemies, trails, coats, fire, honey and lightning from that state. The fox's own moves are at the top of `view/move.js`. `models/fight.mjs` is the lighter set of enemies.
+- `fight/?still` gives you `__fight.go(seconds, { hits: ['sword'] })` for pictures.
+
 ## What's left in the valley
 
-- Speed: not yet timed on a real computer. About 2.5 million triangles a frame in the village.
+- Speed: 10 to 13 ms a frame on Arthur's M2 MacBook.
 - Music. There are footsteps, birds, sea, wind and voices so far.
 - Inside the buildings. Doors don't open yet.
 - The gates all stand open, because the things that open them come with the combat and dungeons. `gate`, `draw` and the wax door need closed versions.

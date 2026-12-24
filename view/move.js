@@ -3,6 +3,17 @@ import { pose } from './fox.js';
 
 const to = (j, x, y, z, w) => { const r = j.rotation; r.x += (x - r.x) * w; r.y += (y - r.y) * w; r.z += (z - r.z) * w; }, calm = (now, want, dt, slow) => now + (want - now) * (1 - Math.exp(-dt / slow)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
+const ease = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+/** Swings, the spin and the tail. s.act is { kind, n, t, long } */
+function fight(f, s, t) {
+  const { kind, n = 0, t: e, long } = s.act, [right, left] = f.arms, [rl, ll] = f.legs, w = Math.min(ease(0, 0.03, e), 1 - ease(long * 0.72, long, e) * 0.85), u = ease(0.045, 0.17, e), legs = (r, l) => { to(rl.hip, -0.12, 0, r, w); to(rl.knee, 0, 0, -0.55, w); to(ll.hip, 0.18, 0, l, w); to(ll.knee, 0, 0, -0.35, w); }, hold = (x, y, z) => { f.sword.rotation.x += (x - f.sword.rotation.x) * w; f.sword.rotation.y += (y - f.sword.rotation.y) * w; f.sword.rotation.z += (z - f.sword.rotation.z) * w; };
+  if (kind === 'tail') { f.root.rotation.y += 6.283 * ease(0, long * 0.95, e); f.hips.position.y -= 0.1 * w; to(f.hips, 0, 0, -0.25, w); f.tail.forEach((j, i) => to(j, 0, 0.12, [-0.12, 0.02, 0.02, 0.02][i], w)); to(left.shoulder, 1.0, 0, 0.2, w); to(right.shoulder, -1.0, 0, 0.2, w); legs(0.5, -0.4); return; }
+  if (kind === 'spin') { f.root.rotation.y += 6.283 * ease(0.03, long * 0.8, e); f.hips.position.y -= 0.08 * w; to(right.shoulder, 0, -1.35, 1.5, w); to(right.elbow, 0, 0, 0.05, w); hold(0, 0, -2.95); to(left.shoulder, 1.3, 0, 0, w); to(f.chest, 0, -0.3, -0.05, w); f.tail.forEach((j) => to(j, 0, 0.2, 0, w)); legs(0.4, -0.4); return; }
+  hold(0, 0, -2.95); to(right.elbow, 0, 0, 0.1, w); to(left.shoulder, 0.8, 0, -0.7, w); to(left.elbow, 0, 0, 0.9, w); f.hips.position.y += (f.tall - 0.09 - f.hips.position.y) * w;
+  if (n === 2) { to(right.shoulder, -0.1, 0, 3.15 - 2.5 * u, w); to(f.chest, 0, 0, 0.35 - 0.95 * u, w); to(f.hips, 0, 0, 0.1 - 0.35 * u, w); to(f.head, 0, 0, 0.3 * u, w); f.hips.position.y += 0.16 * Math.sin(Math.min(1, e / 0.17) * 3.14) * w; legs(0.75, -0.62); } else { const d = n ? -1 : 1, a = d * (-1.75 + 3.1 * u); to(right.shoulder, 0, a, 1.5, w); to(f.chest, 0, d * (-0.6 + 1.15 * u), -0.12, w); to(f.hips, 0, d * (-0.2 + 0.45 * u), -0.12, w); to(f.head, 0, d * (0.6 - 1.2 * u) * 0.8, 0.14, w); legs(n ? -0.5 : 0.75, n ? 0.7 : -0.62); }
+}
+function charge(f, s, t) { const w = ease(0.12, 0.28, s.charge), [right] = f.arms, q = s.ready ? Math.sin(t * 60) * 0.03 : 0; f.hips.position.y -= 0.07 * w; to(right.shoulder, -0.15 + q, -1.9, 1.35, w); to(right.elbow, 0, 0, 0.25, w); f.sword.rotation.x += -f.sword.rotation.x * w; f.sword.rotation.z += (-2.95 - f.sword.rotation.z) * w; to(f.chest, 0, -0.55, -0.08, w); to(f.head, 0, 0.5, 0.08, w); }
+
 export function mover(f) {
   let going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0;
   /** s is where he is now: x, y, z, face, pace, ran, rolling, up. feel is how he's set up to move */
@@ -23,6 +34,8 @@ export function mover(f) {
       // Rolling: a tight ball, once round
       const e = s.rolling ? Math.min(1, s.rolling / feel.rollTime) : 0; tuck = s.rolling ? Math.min(1, e / 0.16, (1 - e) / 0.2) : 0;
       if (s.rolling) { const c = Math.max(0, tuck); f.hips.position.y = f.tall + (0.44 - f.tall) * c; to(f.hips, 0, 0, 0, c); to(f.chest, 0, 0, -0.75, c); to(f.head, 0, 0, -0.7, c); for (const l of [rl, ll]) { to(l.hip, 0, 0, 1.75, c); to(l.knee, 0, 0, -2.1, c); } to(right.shoulder, -0.2, 0, 0.9, c); to(right.elbow, 0, 0, 1.5, c); to(left.shoulder, 0.2, 0, 0.9, c); to(left.elbow, 0, 0, 1.5, c); f.tail.forEach((j, i) => to(j, 0, 0, [0.9, 0.75, 0.7, 0.5][i], c)); f.cape.forEach((j) => to(j, 0, 0, -0.1, c)); const turn = e < 0.08 ? 0 : Math.min(1, (e - 0.08) / 0.84); f.hips.rotation.z -= 6.283 * turn * (1.25 - 0.25 * turn); }
+      if (s.act) fight(f, s, t); else if (s.charge > 0.12) charge(f, s, t);
+      if (s.out > 0) { const k = Math.min(1, (1.7 - s.out) / 0.35); f.root.rotation.x = 1.45 * k * k; f.root.position.y += 0.2 * k; }
       f.root.scale.set(1 + squash * 0.16, 1 - squash * 0.24, 1 + squash * 0.16);
     },
   };

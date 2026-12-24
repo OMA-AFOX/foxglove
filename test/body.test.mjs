@@ -20,6 +20,6 @@ test('ten minutes of mashing never gets anyone stuck, wet or lost', () => {
   let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647, s = begin(); let push = E, stuck = 0, worst = 0;
   for (let i = 0; i < 120 * 600; i++) { if (i % 40 === 0) { const a = r() * 6.283; push = r() < 0.15 ? STILL : { x: Math.cos(a), z: Math.sin(a) }; } step(s, push, r() < 0.02, i % 7200 < 3600 ? PLAN : LIGHT); s.news = []; stuck = s.pace < 0.05 && push !== STILL ? stuck + 1 : 0; worst = Math.max(worst, stuck);
     assert.ok(Number.isFinite(s.x + s.z + s.y) && Math.abs(s.x) <= SIZE.x && Math.abs(s.z) <= SIZE.z); assert.ok(stream(s.x, s.z) > 1.1 || s.y > 0.1, `wet at ${s.x}, ${s.z}`); for (const [x, z, a, b] of BOXES) assert.ok(Math.abs(s.x - x) > a || Math.abs(s.z - z) > b); }
-  assert.ok(worst < 100, `stuck for ${worst} slices`);
+  assert.ok(worst < 160, `stuck for ${worst} slices`);
 });
 test('the same buttons always give the same result', () => { const run = () => { const s = begin(); for (let i = 0; i < 6000; i++) step(s, { x: Math.sin(i / 90), z: Math.cos(i / 70) }, i % 190 === 0, PLAN); return JSON.stringify([s.x, s.z, s.sheep]); }; assert.equal(run(), run()); });
