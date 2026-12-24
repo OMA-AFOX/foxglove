@@ -2,7 +2,7 @@
 
 **Now:** Arthur approved the look and agreed this order on 24 December 2026:
 1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Waiting for the numbers he likes. They go in `sim/feel.js`.
-2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. He's happy for this to be built without him.
+2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): all 48 squares, 17 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
 3. **Combat test:** sword, tail coats and enemies, in a real corner of the valley.
 4. **Dungeons, bosses and where enemies stand,** once fighting feels good.
 
@@ -16,6 +16,25 @@ This replaces the order in SPEC.md section 19.
 4. To see it: `python3 -m http.server` in this folder.
 5. Pushing here doesn't publish it. The site copies this repo when it's deployed: see `scripts/deploy.sh` in [arthur-fox-consulting](https://github.com/OMA-AFOX/arthur-fox-consulting).
 6. Update this file in the same commit as the work.
+
+## How the valley works
+
+- `world/plan.js` is the land in numbers: heights, coast, rivers, roads, bridges, grass colours. `node world/bake.mjs map.png` turns it into `world/land.gz` and draws a map to check. `sim/land.js` reads it, in the browser and in tests.
+- `world/things.js` places everything that stands on it. `PLACED` is by hand, `WILD` is scattered but always the same. A new model needs a line in `KINDS`, which also says how solid it is.
+- `world/people.js` holds everybody's lines, the signs, the scenes and the post boxes.
+- `models/town.mjs`, `wild.mjs` and `folk.mjs` are the sculptures. `models/sheet.html?town` and `models/people.html` show them side by side. `play.mjs` is the lighter set used in play.
+- `view/ground.js` draws ground, water and grass as three patches that follow the camera, so there's nothing to load while walking.
+- `sim/walk.js` moves the fox anywhere. `sim/valley.js` says what's in the way.
+- `valley/?still&fresh` gives you `__valley.go(x, z, { hour, part })` for pictures.
+
+## What's left in the valley
+
+- Speed: not yet timed on a real computer. About 2.5 million triangles a frame in the village.
+- Music. There are footsteps, birds, sea, wind and voices so far.
+- Inside the buildings. Doors don't open yet.
+- The gates all stand open, because the things that open them come with the combat and dungeons. `gate`, `draw` and the wax door need closed versions.
+- Side quests, teaspoons and petals, shop, rain, the night market.
+- Scenes for the end of each act (after the dungeons exist).
 
 ## What the title screen left ready to use
 

@@ -13,6 +13,8 @@ export function makePlace(land, solids = []) {
     return Math.max(h - y - climb, (land.level(x, z) - h - WADE) * 1.5); };
   const place = {
     land, shut, deck, cells,
+    /** The highest place to stand, so on a bridge rather than under it */
+    top(x, z) { for (const d of DECKS) { const p = onDeck(d, x, z); if (Math.abs(p.u) <= d.long / 2 && Math.abs(p.v) <= d.half) return p.y; } const h = land.height(x, z); return Math.max(deck(x, z, h + 0.6) ?? -9, h); },
     floor: (x, z, y) => Math.max(deck(x, z, y) ?? -9, land.height(x, z)),
     wet: (x, z, y) => (deck(x, z, y) === undefined ? land.level(x, z) - land.height(x, z) : 0),
     surface(x, z, y) { if (deck(x, z, y) !== undefined) return 'wood'; if (land.level(x, z) - land.height(x, z) > 0.03) return 'water'; return land.made(x, z, 2) > 0.5 ? 'snow' : land.made(x, z, 0) > 0.4 ? 'stone' : land.made(x, z, 1) > 0.5 ? 'sand' : 'grass'; },
@@ -26,5 +28,5 @@ export function makePlace(land, solids = []) {
   };
   return place;
 }
-export const begin = (place, x, z, face = 0) => { const s = body({ x, z, y: place.floor(x, z, place.land.height(x, z) + 0.3), face }); s.safe = [s.x, s.z, s.y]; return s; };
+export const begin = (place, x, z, face = 0) => { const s = body({ x, z, y: place.top(x, z), face }); s.safe = [s.x, s.z, s.y]; return s; };
 export { walk };

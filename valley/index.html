@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Foxglove: the valley</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#4dae3e" />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <link rel="stylesheet" href="./valley.css" />
+  </head>
+  <body>
+    <canvas id="stage" tabindex="-1" role="img" aria-label="Foxglove Valley seen from above, with a white fox to explore it as."></canvas>
+    <div id="wait"><p>Unpacking the valley…</p><i><b></b></i></div>
+    <h1 id="place" aria-live="polite"></h1>
+    <div id="corner"><span id="dial" aria-hidden="true"><i></i></span><button id="mapped" type="button">Map</button><button id="opts" type="button">Menu</button></div>
+    <p id="keys"></p>
+    <div id="hint" hidden></div>
+    <div id="talk" role="dialog" aria-live="polite" hidden><strong></strong><p></p><div></div><i></i></div>
+    <div id="stick" hidden><i></i></div>
+    <button id="act" type="button">Roll</button>
+    <div id="fade"></div>
+    <section id="map" aria-label="Map" hidden><canvas></canvas><footer><span>This is a preview, so you can click anywhere to go there.</span><button type="button">Close</button></footer></section>
+    <section id="menu" aria-label="Menu" hidden>
+      <div>
+        <h2>Foxglove Valley</h2>
+        <p>The land, people and story, with nothing to fight yet.</p>
+        <label>Story so far <select id="part"><option value="0">Arriving</option><option value="1">The hours are stolen</option><option value="2">One hour back</option><option value="3">Two hours back</option><option value="4">All three back</option></select></label>
+        <label>Time of day <select id="when"><option value="">Leave it</option><option value="7">Morning</option><option value="12.5">Midday</option><option value="17.6">Late afternoon</option><option value="22">Night</option></select></label>
+        <button id="quiet" type="button">Sound on</button><button id="again" type="button">Start again</button><a href="../feel/">Movement test</a><button id="resume" type="button">Back to the valley</button>
+      </div>
+    </section>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>

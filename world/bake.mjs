@@ -47,6 +47,8 @@ for (const r of P.ROADS) {
 }
 for (const [kind, x, z, a, b] of P.PATCHES) blob(x, z, a, b, 1.3, (k, d) => { const m = { snow, earth, stone }[kind], e = d + patchy(k, 0.35, 0.18); m[k] = max(m[k], smooth(1.02, 0.82, e)); if (kind === 'stone') earth[k] = max(earth[k], smooth(1.1, 0.95, e)); });
 
+for (const [x, z, a, b] of P.LEVEL) { const y = high[Math.floor(z / CELL) * W + Math.floor(x / CELL)]; for (let k = 0; k < N; k++) { const d = max(abs(X(k) - x) - a, abs(Z(k) - z) - b); if (d < 1.6) high[k] = mix(y, high[k], smooth(0, 1.6, d)); } }
+
 // ---- What it's all made of
 const rgb = (h) => [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }), PAL = Object.fromEntries(Object.entries(P.GRASS).map(([k, v]) => [k, v.map(rgb)])), look = (i, j) => PAL[P.LOOKS['ABCDEFGH'[clamp(i, 0, 7)] + (clamp(j, 0, 6) + 1)] ?? 'meadow'];
 const surf = new Uint8Array(N * 4), w2 = W / 2, h2 = H / 2, tint = new Uint8Array(w2 * h2 * 4), steep = new Float32Array(N);

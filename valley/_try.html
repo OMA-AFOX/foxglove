@@ -1,5 +1,0 @@
-<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;overflow:hidden;background:#333}canvas{width:100%;height:100%;display:block}</style><canvas id=c></canvas><script type=module>
-import { fetchLand, makeValley } from '../view/valley.js'; import { PLAN } from '../sim/feel.js'; import { begin, makePlace, walk } from '../sim/valley.js';
-const land = await fetchLand(), v = await makeValley(document.getElementById('c'), land, {}), place = makePlace(land); let t = 3;
-window.go = (x, z, zoom = 1, secs = 0.3, p = { x: 0, z: 0 }) => { const s = begin(place, x, z, 1); v.view.want = zoom; v.jump(); for (let i = 0; i < secs * 120; i++) { walk(s, p, false, PLAN, place); } s.news.length = 0; const q = Math.hypot(s.vx, s.vz) || 1; for (let i = 0; i < 3; i++) { t += 0.02; v.draw({ ...s, dx: s.vx / q, dz: s.vz / q }, PLAN, t); } return [s.x, s.y, s.z].map((n) => +n.toFixed(1)); }; window.ok = v;
-</script>
