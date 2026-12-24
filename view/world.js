@@ -3,6 +3,7 @@ import { BackSide, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, 
 import { STUFF, dress, layers, made } from './stuff.js';
 
 export const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const landLayers = () => ({ value: land }); export { landLayers };
 let land; export const loadLand = async () => { land ??= await layers('./land.webp'); };
 const hash = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); };
 export const drift = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
