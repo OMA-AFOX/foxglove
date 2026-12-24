@@ -2,7 +2,7 @@
 
 **Now:** Arthur approved the look and agreed this order on 24 December 2026:
 1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Arthur chose **Nimbler**, now `PLAN` in `sim/feel.js` and used everywhere.
-2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): all 48 squares, 17 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
+2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): 69 squares, 22 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
 3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Waiting for the numbers he likes, which go in `PLAN` in `sim/fight.js`.
 4. **Dungeons, bosses and where enemies stand,** once fighting feels good.
 
@@ -16,6 +16,16 @@ This replaces the order in SPEC.md section 19.
 4. To see it: `python3 -m http.server` in this folder.
 5. Pushing here doesn't publish it. The site copies this repo when it's deployed: see `scripts/deploy.sh` in [arthur-fox-consulting](https://github.com/OMA-AFOX/arthur-fox-consulting).
 6. Update this file in the same commit as the work.
+
+## The different countries (added 24 December 2026, at Arthur's request)
+
+He loved the look but found it all "green countryside-ish", so the map grew east and most edges changed character. This goes beyond SPEC.md section 8, which still describes the first 48 squares.
+
+- **Desert** (I4 to K7): dunes, red mesas, the Slot, an oasis, the town of Sandwich, the Hourglass, a giant sandstone fox. **Volcano** (I1 to K3): the Kettle, with a road up to its crater, lava rivers, and the village of Little Scorching.
+- **Lagoon** (A4 to B6): white sand, coral, palms, boardwalks. **Swamp** (F7, G6, G7): glowing mushrooms. **Autumn** (F3, G3, G4). **Blossom** (F4, F5, G5). **Snow**: the whole top shelf.
+- `AREAS` in `world/plan.js` says where each one is, as ovals. The land bake, planting (`native` in `world/things.js`), ground and water colours (`view/ground.js`) and light and weather (`view/mood.js`) all follow it. `models/lands.mjs` has the sculptures.
+- Any water inside `ash` that isn't the sea is lava. It blocks him for now. It should hurt once fighting comes to the valley.
+- Not decided: whether the desert and volcano get dungeons of their own. The Hourglass and the Kettle were placed as the obvious doors.
 
 ## How the valley works
 
