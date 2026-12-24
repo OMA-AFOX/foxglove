@@ -42,12 +42,12 @@ function game(M, R) {
 }
 
 function cast(M, R) {
-  const scene = new Scene(), roll = dice(9), P = M.props; dome(scene, '#F0A95A', '#FFE7B8', CLOUDS); scene.fog = new Fog('#FFE0AC', 14, 60); scene.environment = skyLight(R, { top: '#9CC6E8', side: '#FFE9C8', floor: '#A9A45A' }); scene.environmentIntensity = 0.62; sunLight(scene, { colour: '#FFD79A', reach: 8, map: MAP, power: 3.1, from: [0.7, 0.72, 0.62], soft: 5 });
+  const scene = new Scene(), roll = dice(9), P = M.props, upright = innerWidth < innerHeight * 0.7; dome(scene, '#F0A95A', '#FFE7B8', CLOUDS); scene.fog = new Fog('#FFE0AC', upright ? 20 : 14, 60); scene.environment = skyLight(R, { top: '#9CC6E8', side: '#FFE9C8', floor: '#A9A45A' }); scene.environmentIntensity = 0.62; sunLight(scene, { colour: '#FFD79A', reach: 8, map: MAP, power: 3.1, from: [0.7, 0.72, 0.62], soft: 5 });
   const height = (x, z) => (z < -1 ? -0.014 * (z + 1) ** 2 : 0) + 0.14 * (drift(x * 0.4, z * 0.4) - 0.5) * smooth(1.5, 4, Math.abs(z)), land = makeLand({ wide: 44, deep: 44, height, fine: 2, grass: ['#4F9A3A', '#7DB548', '#B4CC58'], sand: (x, z) => 1 - smooth(0.7, 1.2, Math.abs(z - 0.25 - 0.2 * Math.sin(x))), stone: (x, z) => 0.8 * (1 - smooth(0.4, 0.8, Math.abs(z - 0.25 - 0.2 * Math.sin(x)))) }); scene.add(land.mesh);
   grow(scene, P, land, roll, { tufts: 24000, flowers: 340, area: [24, 20], middle: [0, -4], size: 0.2, open: (x, z) => Math.abs(z - 0.25 - 0.2 * Math.sin(x)) > 0.95 && z < 4.6, beds: [[-4.6, -2.6, 9, 0.9], [4.9, -3, 9, 0.9], [0.4, -4.4, 9, 1]] });
   plant(scene, P.tree, STUFF, [[-7.4, -9.5, 1.5], [-2.4, -12, 1.6], [3.4, -10.6, 1.5], [9, -9.4, 1.5], [-12, -12, 1.8], [13, -13, 1.8]], { ground: height, roll }); plant(scene, P.bush, STUFF, [[-2.4, -4.4, 1], [2.9, -4.6, 1.1], [-7.4, -5.4, 1.2], [7.6, -5, 1.1]], { ground: height, roll }); plant(scene, P.fence, STUFF, Array.from({ length: 12 }, (_, i) => [-6 + i, -5.7, 1.15, 0, 0]).filter(([x]) => x < -1 || x > 1), { ground: height, roll });
-  const who = [[makeJackdaw(M.foes), -2.75, 0.55], [makeGuard(M.foes), -0.95, -0.05], [makeRattler(M.foes), 1.05, 0.45]]; who.forEach(([m, x, z], i) => { put(scene, m.root, x, z, [-1.1, -1.25, -1.4][i]); }); const f = makeFox(M.fox); put(scene, f.root, 2.8, 0.1, -1.9);
-  return { scene, camera: { fov: 24, at: [0.1, 1.75, 9.3], to: [0.1, 1.14, 0], tall: 1.72 }, film: { soft: 1.6, blur: 0.018, reach: 0.45, exposure: 0.98 }, draw(t) { pose(f, 'stand', t); who.forEach(([m], i) => { m.body.rotation.z = Math.sin(t * 2.2 + i) * 0.02; m.head.rotation.y = Math.sin(t * 0.8 + i * 2) * 0.22; }); who[0][0].root.position.y = Math.max(0, Math.sin(t * 2.6)) * 0.12; } };
+  const who = upright ? [[makeJackdaw(M.foes), -0.75, 2.2], [makeGuard(M.foes), -0.72, -0.15], [makeRattler(M.foes), 0.85, 0.1]] : [[makeJackdaw(M.foes), -2.75, 0.55], [makeGuard(M.foes), -0.95, -0.05], [makeRattler(M.foes), 1.05, 0.45]]; who.forEach(([m, x, z], i) => { put(scene, m.root, x, z, [-1.1, -1.25, -1.4][i]); }); const f = makeFox(M.fox); put(scene, f.root, upright ? 0.8 : 2.8, upright ? 2.0 : 0.1, -1.9);
+  return { scene, camera: { fov: 24, at: [0.1, 1.75, 9.3], to: [0.1, 1.14, 0], tall: upright ? 0.78 : 1.72, rise: 0.75 }, film: { soft: 1.6, blur: 0.018, reach: 0.45, exposure: 0.98 }, draw(t) { pose(f, 'stand', t); who.forEach(([m], i) => { m.body.rotation.z = Math.sin(t * 2.2 + i) * 0.02; m.head.rotation.y = Math.sin(t * 0.8 + i * 2) * 0.22; }); who[0][0].root.position.y = Math.max(0, Math.sin(t * 2.6)) * 0.12; } };
 }
 
 function souldier(M, R) {
@@ -77,6 +77,6 @@ export function makeLook(canvas) {
   const stage = makeStage(canvas, { small }), made = {}, models = {}; let now;
   return {
     async show(name) { const need = NEEDS[name].filter((n) => !models[n]); if (need.length) { const [got] = await Promise.all([load(...need), loadLand()]); Object.assign(models, got); } now = made[name] ??= SCENES[name](models, stage.renderer); return now; },
-    ease: stage.ease, draw(t, spin) { if (now) { time.value = t; stage.draw(now, t, spin); } },
+    draw(t, spin) { if (now) { time.value = t; stage.draw(now, t, spin); } },
   };
 }
