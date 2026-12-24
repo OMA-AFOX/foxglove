@@ -4,7 +4,7 @@ import { makeFilm } from './film.js';
 
 export function makeStage(canvas, { small = false } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NoToneMapping;
-  const film = makeFilm(renderer, small ? { samples: 2, taps: 24 } : {}), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(); let sharp = Math.min(devicePixelRatio, small ? 1.5 : 2), last, slow = 0, seen = 0;
+  const film = makeFilm(renderer, small ? { taps: 22 } : {}), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(); let sharp = Math.min(devicePixelRatio, small ? 1.5 : 2), last, slow = 0, seen = 0;
   const ease = () => { sharp = Math.max(0.75, sharp * 0.82); };
   return {
     renderer, ease, get sharp() { return sharp; },
