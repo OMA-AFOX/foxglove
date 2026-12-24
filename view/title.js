@@ -15,7 +15,7 @@ const WIDE = { camera: { fov: 34, at: [0.6, 2.55, 9.4], to: [0.6, 2.6, 0], drift
 const TALL = { camera: { fov: 40, at: [2.2, 2.6, 9.8], to: [2.1, 2.95, 0], drift: 0.1, focus: 9, tall: 0.47 }, king: [2.0, 5.3, -8], size: 1.0 };
 
 /** Sunbeams, and a warm glow, spreading from the stolen sun */
-const halo = () => new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ transparent: true, depthWrite: false, blending: 2, uniforms: { time }, vertexShader: 'varying vec2 v; void main() { v = uv * 2.0 - 1.0; vec4 c = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0); c.xy += position.xy * length(modelMatrix[0].xyz); c.xyz *= 1.12; /* behind him */ gl_Position = projectionMatrix * c; }',
+const halo = () => new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ transparent: true, depthWrite: false, blending: 2, uniforms: { time }, vertexShader: 'varying vec2 v; void main() { v = uv * 2.0 - 1.0; vec4 c = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0); c.xy += position.xy * length(modelMatrix[0].xyz); c.xyz *= 1.35; /* behind him */ gl_Position = projectionMatrix * c; }',
   fragmentShader: `uniform float time; varying vec2 v; float h(float n) { return fract(sin(n * 91.7) * 4375.5); } float ray(float a, float n, float s) { float x = a * n / 6.28318 + s, i = floor(x), f = fract(x); return mix(h(mod(i, n) + 3.0), h(mod(i + 1.0, n) + 3.0), f * f * (3.0 - 2.0 * f)); }
     void main() { float r = length(v), a = atan(v.y, v.x) + 3.14159; float rays = ray(a, 22.0, time * 0.05) * ray(a, 37.0, -time * 0.07); float g = pow(max(0.0, 1.0 - r), 3.2) * 0.85 + rays * pow(max(0.0, 1.0 - r), 1.5) * 0.75; gl_FragColor = vec4(mix(vec3(1.0, 0.52, 0.16), vec3(1.0, 0.86, 0.5), g), g); }` }));
 // Bright morning, except where he is: he drags the dusk along behind him
@@ -55,11 +55,13 @@ export async function makeTitle(canvas, { small = false } = {}) {
   // Petals on the wind
   const petal = made(new PlaneGeometry(0.13, 0.095, 6, 2), 'glow', '#ffffff'), pp = petal.attributes.position; for (let i = 0; i < pp.count; i++) { pp.setY(i, pp.getY(i) * (1 - (pp.getX(i) / 0.078) ** 2)); pp.setZ(i, -((pp.getX(i) * 7) ** 2) * 0.035); } petal.computeVertexNormals(); const N = small ? 40 : 90, petals = new InstancedMesh(petal, THIN, N), o = new Object3D(), seeds = Array.from({ length: N }, () => [roll(), roll(), roll(), roll()]), tones = ['#F6B8E6', '#E274D4', '#FFFFFF', '#FFD94A'].map((c) => new Color(c).multiplyScalar(0.4)); seeds.forEach((s, i) => petals.setColorAt(i, tones[i % 4])); petals.frustumCulled = false; scene.add(petals);
 
+  let custom = null;
   const now = { scene, sky, film: { soft: 0.42, blur: 0.0095, reach: 0.45, bloom: 0.2, contrast: 0.36, rich: 1.1, edge: 0.3 }, draw(t) {
-    pose(f, 'dare', t); fly(k, t); mills.forEach((m, i) => { m.rotation.z = t * (0.35 + i * 0.06) + i; }); const v = now.view; k.root.position.set(v.king[0] + Math.sin(t * 0.37) * 0.25, v.king[1] + Math.sin(t * 0.5) * 0.18, v.king[2]); k.root.scale.setScalar(v.size); k.root.rotation.set(0.1 + Math.sin(t * 0.5) * 0.03, -1.86 + Math.sin(t * 0.3) * 0.05, 0.12);
+    pose(f, 'dare', t); fly(k, t); custom?.also?.(f, k); mills.forEach((m, i) => { m.rotation.z = t * (0.35 + i * 0.06) + i; }); const v = now.view; k.root.position.set(v.king[0] + Math.sin(t * 0.37) * 0.25, v.king[1] + Math.sin(t * 0.5) * 0.18, v.king[2]); k.root.scale.setScalar(v.size); k.root.rotation.set(0.1 + Math.sin(t * 0.5) * 0.03, -1.86 + Math.sin(t * 0.3) * 0.05, 0.12);
     flock.forEach((j) => { const { at, i } = j, w = Math.sin(t * 7 + i * 2); j.root.position.copy(k.root.position).addScaledVector(at, v.size * 0.8); j.root.position.y += Math.sin(t * 1.3 + i) * 0.25; j.root.rotation.set(0, -2.3 + i * 0.25, -0.2); j.wings.forEach((g, n) => g.rotation.set((n ? 1 : -1) * (1.25 + w * 0.55), 0, 0.5)); });
     seeds.forEach(([a, b, c, d], i) => { const u = (a + t * (0.035 + d * 0.03)) % 1; o.position.set(9 - u * 20, 0.3 + b * 4.6 + Math.sin(t * 0.9 + i) * 0.35 + u * 1.2, -3 + c * 8.5); o.rotation.set(t * (1 + d) + i, t * 1.3 + i * 2, t * 0.7 + i); o.scale.setScalar(0.8 + d * 0.8); o.updateMatrix(); petals.setMatrixAt(i, o.matrix); }); petals.instanceMatrix.needsUpdate = true;
   } };
-  return { stage, scene, draw(t, tilt) { time.value = t; now.view = innerWidth < innerHeight * 0.9 ? TALL : WIDE; now.camera = now.view.camera; stage.draw(now, t, undefined, tilt); } };
+
+  return { stage, scene, parts: { fox: f, king: k, light, flock, mills, petals, dial, rim }, film: now.film, view(v) { custom = v; }, draw(t, tilt) { time.value = t; now.view = custom ?? (innerWidth < innerHeight * 0.9 ? TALL : WIDE); now.camera = now.view.camera; stage.draw(now, t, undefined, tilt); } };
 }
 export { joint };

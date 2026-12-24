@@ -9,7 +9,7 @@ const tilt = { x: 0, y: 0 }, to = { x: 0, y: 0 };
 try {
   const title = await makeTitle(document.getElementById('stage'), { small });
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { to.x = e.clientX / innerWidth - 0.5; to.y = e.clientY / innerHeight - 0.5; } });
-  if (ask.has('still')) window.__draw = title.draw;
+  if (ask.has('still')) { window.__draw = title.draw; window.__title = title; }
   else if (still) { title.draw(2); addEventListener('resize', () => title.draw(2)); }
   else { const start = performance.now(), frame = (now) => { tilt.x += (to.x - tilt.x) * 0.05; tilt.y += (to.y - tilt.y) * 0.05; title.draw(Math.max(0, now - start) / 1000, tilt); requestAnimationFrame(frame); }; requestAnimationFrame(frame); }
   document.body.classList.add('ready');
