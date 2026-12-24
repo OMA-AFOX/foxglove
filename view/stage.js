@@ -1,21 +1,27 @@
-// Draws a scene to the page. A scene is { scene, camera: { fov, at, to, tall, drift }, film, draw(seconds) }.
-import { NoToneMapping, PCFShadowMap, PerspectiveCamera, Vector3, WebGLRenderer } from '../vendor/three.js';
+// Draws a scene to the page. A scene is { scene, sky, camera: { fov, at, to, tall, drift }, film, draw(seconds) }.
+import { HalfFloatType, NoToneMapping, PCFShadowMap, PerspectiveCamera, Vector3, WebGLRenderTarget, WebGLRenderer } from '../vendor/three.js';
 import { makeFilm } from './film.js';
+
+const MOST = 2.1e6, LEAST = 0.55e6; // pixels to draw each frame, however big or sharp the screen is
 
 export function makeStage(canvas, { small = false } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NoToneMapping;
-  const film = makeFilm(renderer, small ? { taps: 22, samples: 0 } : {}), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(); renderer.shadowMap.autoUpdate = false; let frame = 0, before, sharp = Math.min(devicePixelRatio, small ? 1.5 : 2), last, gaps = [], tried, settled = false; const least = small ? 0.8 : 1;
+  const film = makeFilm(renderer, small ? { taps: 22, samples: 0 } : {}), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(), above = new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false }); let pixels = small ? 1.1e6 : MOST, last, gaps = [], tried, settled = false;
+  /** Halves the pixels if this computer can't keep up. If that doesn't help, something else is slow, so it puts them back */
+  const pace = () => {
+    const clock = performance.now(), gap = clock - last; last = clock; if (settled || !(gap < 400)) return; gaps.push(gap); if (gaps.length < 40) return; const usual = gaps.sort((a, b) => a - b)[24]; gaps = [];
+    if (tried && usual > tried.usual * 0.88) { pixels = tried.pixels; settled = true; } else if (usual > 20 && pixels > LEAST) { tried = { usual, pixels }; pixels = Math.max(LEAST, pixels / 2); } else settled = true;
+  };
   return {
-    renderer, get sharp() { return sharp; },
+    renderer, film,
     draw(now, t, spin, tilt) {
-      // Draws fewer pixels if this computer can't keep up. If that doesn't help, something else is slow, so it goes back to full quality
-      const clock = performance.now(); if (last && !settled) { gaps.push(clock - last); if (gaps.length === 50) { const gap = gaps.sort((a, b) => a - b)[25]; gaps = []; if (tried && gap > tried.gap * 0.88) { sharp = tried.sharp; settled = true; } else if (gap > 24 && sharp > least) { tried = { gap, sharp }; sharp = Math.max(least, sharp * 0.75); } else settled = gap < 20; } } last = clock;
-      const w = Math.max(2, Math.floor(canvas.clientWidth * sharp)), h = Math.max(2, Math.floor(canvas.clientHeight * sharp)), { fov, at, to, tall = 1, drift = 0, rise = 0 } = now.camera; if (canvas.width !== w || canvas.height !== h) { renderer.setSize(w, h, false); film.size(w, h); } camera.aspect = w / h;
+      pace(); const W = canvas.clientWidth || 2, H = canvas.clientHeight || 2, sharp = Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (W * H))), w = Math.max(2, Math.floor(W * sharp)), h = Math.max(2, Math.floor(H * sharp)), { fov, at, to, tall = 1, drift = 0, rise = 0 } = now.camera; if (canvas.width !== w || canvas.height !== h) { renderer.setSize(w, h, false); film.size(w, h); above.setSize(Math.ceil(w / 3), Math.ceil(h / 3)); } camera.aspect = w / h;
       // On tall screens, step back so that nothing's cut off at the sides
       const far = Math.max(1, (tall * 1.05) / camera.aspect); camera.fov = fov; camera.position.set(...at).sub(look.set(...to)).multiplyScalar(far).add(look); const focus = now.camera.focus ?? camera.position.distanceTo(look); look.y += (far - 1) * rise; camera.position.y += (far - 1) * rise; camera.position.x += Math.sin(t * 0.2) * drift + (tilt?.x ?? 0) * 0.5; camera.position.y -= (tilt?.y ?? 0) * 0.25; camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-      // Shadows are redrawn every other frame, which nobody notices
-      if (now !== before || frame++ % 2 === 0) renderer.shadowMap.needsUpdate = true; before = now;
-      now.draw(t, now.turns ? spin : undefined); film.render(now.scene, camera, { focus, ...now.film });
+      now.draw(t, now.turns ? spin : undefined);
+      // The sky is soft, so it's painted small and stretched. It has no edges to lose
+      if (now.sky) { renderer.setRenderTarget(above); renderer.render(now.sky, camera); now.scene.background = above.texture; }
+      film.render(now.scene, camera, { focus, ...now.film });
     },
   };
 }

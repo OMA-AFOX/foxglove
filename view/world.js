@@ -45,8 +45,8 @@ export function tuft() {
   const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(N), 3)); g.setIndex(I); made(g, 'leaf', '#ffffff', new Uint8Array(O)); g.attributes.color.array.set(C); return g;
 }
 /** A daisy with fat rounded petals. The petals take the colour it's planted with */
-export function daisy(petals = 6) {
-  const part = (g, kind, colour) => made(g.index ? g.toNonIndexed() : g, kind, colour); return mergeGeometries([...Array.from({ length: petals }, (_, i) => part(new SphereGeometry(0.06, 12, 8).scale(1.05, 0.36, 0.68).translate(0.066, 0, 0).rotateZ(0.26).translate(0, 0.27, 0).rotateY((i / petals) * 6.283), 'plain', '#ffffff')), part(new SphereGeometry(0.043, 12, 8).scale(1, 0.62, 1).translate(0, 0.29, 0), 'plain', '#F5A623'), part(new CylinderGeometry(0.009, 0.012, 0.28, 6).translate(0, 0.14, 0), 'leaf', '#4C9A3A')]);
+export function daisy(petals = 6, fine = true) {
+  const part = (g, kind, colour) => made(g.index ? g.toNonIndexed() : g, kind, colour); return mergeGeometries([...Array.from({ length: petals }, (_, i) => part(new SphereGeometry(0.06, fine ? 12 : 7, fine ? 8 : 4).scale(1.05, 0.36, 0.68).translate(0.066, 0, 0).rotateZ(0.26).translate(0, 0.27, 0).rotateY((i / petals) * 6.283), 'plain', '#ffffff')), part(new SphereGeometry(0.043, fine ? 12 : 7, fine ? 8 : 4).scale(1, 0.62, 1).translate(0, 0.29, 0), 'plain', '#F5A623'), part(new CylinderGeometry(0.009, 0.012, 0.28, 6).translate(0, 0.14, 0), 'leaf', '#4C9A3A')]);
 }
 const cache = new Map(); export function breezy(time, reach, two = false) { const k = `${reach}${two}`; if (!cache.has(k)) cache.set(k, dress(new MeshStandardMaterial({ vertexColors: true, side: two ? DoubleSide : 0 }), { wind: { time, reach } })); return cache.get(k); }
 export { STUFF };
@@ -72,10 +72,10 @@ export const dome = (scene, top, low, extra = '') => { const m = new Mesh(new Sp
 export const CLOUDS = 'float k = smoothstep(0.5, 0.72, fbm(vec3(q.xz / (q.y + 0.22) * 1.1, 1.0))) * smoothstep(0.0, 0.12, q.y); c = mix(c, vec3(1.0, 0.99, 0.97), k * 0.85);';
 
 /** Grass, daisies and foxgloves over a piece of land. open(x, z) is false where nothing should grow */
-export function grow(scene, P, land, roll, { tufts, flowers, area, open = () => true, beds = [], size = 0.17, middle = [0, 0] }) {
+export function grow(scene, P, land, roll, { tufts, flowers, area, open = () => true, beds = [], size = 0.17, fine = true, middle = [0, 0] }) {
   const spots = (n, s, thick, lean) => { const o = []; let tries = 0; while (o.length < n && tries++ < n * 12) { const x = middle[0] + (roll() - 0.5) * area[0], z = middle[1] + (roll() - 0.5) * area[1]; if (thick(x, z) > roll() && open(x, z)) o.push([x, z, s * (0.7 + roll() * 0.6), (roll() - 0.5) * lean]); } return o; }, ground = land.height;
   plant(scene, tuft(), breezy(time, 0.7, true), spots(Math.round(tufts * much), size, (x, z) => 0.3 + 0.7 * smooth(0.35, 0.65, drift(x * 0.9 + 40, z * 0.9)), 0.5), { ground, roll, shadow: false, colour: (x, z) => land.tone(x, z).map((v) => v * (0.92 + roll() * 0.3)) });
-  plant(scene, daisy(), breezy(time, 0.5), spots(flowers, 1.05, (x, z) => 0.06 + smooth(0.55, 0.75, drift(x * 0.6 + 80, z * 0.6)), 0.35), { ground, roll, colour: DAISIES });
+  plant(scene, daisy(6, fine), breezy(time, 0.5), spots(flowers, 1.05, (x, z) => 0.06 + smooth(0.55, 0.75, drift(x * 0.6 + 80, z * 0.6)), 0.35), { ground, roll, colour: DAISIES });
   const g = beds.flatMap(([x, z, n, w, s = 1]) => Array.from({ length: n }, (_, i) => { const a = i * 2.4 + roll(), r = w * Math.sqrt((i + 0.4) / n); return [x + Math.cos(a) * r, z + Math.sin(a) * r * 0.8, s * (0.75 + roll() * 0.4), (roll() - 0.5) * 0.14]; })); if (g.length) plant(scene, P.glove, breezy(time, 0.05), g, { ground, roll, colour: ['#FFFFFF', '#FFFFFF', '#E8D0FF', '#FFE4F4'] });
   return spots;
 }
