@@ -60,6 +60,6 @@ export async function makeTitle(canvas, { small = false } = {}) {
     flock.forEach((j) => { const { at, i } = j, w = Math.sin(t * 7 + i * 2); j.root.position.copy(k.root.position).addScaledVector(at, v.size * 0.8); j.root.position.y += Math.sin(t * 1.3 + i) * 0.25; j.root.rotation.set(0, -2.3 + i * 0.25, -0.2); j.wings.forEach((g, n) => g.rotation.set((n ? 1 : -1) * (1.25 + w * 0.55), 0, 0.5)); });
     seeds.forEach(([a, b, c, d], i) => { const u = (a + t * (0.035 + d * 0.03)) % 1; o.position.set(9 - u * 20, 0.3 + b * 4.6 + Math.sin(t * 0.9 + i) * 0.35 + u * 1.2, -3 + c * 8.5); o.rotation.set(t * (1 + d) + i, t * 1.3 + i * 2, t * 0.7 + i); o.scale.setScalar(0.8 + d * 0.8); o.updateMatrix(); petals.setMatrixAt(i, o.matrix); }); petals.instanceMatrix.needsUpdate = true;
   } };
-  return { stage, draw(t, tilt) { time.value = t; now.view = innerWidth < innerHeight * 0.9 ? TALL : WIDE; now.camera = now.view.camera; stage.draw(now, t, undefined, tilt); } };
+  return { stage, scene, draw(t, tilt) { time.value = t; now.view = innerWidth < innerHeight * 0.9 ? TALL : WIDE; now.camera = now.view.camera; stage.draw(now, t, undefined, tilt); } };
 }
 export { joint };

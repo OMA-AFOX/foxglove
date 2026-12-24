@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; }
 body { background: #6fc3ee url(./still.jpg) 70% 50% / cover; color: #fff; font: 500 19px/1.45 ui-rounded, 'SF Pro Rounded', Nunito, system-ui, sans-serif; }
-#stage { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.25s; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .ready #stage { opacity: 1; }
 .home { position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); z-index: 1; padding: 8px 14px; border-radius: 99px; background: #fff6e3; color: #3b2430; font-size: 15px; font-weight: 600; text-decoration: none; }
 .home:hover { background: #ffd23f; }
@@ -18,7 +18,7 @@ strong { display: inline-block; padding: 6px 14px; border: 3px solid #3b1d5c; bo
 @media (max-aspect-ratio: 9/10) {
   body { background-image: url(./still-tall.jpg); background-position: 50% 50%; }
   main { inset: 0; width: auto; display: flex; flex-direction: column; align-items: center; padding: calc(max(16px, env(safe-area-inset-top)) + 62px) 22px max(26px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; }
-  h1 { font-size: clamp(54px, 19.5vw, 120px); }
+  h1 { font-size: min(19.5vw, 9.4vh); }
   p { max-width: 340px; margin: auto 0 14px; }
 }
 @media (max-height: 460px) { h1 { font-size: 54px; } p { margin: 12px 0; font-size: 16px; } }
