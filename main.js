@@ -11,4 +11,4 @@ try {
   else if (still) { title.draw(2); addEventListener('resize', () => title.draw(2)); }
   else { const start = performance.now(), frame = (now) => { tilt.x += (to.x - tilt.x) * 0.05; tilt.y += (to.y - tilt.y) * 0.05; title.draw(Math.max(0, now - start) / 1000, tilt); requestAnimationFrame(frame); }; requestAnimationFrame(frame); }
   document.body.classList.add('ready');
-} catch (e) { console.error(e); /* without 3D, the words still show on a blue sky */ }
+} catch (e) { console.error(e); /* without 3D, the words still show over still.jpg */ }

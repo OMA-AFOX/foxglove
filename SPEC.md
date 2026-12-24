@@ -657,7 +657,7 @@ The game picks a setting in the first few seconds and lowers it if it can't keep
 
 ## 17. Screens and saving
 
-- **Title:** the fox on the Sundial hill, with the real time of day in the player's own timezone.
+- **Title:** the fox on the Sundial hill. Morning, day or evening follows the player's own clock, and after dark it shows daytime, so the first thing anyone sees is sunny.
 - **While playing:** hearts and petals top left, buttons under them, a small sundial top right, and the coat, sling and jars bottom right. They fade when nothing's happening.
 - **Map:** fills in as you go. You can put down 12 pins. Shows how many finds are left in a square once you've met Marigold.
 - **Talking:** a small bubble by the speaker with up to 2 lines. Any button moves on.

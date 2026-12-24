@@ -19,7 +19,8 @@ const DAY = {
   evening: { sun: '#FFBC78', power: 4, up: 0.5, side: 0.95, top: '#5A93D6', low: '#FFD3A0', shade: '#C8BFE0', earth: '#A9A860', fill: 1.75 },
   night: { sun: '#A9C4FF', power: 1.7, up: 1, side: -0.7, top: '#24458C', low: '#7FA5DE', shade: '#6C92D8', earth: '#3E6A72', fill: 1.35 },
 };
-export const timeOfDay = (hour) => (hour < 5 || hour >= 20 ? 'night' : hour < 9 ? 'morning' : hour < 17 ? 'day' : 'evening');
+/** Follows the player's clock, but never opens on night: the first thing anyone sees should be sunny */
+export const timeOfDay = (hour) => (hour >= 5 && hour < 9 ? 'morning' : hour >= 17 && hour < 20 ? 'evening' : 'day');
 
 /** Makes a material sway in the wind. Higher points move further */
 function swaying(material, time, reach) {
