@@ -43,7 +43,7 @@ export function makeTitle(canvas, { when = timeOfDay(new Date().getHours()), sma
 
   const aim = new Vector3(light.side, light.up, 0.62).normalize(), sun = new DirectionalLight(light.sun, light.power);
   sun.position.copy(aim).multiplyScalar(60).add(new Vector3(0, 5, 0)); sun.target.position.set(0, 4, 0); sun.castShadow = true; sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 14, bottom: -14, near: 10, far: 120 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.07; sun.shadow.radius = 4;
+  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 14, bottom: -14, near: 10, far: 120 }); sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.09; sun.shadow.radius = 2;
   scene.add(sun, sun.target, new HemisphereLight(light.shade, light.earth, light.fill));
 
   scene.add(new Mesh(new SphereGeometry(300, 24, 16), new ShaderMaterial({
@@ -126,7 +126,7 @@ export function makeTitle(canvas, { when = timeOfDay(new Date().getHours()), sma
   const cloudy = new MeshStandardMaterial({ color: night ? '#9DB8EA' : '#ffffff', roughness: 1, emissive: light.low, emissiveIntensity: night ? 0.12 : 0.85, fog: false });
   const clouds = [[-52, 22, -150, 1.5], [18, 30, -175, 1.9], [66, 19, -160, 1.4], [-95, 27, -180, 1.8], [105, 30, -185, 1.7]].map(([x, y, z, s]) => { const m = new Mesh(join(...[[0, 0, 0, 5], [5, -0.6, 1, 3.9], [-5.2, -0.8, 0.6, 3.7], [9.2, -1.6, 0, 2.4], [-9.3, -1.8, 0, 2.3], [2, 2.6, -0.5, 3.6]].map(([a, b, e, r]) => new SphereGeometry(r, 18, 12).scale(1, 0.74, 0.8).translate(a, b, e))), cloudy); m.position.set(x, y, z); m.scale.setScalar(s); scene.add(m); return m; });
 
-  const fox = makeFox(); fox.root.position.set(0.85, ground(0.85, 1.6) + 0.04, 1.6); fox.root.rotation.y = -0.98; fox.root.scale.setScalar(1.12); scene.add(fox.root);
+  const fox = makeFox(); fox.root.position.set(0.85, ground(0.85, 1.6) + 0.04, 1.6); fox.root.rotation.y = -1.5; fox.root.scale.setScalar(1.3); scene.add(fox.root);
 
   // Drifting seeds by day, fireflies by night
   const motes = new InstancedMesh(new SphereGeometry(1, 8, 6), new MeshStandardMaterial({ color: '#ffffff', emissive: night ? '#FFE27A' : '#ffffff', emissiveIntensity: night ? 2.2 : 0.35 }), 46), drift = Array.from({ length: 46 }, () => [(roll() - 0.5) * 20, roll() * 3.4 + 0.3, (roll() - 0.5) * 11 + 1, roll() * 6.28, 0.016 + roll() * 0.022]); motes.frustumCulled = false; scene.add(motes);

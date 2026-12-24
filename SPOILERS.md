@@ -40,6 +40,30 @@ The Golden Hours go home. The valley gets its days back. The Sundial, now that a
 
 **What this means for Tailwind:** its plan says the seventh world reveals why he wanted the wind. This is why, so keep the two in step. If Tailwind gets there first, it should end before the egg hatches.
 
+## Finding the Souldier
+
+*A proposal. Arthur may have a better place for him.*
+
+He appears only after the ending, and only to a fox with all 12 petals, so everyone who meets him has 10 hearts and Sunthorn.
+
+**The hints, faintest first**
+
+- From the first day, one of the Standing Stones (C3) is a different colour from the rest. It's warm when you touch it.
+- The dancing Rattlers always leave a gap in the circle at that stone. Ask one and he says, "That's *his* place."
+- After the ending, foxgloves have grown round it, and there's a purple light on the hill at sunset that you can see from the village.
+- Corvin, if you ask about the light: "Not one of ours. He was here before us. He's very polite."
+
+**The way in.** Stand in the gap at sunset with the sword put away (hold still for 5 seconds, no buttons). The stones hum, the mist comes up, and the ring is somewhere else. It's a shore between two places. He's already there, with his back to you. He turns round.
+
+**What he says.** Four lines at most in the whole fight. Drafts, for Arthur to change:
+
+- On arriving: "Ah. A fox." Then: "Good. Ready when you are."
+- On losing to him: "Again?"
+- At the start of the third part: nothing. He takes his gauntlets off the sword, salutes, and picks it up again.
+- When beaten: "Thank you. That was a long wait."
+
+**Afterwards.** Back in the valley it's morning. His sword is in the gap in the circle. The Rattlers dance round it, and they no longer leave a space.
+
 ## Corvin's lost thing (quest 11)
 
 A tin whistle, in Cloudnest room 6. In the last fight he plays it once, and the King stops to listen for 6 seconds.

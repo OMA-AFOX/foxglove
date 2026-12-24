@@ -1,6 +1,6 @@
 # Where the build has got to
 
-**Now:** step 0 is finished. Waiting for Arthur's thoughts on [SPEC.md](SPEC.md).
+**Now:** step 0. The plan has Arthur's changes in it, and the look is at [`art/`](https://afox.im/experiments/foxglove/art/) for him to approve. **Don't start step 1 until he has.**
 **Next:** step 1, the fox in one meadow.
 **Half-done work:** none.
 
@@ -15,7 +15,9 @@
 
 ## What the title screen left ready to use
 
-- `view/kit.js`: smooth, rounded models made in code. `view/fox.js`: the fox, jointed, with an idle pose. Both are meant for the game too.
+- `view/kit.js`: smooth, rounded models made in code. `view/fox.js`: the hero, fully jointed, with `stand` and `swing` poses. Both are meant for the game too.
+- `view/foes.js`: Jackdaw, Rook Guard, Rattler, the Souldier and a teaspoon. `view/effects.js`: flames, auras and the sword's crescent. `view/scenery.js`: grass, flowers, trees, house, bridge, fence, sheep, campfire.
+- `art/look.js`: four scenes made from those. `game()` uses the real camera from SPEC section 4, so it's the best starting point for step 1.
 - `view/title.js`: swaying grass and flowers by the thousand, sea, sky, and light for four times of day. Try `?when=morning`, `day`, `evening` or `night`. The game's own versions should start from these.
 - `vendor/three.js` holds only the parts of three.js in use. To add more, bundle it again with esbuild from an entry file that lists the exports.
 - `?still` stops the animation and gives you `__draw(seconds)`, for taking pictures in tests.
@@ -33,11 +35,14 @@
 - [ ] **8** Act 2: the beach and the Sunken Temple
 - [ ] **9** Act 3: the mountain and the Windworks
 - [ ] **10** Cloudnest, the Crow King and the ending
-- [ ] **11** Everything left, balance, phones, trailer
+- [ ] **11** The Souldier
+- [ ] **12** Everything left, balance, phones, trailer
 
 ## Changes to the plan
 
-None yet. When something in SPEC.md changes, add a line here: the date, what changed and why.
+When something in SPEC.md changes, add a line here: the date, what changed and why.
+
+- **23 December 2026.** From Arthur: three and a half hours is the right length, the humour stays, no jump button. The fox now stands on two legs and looks heroic. Added the Souldier, a hidden last boss, with his own build step (11, so "everything left" is now 12). Added `art/`, so the look can be agreed before building.
 
 ## Known problems
 

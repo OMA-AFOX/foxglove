@@ -1,6 +1,6 @@
 # Foxglove: the full plan
 
-A sunny adventure seen from above at an angle, like a beautiful toy world. You're a fox whose tail picks up whatever you dip it in. The Crow King is stealing the daylight, and you want it back.
+A sunny adventure seen from above at an angle, like a beautiful toy world. You're a valiant fox with a sword, and a tail that picks up whatever you dip it in. The Crow King is stealing the daylight, and you want it back.
 
 **How to use this file.** It says what the game is. [PROGRESS.md](PROGRESS.md) says what's been built and what comes next. When something changes while building, change it here too, so the two never disagree. The ending and the secret answers are in [SPOILERS.md](SPOILERS.md), so Arthur can play them fresh.
 
@@ -16,6 +16,12 @@ A sunny adventure seen from above at an angle, like a beautiful toy world. You'r
 - **Bright and upbeat.** Mostly daylight. There can be a night with skeletons, but the game is never spent walking around in the dark.
 - The hero is a **fox**. Some of the villagers are foxes too, though not all of them.
 - The villain is the **Crow King**, as in Tailwind and The Crow's Deck.
+- About **three and a half hours** long is right.
+- **Dry, silly British humour** throughout.
+- **No jump button.**
+- The hero is a **valiant fox who stands on two legs**, with clothes, boots and a sword. Not an animal on all fours.
+- There's a **final hidden boss, the hardest of all: the Souldier.** A dead soldier caught between life and death, ghoulish, with a purple aura. He's the hero of another of Arthur's ideas, so he's **not evil**. He has a good heart, he's been waiting for a worthy challenger so that he can move on to the next plane, and when he's beaten he does.
+- The look gets agreed before the game gets built. It's at [`art/`](https://afox.im/experiments/foxglove/art/).
 - This specification comes first. The game is then built from it a piece at a time, and things can be added or dropped along the way.
 
 **Proposed, and open to change:** everything else below, including names, numbers, maps and quests.
@@ -48,7 +54,7 @@ The thief is the **Crow King**. Last time he took the wind, and this time he wan
 
 **Tone:** warm, dry and a bit silly. Nobody makes speeches. A villager says two or three short lines, and says something new after each act.
 
-**How long it should take:** about an hour for each of Acts 1 and 2, and about ninety minutes for Act 3 and the finale. These are targets until someone has played it.
+**How long it should take:** about an hour for each of Acts 1 and 2, and about ninety minutes for Act 3 and the finale. That's three and a half hours, and the Souldier is extra. These are targets until someone has played it.
 
 ---
 
@@ -87,7 +93,11 @@ What that shows:
 
 ## 5. The fox
 
-The same fox as in Tailwind: orange, with a teal scarf. One unit is about a metre, and she's 1.1 units tall.
+The same fox as in Tailwind, grown into a hero: on two legs, chin up, with a cream tunic, a teal and gold tabard, one steel shoulder guard, leather boots and gauntlets, and a teal scarf long enough to stream out behind like a cape. The tail is as big as the rest of her, because it does half the work.
+
+One unit is about a metre. She's 1.6 units tall, plus ears. In a fight she stands tall between swings and holds the sword up and ready. She salutes anyone who fights fairly.
+
+The model is `view/fox.js`.
 
 | Thing | Value |
 | --- | --- |
@@ -483,6 +493,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 | Old Barnacle | 120 | Thorn, 11 a combo | 11 | 3 min |
 | The Clockwork Cockerel | 132 | Thorn, 11 a combo | 12 | 3–4 min |
 | The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
+| **The Souldier** (hidden) | 420 | Sunthorn, 18 a combo | 24 | 8–10 min |
 
 **The Wasp Baroness.** Enormous, wearing a stolen crown of wax.
 1. She dives along a line you can see. Honey the floor and she sticks for 3.5 s.
@@ -503,6 +514,31 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 1. *240 to 160, the throne room.* He fights as he did in Tailwind: he dives, and his beak gets stuck in the floor for 3 s. This time the floor's silver, so heat it first and he can't pull free for 5.
 2. *160 to 80.* He puts on the three Golden Hours, and wherever he isn't becomes night. Rattlers climb out. They don't like him either: knock a Golden Hour loose and light falls on them, and they turn on him.
 3. *80 to 0, the roof.* He takes to the air over a sea of cloud. You follow on warm air, using any coat you like, with every one you've learned to use somewhere on that roof.
+
+### The Souldier: the hidden last fight
+
+**Who he is.** A dead soldier who never quite left. He's twice the fox's height and hangs a little way off the ground, because his legs fade out before they reach it. Black armour, tall horns rising from the collar, a plain domed helm, pale light showing through the ribs, a torn coat that moves in a wind nobody else can feel, and a long black sword held point down. Purple and magenta fire streams off one side of him.
+
+**What he's like.** Courteous, tired and kind. He isn't guarding anything, hasn't stolen anything and doesn't hate anyone. He's waiting for someone good enough to beat him, because that's how he gets to move on. He has the only serious lines in the game, and very few of them. *Arthur's character: nothing about his past gets made up here. Ask Arthur.*
+
+**Where he is.** Only for players who've finished the story and gone looking. How to find him is in [SPOILERS.md](SPOILERS.md).
+
+**How the fight should feel.** The hardest thing in the game, and completely fair. No helpers, no tricks with the scenery, no crowd. He salutes before the first blow. Every attack is slow to start, clear to read and heavy when it lands: 3 or 4 half hearts. You get 1.5 to 2.5 seconds to answer, where other bosses give you 3 or 4. Lose, and you're standing in front of him again within two seconds. He nods and lifts the sword.
+
+1. *420 to 280: the sword.* Long sweeps, a rising cut and a plunge that leaves the blade in the ground for 2 s. He never swings more than three times in a row. This part is all rolling and swordplay.
+2. *280 to 140: the fire.* His aura comes off and leaves trails on the ground, and he can step through the mist from one side of the ring to the other. The mist thickens where he'll appear, 0.6 s before he does. **His fire can be picked up:** dip your tail in a trail and you're wearing **Soul**, the fifth coat, found nowhere else. It's the only thing that breaks his guard.
+3. *140 to 0: the man.* The fire goes out. He lands, on his own two feet for the first time, and fights at your speed with everything he's shown you so far, one move flowing into the next. There's nothing new to learn here. It's only you and him.
+
+**When he's beaten** he doesn't fall. He kneels, thanks you, and looks up. The mist clears, it's morning, and he walks into it and is gone. His sword stays standing in the ring with foxgloves growing round it, and it's there for good.
+
+**Reward:** the tail can burn purple from then on, for show. No scoreboard and no fuss.
+
+| Setting | He has | He hits for |
+| --- | --- | --- |
+| Normal | 420 | 3–4 half hearts |
+| Gentle mode | 420 | Half that, like everything else |
+
+The model is `makeSouldier` in `view/foes.js`. *The fight, the numbers, the Soul coat, the ending's details and the reward are proposals.*
 
 ---
 
@@ -591,6 +627,10 @@ One each, numbered in the table of squares in section 8. The answers are in [SPO
 | 18 | The Bell charm, free |
 | 24 | A golden scarf, and the Crow King sulks in the credits |
 
+### And one more thing
+
+The Souldier isn't on the map, isn't in any quest list and isn't counted in a player's percentage. Someone who finishes the game without him should still feel they've finished it.
+
 ### A thank-you to Tailwind players
 
 If the same browser has a Tailwind save with all 24 feathers, the fox can wear her **golden tail** here from the start. It's only for show. Foxglove reads that save and never changes it.
@@ -602,6 +642,9 @@ If the same browser has a Tailwind save with all 24 feathers, the fox can wear h
 **In one line:** a hand-made miniature on a sunny windowsill.
 
 - Rounded, chunky shapes with soft bevelled edges. Smooth shading, not faceted. Big readable outlines: you can name anything by its shadow.
+- People and animals who talk stand on two legs and wear clothes. Sheep, chickens and bees don't.
+- Everyone is built to be read from above: big heads, big hands, one strong colour each.
+- The Souldier's ring is the one place that looks different: teal, blue and purple mist. It's still luminous, never black.
 - Everything moves a little: grass, bunting, washing, smoke, water, ears.
 - Slight blur at the very top and bottom of the screen for the miniature feel. Gentle glow on bright things. No heavy effects.
 
@@ -614,6 +657,7 @@ If the same browser has a Tailwind save with all 24 feathers, the fox can wear h
 | Chalk, marble, sand | `#FFF6E3` `#F1E2BF` `#D9C49A` |
 | Fox and scarf | `#F0742B` `#FFF1DC` `#3B2430` / `#1AB3A3` |
 | Crow King and his army | `#2B2140` `#4B3B75` `#C9CEDA` |
+| The Souldier | Armour `#1B1526` `#5A4C75`, fire `#EE2FB8` `#7A2FC0`, light `#CFE3EA`, his sky `#5FA9CC` `#215C78` |
 | Night | Moonlight `#A9C4FF`, shadows `#2E4A7D`. Never pure black |
 
 **Sun through the day:** morning light `#FFE0A8` from the east at 25°, noon `#FFFBEF` at 62°, late afternoon `#FFC56B` from the west at 28°, sunset `#FF8F5A` at 9°, moon `#A9C4FF` at 48°.
@@ -648,6 +692,7 @@ The game picks a setting in the first few seconds and lowers it if it can't keep
 | Highwind | Mountain | Wide strings, whistle, big drums far away |
 | Bedtime for Badgers | Night | Pizzicato and xylophone, creeping but funny |
 | The Great Hive, The Sunken Temple, The Windworks, Cloudnest | Dungeons | Honeyed organ / glass and harp / ticking and brass / a grand, wonky march |
+| Stand Easy | The Souldier | Slow, only a cello and a drum at first. It adds an instrument for each part of the fight, and ends on the main theme played by one whistle |
 | Champion, The King of Spoons | Bosses | Fast. The King's is Tailwind's castle tune, turned round |
 
 - **Effects** are made on the spot, as in the other games. The fox's feet sound different on grass, sand, wood, stone, water and snow. Every attack has its own warning sound.
@@ -679,6 +724,7 @@ Plain files with no build step, like the other experiments, so it's published by
 | `sound/` | Effects and music |
 | `ui/` | Title, map, talking, menus, touch controls |
 | `design/` | This plan's map and checks |
+| `art/` | The look, in four live scenes |
 | `test/` | Automatic players |
 
 **Why keep the game apart from the drawing?** So that automatic players can run through it in seconds without a screen, to prove it can be finished after every change.
@@ -701,7 +747,7 @@ Each step ends with something that works and is published. [PROGRESS.md](PROGRES
 
 | Step | What gets built | Finished when |
 | --- | --- | --- |
-| **0** | Repo, plan, title screen | Done with this commit |
+| **0** | Repo, plan, title screen, the look | Arthur is happy with [`art/`](https://afox.im/experiments/foxglove/art/) |
 | **1** | The fox in one meadow: moving, rolling, sword, camera, grass, light | Running about is fun with nothing else there |
 | **2** | The tail: ground grid, four coats, everything in the reaction table | You can burn, flood, stick and shock a test field |
 | **3** | First enemies: Jackdaw, Guard, Snapper, Slug, Hornet, Rollerbeetle | A fight in the meadow is worth repeating |
@@ -712,7 +758,8 @@ Each step ends with something that works and is published. [PROGRESS.md](PROGRES
 | **8** | Beach, pools, lagoon, swimming. The Sunken Temple | Act 2 is complete |
 | **9** | The mountain, gliding. The Windworks | Act 3 is complete |
 | **10** | Cloudnest, the Crow King, the ending | The game can be finished |
-| **11** | Remaining finds, balance, phones, trailer | Nothing left on the list |
+| **11** | The Souldier | He's fair, he's the hardest fight in the game, and Arthur recognises him |
+| **12** | Remaining finds, balance, phones, trailer | Nothing left on the list |
 
 Until step 6 is done, the public page stays "under construction". After that, each finished act ends on a proper "to be continued" screen.
 
@@ -736,4 +783,4 @@ In this order. The first ones cost least to lose.
 5. Cloudnest's four wings become two
 6. Dungeon 3 joins Cloudnest as one big finale
 
-**Never drop:** the feel of the fox, the tail and its reactions, the daylight, or a proper ending.
+**Never drop:** the feel of the fox, the tail and its reactions, the daylight, a proper ending, or the Souldier.
