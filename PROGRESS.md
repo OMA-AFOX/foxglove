@@ -1,0 +1,44 @@
+# Where the build has got to
+
+**Now:** step 0 is finished. Waiting for Arthur's thoughts on [SPEC.md](SPEC.md).
+**Next:** step 1, the fox in one meadow.
+**Half-done work:** none.
+
+## How to pick this up
+
+1. Read `SPEC.md` sections 1, 18 and 19, then the section for the step you're on. The build order says when each step counts as finished.
+2. `git log` shows what was done last. This file says what was about to happen next.
+3. Run `node design/check.mjs`, and `node --test` once there are tests.
+4. To see it: `python3 -m http.server` in this folder.
+5. Pushing here doesn't publish it. The site copies this repo when it's deployed: see `scripts/deploy.sh` in [arthur-fox-consulting](https://github.com/OMA-AFOX/arthur-fox-consulting).
+6. Update this file in the same commit as the work.
+
+## What the title screen left ready to use
+
+- `view/kit.js`: smooth, rounded models made in code. `view/fox.js`: the fox, jointed, with an idle pose. Both are meant for the game too.
+- `view/title.js`: swaying grass and flowers by the thousand, sea, sky, and light for four times of day. Try `?when=morning`, `day`, `evening` or `night`. The game's own versions should start from these.
+- `vendor/three.js` holds only the parts of three.js in use. To add more, bundle it again with esbuild from an entry file that lists the exports.
+- `?still` stops the animation and gives you `__draw(seconds)`, for taking pictures in tests.
+
+## Steps
+
+- [x] **0** Repo, plan, map, title screen, listed on the experiments page
+- [ ] **1** The fox in one meadow
+- [ ] **2** The tail and its reactions
+- [ ] **3** First enemies
+- [ ] **4** Village, people, shop, saving, map
+- [ ] **5** The rest of Act 1's land, day and night
+- [ ] **6** The Great Hive and the Wasp Baroness
+- [ ] **7** Act 1's quests, music and polish. Arthur plays it
+- [ ] **8** Act 2: the beach and the Sunken Temple
+- [ ] **9** Act 3: the mountain and the Windworks
+- [ ] **10** Cloudnest, the Crow King and the ending
+- [ ] **11** Everything left, balance, phones, trailer
+
+## Changes to the plan
+
+None yet. When something in SPEC.md changes, add a line here: the date, what changed and why.
+
+## Known problems
+
+None yet.

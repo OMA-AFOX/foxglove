@@ -1,0 +1,1 @@
+{ "name": "foxglove", "private": true, "type": "module", "scripts": { "test": "node design/check.mjs" } }

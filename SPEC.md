@@ -1,0 +1,739 @@
+# Foxglove: the full plan
+
+A sunny adventure seen from above at an angle, like a beautiful toy world. You're a fox whose tail picks up whatever you dip it in. The Crow King is stealing the daylight, and you want it back.
+
+**How to use this file.** It says what the game is. [PROGRESS.md](PROGRESS.md) says what's been built and what comes next. When something changes while building, change it here too, so the two never disagree. The ending and the secret answers are in [SPOILERS.md](SPOILERS.md), so Arthur can play them fresh.
+
+**Contents:** [1 Decisions](#1-whats-been-decided) · [2 Story](#2-story) · [3 A typical ten minutes](#3-a-typical-ten-minutes) · [4 Controls and camera](#4-controls-and-camera) · [5 The fox](#5-the-fox) · [6 The tail](#6-the-tail) · [7 Items and money](#7-items-and-money) · [8 The valley](#8-the-valley) · [9 Day and night](#9-day-and-night) · [10 Enemies](#10-enemies) · [11 Dungeons](#11-dungeons) · [12 Bosses](#12-bosses) · [13 People and quests](#13-people-and-quests) · [14 Things to find](#14-things-to-find) · [15 Look](#15-look) · [16 Sound](#16-sound) · [17 Screens and saving](#17-screens-and-saving) · [18 How it's built](#18-how-its-built) · [19 Build order](#19-build-order) · [20 If something has to go](#20-if-something-has-to-go)
+
+---
+
+## 1. What's been decided
+
+**By Arthur (December 2026)**
+
+- A 2.5D adventure in the spirit of classic top-down Zelda games, with its own world, characters and ideas.
+- **Bright and upbeat.** Mostly daylight. There can be a night with skeletons, but the game is never spent walking around in the dark.
+- The hero is a **fox**. Some of the villagers are foxes too, though not all of them.
+- The villain is the **Crow King**, as in Tailwind and The Crow's Deck.
+- This specification comes first. The game is then built from it a piece at a time, and things can be added or dropped along the way.
+
+**Proposed, and open to change:** everything else below, including names, numbers, maps and quests.
+
+**The three rules for every choice**
+
+1. **Is it a nice place to be?** Colour, warmth and movement come before gloom.
+2. **Does the tail do something here?** Every room, enemy and secret should react to at least one coat.
+3. **Can it be finished?** One superb area beats three thin ones. Nothing half-made gets published.
+
+---
+
+## 2. Story
+
+The fox from Tailwind sails into Foxglove Valley for the Honey Fair. It ought to be four in the afternoon, but the sun is already going down.
+
+The valley tells the time by the **Great Sundial** on the hill above the village, and its three **Golden Hours** have been stolen. Without them the days are too short, and the old badger army under the graveyard keeps waking up. The badgers aren't evil. They're skeletons who'd like to go back to sleep, and they're grumpy about it.
+
+The thief is the **Crow King**. Last time he took the wind, and this time he wants the daylight. He's given one Golden Hour to each of his three champions, and he's taken every teaspoon in the village as well, because he can't help himself around shiny things.
+
+**Shape of the story**
+
+| Part | What happens | What changes in the world |
+| --- | --- | --- |
+| Opening | You arrive by boat, find the fair called off, and see him fly off with the last Golden Hour. | You get the wooden sword. |
+| Act 1 | The Great Hive has been taken over by wasps. | First Golden Hour back. The fair's bunting goes up. |
+| Act 2 | Something is wearing the Sunken Temple's bell. | Second Golden Hour back. The beach café opens. |
+| Act 3 | The Windworks on the mountain is running backwards. | Third Golden Hour back. The Sundial shines. |
+| Finale | Up to Cloudnest, the castle in the clouds. | See [SPOILERS.md](SPOILERS.md). |
+
+**Tone:** warm, dry and a bit silly. Nobody makes speeches. A villager says two or three short lines, and says something new after each act.
+
+**How long it should take:** about an hour for each of Acts 1 and 2, and about ninety minutes for Act 3 and the finale. These are targets until someone has played it.
+
+---
+
+## 3. A typical ten minutes
+
+You leave the inn in the morning with a jar of honey. A Rook Guard is blocking the bridge behind his bin lid. You honey the lid, it sticks to the floor, and you walk round him. Over the bridge there's a wall of brambles, but the nearest fire is back at the smithy, so you light your tail and run for it, going *around* the stream so it doesn't go out. The brambles burn. So does the long grass, and two Jackdaws with it. Behind the brambles there's a teaspoon and a locked gate with a bell high above it. You can't reach the bell yet. You put a pin on the map and carry on.
+
+What that shows:
+
+- **Carrying a coat from its source to where it's needed** is the basic puzzle, and the journey is part of it.
+- **The same tool fights and solves puzzles.**
+- **You always see something you can't do yet**, and remember it.
+
+---
+
+## 4. Controls and camera
+
+| Action | Keyboard and mouse | Controller | Phone |
+| --- | --- | --- | --- |
+| Move | WASD or arrows | Left stick | Left thumb, anywhere on the left half |
+| Sword | J or left click. Hold to charge a spin | X / Square | Large button |
+| Tail | K or right click | Y / Triangle | Tail button, tinted by the coat you're wearing |
+| Roll | Space | A / Cross | Swipe on the right half, or the roll button |
+| Sling (hold, aim, let go) | L or middle click | Right trigger | Hold and drag the sling button |
+| Use the jar | Q | B / Circle | Jar button |
+| Talk, open, pick up, throw | E | A / Cross when something's near | The roll button changes when something's near |
+| Map | M or Tab | View button | Tap the small sundial |
+| Pause | Esc | Menu button | Pause button |
+
+- With a mouse, the fox faces the pointer when attacking. Otherwise she attacks the way she's facing, with a gentle pull (up to 25°) towards the nearest enemy.
+- Buttons can be changed. Presses made up to 0.15 seconds early still count.
+
+**Camera:** fixed direction, looking down at 52°. Narrow lens (28°) so it reads like a miniature. About 20 × 12 units are in view on a laptop. It leads the fox by up to 2 units, eases in by 15% indoors and out by 20% for bosses. It never spins. Anything tall between the camera and the fox fades to 25%.
+
+---
+
+## 5. The fox
+
+The same fox as in Tailwind: orange, with a teal scarf. One unit is about a metre, and she's 1.1 units tall.
+
+| Thing | Value |
+| --- | --- |
+| Run | 5.2 units a second. Reaches full speed in 0.08 s, stops in 0.06 s |
+| Roll | 3.6 units in 0.42 s. Can't be hurt from 0.04 s to 0.30 s. Next roll after 0.12 s |
+| Swim (needs the Diving Cap) | 3.4 units a second. Dive for up to 8 s |
+| Glide (needs the Kite Tail) | Falls at 1.2 units a second, moves at 6 |
+| Steps and ledges | Walks up 0.5. Hops off ledges by herself. No jump button |
+| Health | Starts at 4 hearts. Damage is counted in **half hearts**, so that's 8 |
+| Most health | 10 hearts: 4 to start, 3 from bosses, 3 from petals (4 petals each) |
+| After being hit | Can't be hurt for 0.9 s |
+| At zero | Wakes at the last bed or campfire with everything kept and 3 hearts. Nothing is lost |
+
+**Swords.** Damage for the first, second and third swing of a combo, then the charged spin.
+
+| Sword | Combo | Full combo | Spin | Where |
+| --- | --- | --- | --- | --- |
+| Wooden sword | 2 / 2 / 3 | 7 | 4 | The harbour, at the start |
+| Thorn | 3 / 3 / 5 | 11 | 7 | Tansy the smith, after Act 1 |
+| Sunthorn | 5 / 5 / 8 | 18 | 12 | The Sundial, after Act 3 |
+
+- Swings land at 0.10 s and take 0.28, 0.28 and 0.42 s. A roll can cut any of them short.
+- Reach is 1.7 units over 110°. The spin reaches 2.3 all the way round after 0.7 s of holding.
+- Every hit freezes both sides for a moment (0.05 s, or 0.09 s on a finisher), knocks the enemy back and throws up a few bits. This is what makes it feel good, so it's tuned before anything else.
+
+---
+
+## 6. The tail
+
+The heart of the game. Dip the tail in something and it keeps that **coat** until it's used up. Swishing it hits everything within 2.2 units over 140°.
+
+- **One coat at a time.** Dipping in something new replaces the old one.
+- **A clean tail still helps.** It pushes light things away, and hits a thrown thing back if you time it within 0.2 s.
+- **You can see it.** The tail burns, drips, oozes or crackles, and so does its button.
+- **A swish does 1 damage.** What it leaves behind does the real work.
+
+| Coat | Dip it in | Swishes | Wears off | What it does |
+| --- | --- | --- | --- | --- |
+| **Fire** | Campfires, candles, braziers, anything burning | 6 | After 25 s, or at once in water or rain | Sets things alight: 1 damage every 0.5 s for 3 s |
+| **Water** | Streams, sea, troughs, puddles | 6 | After 60 s | Puts out fire, makes mud and puddles, grows sun-buds |
+| **Honey** | Hives, honey pools, honey pots | 5 | Never | Sticks things down for 4 s. A honeyed floor halves speed for 12 s |
+| **Static** | Woolly sheep, storm rods, dynamos | 4 | After 40 s, or at once in water | Stuns for 1.5 s and jumps to 2 more targets within 4 units, for 3 damage each |
+
+### What reacts to what
+
+| | Fire | Water | Honey | Static |
+| --- | --- | --- | --- | --- |
+| **Dry grass** | Burns and spreads | Turns green, won't burn for 60 s | Sticky | Nothing |
+| **Brambles** | Burn away in 2 s | Grow back | Nothing | Nothing |
+| **Wax** | Melts | Sets hard again | Nothing | Nothing |
+| **Bare earth** | Nothing | Mud: things slide and heavy things topple | Sticky | Nothing |
+| **Sun-bud** | Shrivels for 10 s | Grows into a flower you can stand on, for 20 s | Bees come and carry it | Snaps shut |
+| **Water and wet things** | Fire goes out | Nothing | Washes off | Everything touching it is shocked, **including you** |
+| **Metal** | Glows, burns anyone touching it for 3 s | Cools with a hiss of steam that hides you | Sticks to metal, wood and stone | Carries the shock along |
+| **Pop-berry** | Bangs after 1.2 s: 8 damage, 2.5 units | Goes dud | Sticks to what you throw it at | Bangs at once |
+| **Machines** | Nothing | Stop for 6 s | Jam for 4 s | Switch on or off |
+| **Bees** | Smoke calms them for 15 s | They go home | They follow the honey and sting whoever's wearing it | They scatter |
+| **Beacons and torches** | Light | Go out | Nothing | Nothing |
+
+### How it works underneath
+
+- The ground is a grid of half-unit squares. Each remembers what it's made of, plus how wet, hot, sticky and charged it is.
+- Fire tries to spread every 0.25 s to its neighbours: 35% on dry grass, 12% on wood, 0% on anything wet. The wind doubles it in one direction and halves it in the other.
+- At most 400 squares burn at once, and a burnt field grows back after a day.
+- A puzzle must never depend on luck. Fire that matters to a puzzle always runs along a drawn fuse, such as a trail of oil, a rope or a hedge.
+
+---
+
+## 7. Items and money
+
+### Things that let you go somewhere new
+
+| Item | Where | What it does | What it opens |
+| --- | --- | --- | --- |
+| **Honey jar** | Bramwell the beekeeper, before the Great Hive | Holds one coat for later. Pour it on your tail when you need it | Bringing a coat to places with no source |
+| **Acorn sling** | The Great Hive, room 8 | Range 11 units, 2 damage. **A shot carries the coat you're wearing**, and uses up one swish | Bells, far torches, the beach road |
+| **Diving Cap** | The Sunken Temple, room 7 | Swim and dive | Rock pools, the river, the way to the mountain |
+| **Kite Tail** | The Windworks, room 7 | Glide off any ledge. Rise on warm air | Cliffs, islands in the sky, Cloudnest |
+
+### Things you use up or upgrade
+
+| Item | Price | Notes |
+| --- | --- | --- |
+| Acorns, 10 | 5 | Start with a bag for 20. Also under every oak |
+| Cider | 15 | Heals 3 hearts. Carry up to 3 |
+| Honey cake | 30 | Heals fully, and the next 2 hits do half damage. Carry 1 |
+| Pop-berries, 3 | 20 | Also grow wild. Carry up to 8 |
+| Bigger acorn bag | 80 | 20 to 40 |
+| Second jar | 150 | From Corvin's night market |
+| Third jar | Quest | Bramwell's bees, quest 7 |
+| Springy boots | 200 | Rolls go 25% further |
+| Bell charm | 120 | Rings near a hidden teaspoon or petal |
+
+**Money is buttons:** brown is 1, blue is 5, gold is 20. You can carry 500. A careful player should find about 900 over the game, against 550 to buy everything that lasts, so nobody has to collect for the sake of it.
+
+---
+
+## 8. The valley
+
+The valley is **8 squares by 7, each 32 × 32 units**. That's 256 × 224 units, about 50 seconds from one side to the other at a run. It's small on purpose, and full.
+
+![Map of the valley](design/map.svg)
+
+```
+      A          B          C          D          E          F          G          H
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+1 |    ~     | Gannet   | White    | WINDWORKS| The      | Snowfield| Goat     |    ~     |
+  |          | Stacks   | Cliffs   | (dgn 3)  | Summit ^ |          | Heights  |          |
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+2 |    ~     | Cliff    | Echo     | Highwind | Rope     | Hot      | Old      |    ~     |
+  |          | Path     | Caves    | Pass     | Bridges  | Springs  | Quarry   |          |
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+3 |    ~     | Heather  | Standing | Mountain | Silver   | Pine     | Wood-    | Thunder  |
+  |          | Moor     | Stones   | Gate  #  | Falls    | Rise     | cutters  | Field    |
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+4 | Far      | Dune     | Windmill | Buttercup| River    | Orchard  | GREAT    | Bramble  |
+  | Sandbar  | Grass    | Hill     | Meadow   | Bend     | Gate     | HIVE (1) | Edge     |
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+5 | Lagoon   | Glass    | Sheep    | Great    | Stone    | Cider    | Bee-     | Crow     |
+  |          | Beach    | Pasture #| Sundial  | Bridge   | Orchards | keeper's | Camp     |
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+6 | SUNKEN   | Rock     | Dray's   | Foxglove | Old      | Allot-   | Boggy    | Old      |
+  | TEMPLE(2)| Pools    | Farm     | Village  | Town     | ments    | Hollow   | Graveyard|
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+7 |    ~     |    ~     | Fisher's | Harbour  | Lighthse | Reed     | Marsh    |    ~     |
+  |          |          | Cove     | START    | Point    | Beds     | Mouth    |          |
+  +----------+----------+----------+----------+----------+----------+----------+----------+
+   ~ sea      # gate that opens later      ^ way up to Cloudnest
+```
+
+The river runs from Silver Falls (E3) south through River Bend (E4), under Stone Bridge (E5), past Old Town and out by the harbour.
+
+### What opens when
+
+| Gate | Where | Opened by |
+| --- | --- | --- |
+| Hive door | G4 | Bramwell's smoker (quest step 3) |
+| Beach road | C5, west side. A drawbridge with a bell across the gap | The acorn sling |
+| Mountain Gate | D3. Barred from the inside | The Diving Cap: swim under Silver Falls (E3) and open it from behind |
+| Cloudnest | E1. Warm air rising off the Summit | The Kite Tail and all three Golden Hours |
+
+Rows 3 to 7 from C to H are open from the start, apart from the water itself. That's the Act 1 area. Column A and B squares are only reached over the C5 drawbridge or by swimming, and rows 1 and 2 only through the Mountain Gate. Cliffs close off everything else.
+
+### Every square
+
+*Sources:* **F** fire, **W** water, **H** honey, **S** static. *Finds:* **P** petal, **T** teaspoon, numbered as in [section 14](#14-things-to-find).
+
+| Square | What's there | By day | By night | Sources | Finds |
+| --- | --- | --- | --- | --- | --- |
+| **D7 Harbour** | Your boat, the ferry, fish crates, a lazy pelican | Safe | Safe | W | T1 |
+| **D6 Foxglove Village** | Green with bunting, inn, shop, smithy | Safe | Safe, lamps lit | F W | T2 |
+| **E6 Old Town** | Crooked houses, post office, school, the well | Safe | 2 Rattlers in the lane | W | T3 |
+| **C7 Fisher's Cove** | Drying nets, a hut on stilts, stepping stones | 2 Potcrabs | 2 Potcrabs, 1 Rattler | W | T4 |
+| **E7 Lighthouse Point** | Lighthouse that's gone out, gulls, big waves | 2 Jackdaws | 1 Bone Hound | W | P5 |
+| **F7 Reed Beds** | Tall reeds to hide in, planks, herons | 3 Cider Slugs | 2 Wisps | W | |
+| **F6 Allotments** | Giant vegetables, water butts, a scarecrow or two | 2 Scarecrows, 2 Slugs | 2 Scarecrows awake | W | T5 |
+| **G6 Boggy Hollow** | Mud, lily pads, a sunken cart | 3 Slugs, 2 Spitfish | 1 Badger Knight | W | P4, T6 |
+| **H6 Old Graveyard** | Mossy stones, neat flowers, a big locked tomb | Quiet, apart from snoring | 6 Rattlers, 2 Hounds, 1 Knight | F | T7 |
+| **G7 Marsh Mouth** | Driftwood, a wreck with a chest | 3 Potcrabs | 2 Rattlers | W | |
+| **C6 Dray's Farm** | Barn, haystacks, chickens you shouldn't bother | 2 Magpies | 2 Rattlers | W F | |
+| **D5 Great Sundial** | The hilltop dial, wide steps, the best view | Safe | 2 Rattlers | | T8 |
+| **C5 Sheep Pasture** | Very woolly sheep, stone walls, the beach drawbridge | 3 Jackdaws | 1 Bone Hound | S W | P1, T9 |
+| **E5 Stone Bridge** | River crossing, a Rook Guard who wants a toll | 1 Rook Guard | 2 Rattlers | W | |
+| **D4 Buttercup Meadow** | Waist-high flowers, butterflies, first real fights | 4 Jackdaws, 1 Snapper | 3 Rattlers | W | T10 |
+| **C4 Windmill Hill** | Three windmills you can climb, kites | 2 Magpies, 1 Guard | 2 Rattlers | F | P8, T11 |
+| **E4 River Bend** | Stepping stones, sun-buds, otter slides | 3 Spitfish | 2 Wisps | W | T12 |
+| **F4 Orchard Gate** | Brambles across the road: the first fire puzzle | 3 Snappers, 2 Jackdaws | 1 Hound | F | T13 |
+| **F5 Cider Orchards** | Apple rows, a cider press, ladders | 4 Slugs, 2 Rollerbeetles | 3 Rattlers | W H | P2, T14 |
+| **G5 Beekeeper's** | Painted hives, Bramwell's cottage, lavender | Safe | Safe | H F | T15 |
+| **G4 The Great Hive** | A tree-sized hive, glowing amber. **Dungeon 1** | 4 Hornets | 2 Hornets asleep | H | |
+| **H4 Bramble Edge** | A maze of thorns, burnable in any order | 4 Snappers | 2 Hounds | | |
+| **H5 Crow Camp** | Tents, a cooking pot, stolen cutlery, star iron | 6 Jackdaws, 2 Guards | The same, dozing | F | T16 |
+| **D3 Mountain Gate** | A great door in a cliff, a stall by the road | 2 Guards | 1 Knight | F | |
+| **E3 Silver Falls** | The waterfall, rainbow, a cave behind it | 3 Spitfish | 2 Wisps | W | T17 |
+| **F3 Pine Rise** | Sunlit pines, logs to roll | 2 Rollerbeetles | 3 Hounds | W | |
+| **G3 Woodcutters** | Sawmill, log flume, friendly beavers | Safe | 1 Knight | F W | |
+| **H3 Thunder Field** | Storm rods, one small angry cloud | 2 Raven Conductors | 2 Raven Conductors | S | |
+| **C3 Standing Stones** | A ring of stones that hum | 2 Magpies | 4 Rattlers in a circle, dancing | F | P10 |
+| **B3 Heather Moor** | Purple hills, a tarn, wild ponies | 2 Rollerbeetles, 2 Jackdaws | 2 Knights | W | |
+| **B4 Dune Grass** | Dunes that slide, beach huts | 3 Potcrabs | 2 Rattlers | | T18 |
+| **B5 Glass Beach** | Green and blue sea glass, a café, deckchairs | 2 Potcrabs, 1 Guard | 2 Rattlers | W F | T19 |
+| **B6 Rock Pools** | Pools joined underneath, starfish | 3 Puffjellies, 2 Potcrabs | 3 Puffjellies, glowing | W | P6 |
+| **A6 Sunken Temple** | Marble in turquoise water. **Dungeon 2** | 3 Spitfish | 3 Puffjellies | W | |
+| **A5 Lagoon** | Warm shallows, a sleeping turtle you can stand on | 2 Puffjellies | 2 Puffjellies | W | |
+| **A4 Far Sandbar** | A treasure hunter's empty holes | 3 Potcrabs | 3 Rattlers dressed as pirates | W | |
+| **D2 Highwind Pass** | Zigzag path, prayer flags, strong gusts | 2 Gust Owls, 1 Guard | 2 Hounds | F | |
+| **C2 Echo Caves** | Bright crystal caves that repeat your sounds | 3 Clockwork Sentries | The same | W | T20 |
+| **B2 Cliff Path** | Narrow ledges, nesting puffins | 3 Jackdaws, 1 Owl | 1 Knight | | |
+| **E2 Rope Bridges** | Bridges that burn, warm air rising | 2 Owls, 2 Jackdaws | 2 Rattlers | F | T21 |
+| **F2 Hot Springs** | Steaming pools, bathing monkeys, a bathhouse | Safe | Safe | W F | P9 |
+| **G2 Old Quarry** | Cranes, minecarts, pop-berry crates | 3 Sentries, 1 Rollerbeetle | The same | F | T22 |
+| **G1 Goat Heights** | Goats who shove, woolly rams | 4 Grumpy Goats | Goats asleep | S | T23 |
+| **F1 Snowfield** | Sparkling snow under a blue sky, a frozen pond | 2 Owls, 2 Magpies | 2 Knights | W | T24 |
+| **D1 The Windworks** | A mill the size of a cathedral. **Dungeon 3** | 2 Sentries | The same | S | |
+| **E1 The Summit** | The top of everything. You can see the harbour | 1 Guard, lost | Quiet | F | |
+| **C1 White Cliffs** | Chalk, sea pinks, a long way down | 2 Owls | 2 Hounds | | |
+| **B1 Gannet Stacks** | Rock towers in the sea, only reached by gliding | Gannets, harmless | The same | | P12 |
+
+**Getting about faster:** the red post boxes in D6, G5, B5, D3 and F2. Once you've posted yourself from one, you can post yourself to it.
+
+---
+
+## 9. Day and night
+
+One full day is **10 minutes**. Time stops indoors, in dungeons, in menus and while someone's talking.
+
+| Golden Hours returned | Day | Night |
+| --- | --- | --- |
+| 0 | 7:00 | 3:00 |
+| 1 | 7:40 | 2:20 |
+| 2 | 8:20 | 1:40 |
+| 3 | 9:00 | 1:00 |
+
+- **Morning** is gold, **noon** is clear and blue, **late afternoon** is amber, and **sunset** is pink and orange for the last 40 seconds.
+- **Night is moonlit, never black.** Everything can be seen without a light. The darkest pixel of grass should still look green.
+- A bell rings 20 seconds before dark. Sleeping at the inn, or at any campfire, takes you to morning.
+- **Rain** comes on about one day in five for 60 to 90 seconds, with the sun still out and a rainbow after. It puts out fire and gives everyone a Water coat.
+- **Why go out at night:** the night market (E6), Wisps that lead to buried buttons, dancing at the Standing Stones, and Badger Knights, who drop the most money.
+- At dawn the skeletons say goodnight and fold themselves neatly back into the ground.
+
+---
+
+## 10. Enemies
+
+Damage to you is in half hearts. Damage to them is in points, so compare it with the swords in [section 5](#5-the-fox).
+
+### By day
+
+| Enemy | Health | Hits for | Speed | What it does | How to be clever | Drops |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Jackdaw** | 4 | 1 | 3.4 | Hops in, winds up for 0.5 s, pecks. Never more than 2 attack at once | Anything. It panics when alight and lights its friends | 1–3 |
+| **Magpie** | 6 | 1 | 5.0 | Snatches up to 10 buttons and runs. You get them back if you catch it | Honey the ground in its way | What it took, +5 |
+| **Rook Guard** | 10 | 2 | 2.4 | Bin-lid shield blocks the front. Shoves after 0.6 s | Honey sticks the lid to the floor. Heat it and he drops it. Static goes straight through | 5–8 |
+| **Bramble Snapper** | 8 | 2 | Rooted | Lunges 3 units, then droops for 1.2 s | Burns in one go. Water makes it bigger (+4 health) | 2–4 |
+| **Cider Slug** | 5 | 1 | 1.2 | Leaves a slippery trail that burns | Light the trail | 1–2 |
+| **Hornet** | 3 | 1 | 4.2 | Circles, then darts in a straight line after 0.4 s | Honey on a Guard sends it after the Guard | 1 |
+| **Rollerbeetle** | 12 | 2 | 7.0 rolling | Hard shell. Curls up and charges. Stunned for 2.5 s if it hits a wall | Mud flips it on its back | 4–6 |
+| **Potcrab** | 9 | 1 | 2.8 | Hides in a pot, where nothing hurts it | Drop a pop-berry in. An empty pot sends it looking for a new one | 3–5 |
+| **Puffjelly** | 5 | 2 | 1.5 | Crackles for 2 s in every 4. Hitting it then shocks you | Sling it, or wait. Dip your tail in one for Static | 2 |
+| **Spitfish** | 4 | 1 | In water | Pops up and spits every 2.4 s | Hit the spit back. Being spat on gives you a Water coat | 1 |
+| **Scarecrow** | 14 | 2 | 2.6 | Stands still until you pass, then swings a rake | Burns for triple. Real ones don't blink | 4–6 |
+| **Raven Conductor** | 12 | 2 | Blinks 5 units | Marks the ground, and lightning lands there after 0.9 s | Lure the lightning on to someone else, or stand by a storm rod to charge up | 8–10 |
+| **Gust Owl** | 10 | 1 | 3.8 | Blows you back 4 units | Its wind spreads your fire. With the Kite Tail, ride it | 5 |
+| **Clockwork Sentry** | 16 | 2 | 2.0 | Patrols a set path, fires three bolts | Water stops it for 6 s. Static makes it change sides for 10 s | 6–8 |
+| **Grumpy Goat** | Can't be beaten | 0 | 6.0 | Shoves you 5 units, sometimes helpfully | Honey on its hooves. Or say sorry | |
+
+### By night
+
+| Enemy | Health | Hits for | Speed | What it does | How to be clever | Drops |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Rattler** (skeleton badger) | 6 | 1 | 2.6 | Shuffles and swings. Falls to bits at zero, then rebuilds in 4 s | Hit the pile once more, or knock the skull into water | 2–4 |
+| **Bone Hound** | 5 | 1 | 6.2 | Circles in pairs, and one always comes from behind | Will chase a thrown bone, including a Rattler's | 2–3 |
+| **Badger Knight** | 18 | 3 | 2.2 | Slow, huge swings with a 0.8 s wind-up. Doesn't flinch | Static through the armour. Salutes if you beat him without being hit | 20 |
+| **Wisp** | Can't be hurt | 0 | 4.0 | A friendly light. Follow it to something buried | Don't lose it | A dig spot |
+
+**Fairness rules:** nothing hits from off the screen. Every attack has a clear pose and a sound at least 0.4 s before it lands. No more than 3 enemies attack at the same time, or 2 in Act 1. Enemies come back when you've been two squares away and a day has passed.
+
+---
+
+## 11. Dungeons
+
+In the plans, `───` is open, `═══` needs a small key, `╫` needs something solved, and `★` is the new item. `design/check.mjs` plays through these plans and confirms each can be finished without getting stuck.
+
+### Dungeon 1: the Great Hive (G4)
+
+**Looks like:** glowing amber halls, dripping honey, sunlight through wax. Six-sided rooms. Thousands of polite bees with tiny baskets, and a lot of rude wasps.
+**Is about:** honey and fire. Wax melts, smoke calms, honey holds.
+**12 rooms, 2 small keys, 1 boss key.**
+
+```
+                              [12 BOSS]
+                                  ║ boss key
+        [9 boss key]──[8 ★]     [10]───[11 petal]
+                        ║ key 2   ╫ two bells (needs the sling)
+                       [7]──[5]══[4 HUB]──[6 key 2]
+                             key 1   ╫ wax (needs fire)
+                      [3 key 1]──[2]
+                                  │
+                                [1 IN]
+```
+
+| Room | What's in it | What it teaches |
+| --- | --- | --- |
+| 1 Front Door | Bees file past with baskets. One bows. Safe | The mood |
+| 2 Pantry | 3 Jackdaws raiding the shelves. A honey pool. North door sealed with wax | Honey in a fight |
+| 3 Candle Room | 2 Hornets, candles, a draught that blows out your tail if you dawdle. **Key 1** | Carrying fire |
+| 4 The Great Comb | Tall round hub on two floors. Two bells hang out of reach | You'll be back |
+| 5 Drip Gallery | Falling honey makes sticky bridges that sag. 3 Slugs | Honey as something to stand on |
+| 6 Sorting Room | Moving belts of pollen pots. 1 Rollerbeetle. **Key 2** | Making a charging enemy break things |
+| 7 Smokery | Light 3 smokers to calm a swarm guarding the stairs | Using smoke |
+| 8 Barracks | **The Roll Brothers:** two Rollerbeetles, 20 health each, who bounce off each other. **★ Acorn sling** | Lining enemies up |
+| 9 Turning Combs | Spinning wax wheels. Stop them with honeyed shots. **Boss key** | A coat on a shot |
+| 10 Royal Stair | Bells rung, the gate opens. 2 Rook Guards, pop-berries | Everything together |
+| 11 Nursery | Rock 3 cradles in the right order by listening. **Petal 3** | A quiet moment |
+| 12 Throne of Wax | **The Wasp Baroness** | |
+
+### Dungeon 2: the Sunken Temple (A6)
+
+**Looks like:** white marble and turquoise water, with beams of sun moving across the floor. Fish swim through the windows.
+**Is about:** one big hall and a water level you change. Water, and static with care.
+**13 rooms, 2 small keys, 1 boss key.**
+
+```
+                 [11 boss key]══[10 key 2]
+                            key 2  ╫ water HIGH
+   [7 ★]──[6]          [4 valve: LOW]
+     │      │                ║ key 1
+     │     [5]──╫──[2 HALL]──[3 key 1]
+     │      water LOW  │ ║ boss key (on the hall floor)
+   [8]──[9 valve: HIGH]│[12 BOSS]
+     │         ╫ back to the hall floor
+ [13 petal]          [1 IN]
+```
+
+| Room | What's in it | What it teaches |
+| --- | --- | --- |
+| 1 Bell Porch | The tide comes and goes. An empty frame where a bell should hang | Something's missing |
+| 2 Hall of Columns | The hub, on three floors. Water starts at the MIDDLE. Ladders on every side, so you can always get out | The whole dungeon at a glance |
+| 3 Crab Court | 4 Potcrabs and 9 pots. **Key 1** | Smashing pots to starve them of hiding places |
+| 4 East Valve | Two wheels and a jammed chain. **Water goes LOW** | Changing the hall |
+| 5 Drowned Garden | Dried-up lilies. Water makes them bloom into steps | Growing a path |
+| 6 Eel Pit | **Lady Voltaire,** an electric eel, 45 health. Get her to bite a metal column | Static travels through water |
+| 7 Shrine | **★ Diving Cap** | |
+| 8 Undercroft | Swimming, air bells, strong currents. 3 Puffjellies | Diving |
+| 9 West Valve | Turn three shells to match the tune outside. **Water goes HIGH** | Listening |
+| 10 Sunbeam Hall | Turn mirrors to walk a sunbeam to the door. **Key 2** | Light as a tool |
+| 11 Shell Choir | Shells that sing when shocked. Repeat the tune with the sling. **Boss key** | A shot carrying static |
+| 12 The Great Basin | **Old Barnacle** | |
+| 13 Drowned Library | Dry books in an air bubble. **Petal 7** | |
+
+Once both valves are open, a shell in the hall changes the water to any of the three levels.
+
+### Dungeon 3: the Windworks (D1)
+
+**Looks like:** brass, canvas and pale wood, huge turning cogs, and clouds going past the windows.
+**Is about:** power and wind. Static starts machines, honey holds you still, and gusts carry you.
+**12 rooms, 2 small keys, 1 boss key.**
+
+```
+                        [11 BOSS] the roof
+                            ║ boss key
+        [10 boss key]══[9 key 2]──[8 shaft]──[12 petal]
+                     key 2           ╫ needs the Kite Tail
+     [6]──[7 ★]┄┄┄┄ drops to ┄┄┄┄ [2 HALL]
+      │                            │  ╫ dynamo A
+     [5]──╫────────────────────────┘ [3 key 1]══[4 dynamo B]
+       dynamo B                    │
+                                 [1 IN]
+```
+
+| Room | What's in it | What it teaches |
+| --- | --- | --- |
+| 1 Loading Bay | A flock of sheep has wandered in. So that's handy | Where the static is |
+| 2 Dynamo Hall | The hub. Three dead dynamos, three dead doors. **A** is in reach | Powering doors |
+| 3 Belt Room | Belts that change direction when shocked. 2 Sentries. **Key 1** | Using machines against each other |
+| 4 Spring Loft | Giant springs. Weigh them down and let go. Wakes **dynamo B** | Launching things, and yourself |
+| 5 Fan Corridor | Wind that blows you off. Honeyed feet hold you | Honey on yourself |
+| 6 Sentry Gallery | Turn 3 Sentries to your side to shoot down a barricade | Borrowing enemies |
+| 7 Conductors' Box | **The Maestro and the Understudy,** two Raven Conductors, 30 health each, who take turns. **★ Kite Tail** | Making them hit each other |
+| 8 Updraught Shaft | Rise up the middle of the mill on warm air | Gliding |
+| 9 The Sails | Outside. Glide between turning sails, with the valley far below. **Key 2** | Showing off |
+| 10 Bellows Room | Pump three bellows so that all the flames lean the same way. **Boss key** | Fire and wind |
+| 11 Weathervane Roof | **The Clockwork Cockerel** | |
+| 12 Cuckoo's Attic | A very large cuckoo clock. **Petal 11** | |
+
+### The finale: Cloudnest
+
+**Looks like:** a castle of twigs and stolen silver on top of a sunlit cloud. Not a dark tower. It glitters. Every missing teaspoon in the world is here somewhere.
+
+Four wings, one for each coat, in any order. Each lights one lamp on the great door.
+
+| Room | What's in it |
+| --- | --- |
+| 1 Gatehouse | 4 Rook Guards with very fine lids |
+| 2 Cutlery Hall | The hub. Mountains of spoons that slide when you climb them |
+| 3 Kitchen wing (Fire) | Cook a breakfast by lighting stoves in order, while 5 Jackdaws put them out |
+| 4 Cellar wing (Water) | Flood the cellar to float up on barrels |
+| 5 Larder wing (Honey) | Stick yourself to a moving dumb waiter. 6 Hornets |
+| 6 Gallery wing (Static) | His portraits. The eyes are Sentries |
+| 7 The Long Stair | One enemy of every kind, a few at a time. Campfire at the top |
+| 8 Throne Room | **The Crow King, first and second parts** |
+| 9 The Roof | **The Crow King, third part** |
+
+---
+
+## 12. Bosses
+
+Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds to hit it** after each mistake, and changes at two-thirds and one-third health. If you lose, you start again at the door.
+
+| Boss | Health | Your sword by then | Full combos needed | Target time |
+| --- | --- | --- | --- | --- |
+| The Wasp Baroness | 72 | Wooden, 7 a combo | 11 | 2–3 min |
+| Old Barnacle | 120 | Thorn, 11 a combo | 11 | 3 min |
+| The Clockwork Cockerel | 132 | Thorn, 11 a combo | 12 | 3–4 min |
+| The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
+
+**The Wasp Baroness.** Enormous, wearing a stolen crown of wax.
+1. She dives along a line you can see. Honey the floor and she sticks for 3.5 s.
+2. *Below 48:* she dries the honey with her wings and calls 3 Hornets. Light a smoker to calm them, then use the wax: melted wax on the floor sets around her feet.
+3. *Below 24:* she drops the ceiling a slab at a time. Hit a falling slab back at her with a clean tail.
+
+**Old Barnacle.** A hermit crab the size of a house, wearing the temple's bell.
+1. The bell can't be hurt. When he slams, it rings, and he's dizzy if you make it ring twice: one sling shot in time with him.
+2. *Below 80:* the arena floods to your knees. He charges. Mud banks flip him. Static would hurt him badly, and you too, unless you're on a column.
+3. *Below 40:* the bell cracks. He throws pieces and hides under water. Dive and pull him out by a leg.
+
+**The Clockwork Cockerel.** The mill's weathervane, wound up far too tight.
+1. He turns with the wind and breathes fire the way he faces. Shock the fan switches to turn him round, and hit the key in his back.
+2. *Below 88:* he crows, and the whole roof tips. Honeyed feet hold you. Whatever isn't stuck down slides off, including his own guards.
+3. *Below 44:* he takes off with the roof in bits. Glide between the pieces on the warm air from his fire, and pull the key out.
+
+**The Crow King.** He remembers you.
+1. *240 to 160, the throne room.* He fights as he did in Tailwind: he dives, and his beak gets stuck in the floor for 3 s. This time the floor's silver, so heat it first and he can't pull free for 5.
+2. *160 to 80.* He puts on the three Golden Hours, and wherever he isn't becomes night. Rattlers climb out. They don't like him either: knock a Golden Hour loose and light falls on them, and they turn on him.
+3. *80 to 0, the roof.* He takes to the air over a sea of cloud. You follow on warm air, using any coat you like, with every one you've learned to use somewhere on that roof.
+
+---
+
+## 13. People and quests
+
+### Who lives here
+
+| Name | Who | Where | What for |
+| --- | --- | --- | --- |
+| **Marigold** | Fox. Runs the inn, knows everyone's business | D6 | Beds, hints about where to go |
+| **Tansy** | Fox. The smith. Few words, big hammer | D6 | Swords |
+| **Saffron** | Fox. The cook. Everything needs more honey | D6 | Cider, cakes |
+| **Pip and Fig** | Fox cubs. Trouble | D6, then everywhere | Hide and seek |
+| **Quill** | Hedgehog. The post. Fast, forgetful | E6 | Post boxes, letters |
+| **Bramwell** | Badger. The beekeeper. The skeletons are his relatives | G5 | The jar, the smoker |
+| **Dray** | Ram. The farmer. Proud of his sheep | C6 | Quest 1 |
+| **Old Pike** | Otter. The ferryman | D7 | Fishing, sea gossip |
+| **Morwenna** | Seal. The lighthouse keeper | E7 | Quest 5 |
+| **Wick** | Heron. Fishes, says very little | C7 | Quest 4 |
+| **Professor Nettle** | Fox. Digs holes looking for the past | A4 | Quest 8 |
+| **Juniper** | Fox. Runs the beach café that never opens | B5 | Quest 6 |
+| **Gruff** | Goat. A hermit who hates visitors and never stops talking | D2 | Mountain advice |
+| **Corvin** | A young crow who's left the King's army | E6, at night | The night market |
+
+### The main story, step by step
+
+1. Land at the Harbour (D7). Old Pike lends you a wooden sword. *Learn: move, swing, roll.*
+2. See the Sundial go dim (D5). Marigold sends you to Bramwell, whose bees have gone quiet.
+3. Burn through Orchard Gate (F4), and meet Bramwell (G5). Take the **jar** and his smoker. *Learn: coats.*
+4. **The Great Hive** (G4). First Golden Hour.
+5. Take star iron from the Crow Camp (H5) to Tansy for **Thorn**.
+6. Ring the bell at the drawbridge (C5) with the sling. Cross to Glass Beach (B5).
+7. **The Sunken Temple** (A6). Second Golden Hour.
+8. Swim under Silver Falls (E3) and open the Mountain Gate (D3).
+9. Climb by Highwind Pass (D2) or the Rope Bridges (E2). Either way works.
+10. **The Windworks** (D1). Third Golden Hour. The Sundial wakes, and your sword becomes **Sunthorn**.
+11. From the Summit (E1), ride the warm air to **Cloudnest**.
+12. The Crow King, and the ending.
+
+### Side quests
+
+| # | Quest | For | What you do | Reward |
+| --- | --- | --- | --- | --- |
+| 1 | Shear nerve | Dray | Herd 5 charged sheep home without touching them | Petal 1 |
+| 2 | Pressing matters | Saffron | Get the cider press going with a Rollerbeetle | Petal 2 |
+| 3 | A proper goodnight | Bramwell | Return a Badger Knight's lost helmet to his grave, at night | Petal 4 |
+| 4 | The one that got away | Wick | Land a big Spitfish by hitting its spit back three times | 60 buttons, fishing rod |
+| 5 | Keep it lit | Morwenna | Carry fire up the lighthouse past the spray | Petal 5 |
+| 6 | Open for business | Juniper | Bring an ice block down from the Snowfield before it melts | Free lemonade: heals fully, once a day |
+| 7 | Bee line | Bramwell | Lead 3 lost swarms home with honey | Third jar |
+| 8 | It belongs in a shed | Professor Nettle | Find 4 old badger medals, buried where Wisps lead | 100 buttons, then the tomb in H6 opens |
+| 9 | Return to sender | Quill | Deliver 6 letters. One is addressed to the Crow King | Springy boots at half price |
+| 10 | Ready or not | Pip and Fig | Find them in 5 places, each sillier than the last | Kite for the village green, 50 buttons |
+| 11 | Second thoughts | Corvin | Bring him back something he misses from the castle | He helps once in the last fight |
+| 12 | Spoonfuls | Marigold | Return the teaspoons | See section 14 |
+
+---
+
+## 14. Things to find
+
+### 12 petals (4 make a heart)
+
+| # | Where | How | When |
+| --- | --- | --- | --- |
+| P1 | C5 Sheep Pasture | Quest 1 | Act 1 |
+| P2 | F5 Cider Orchards | Quest 2 | Act 1 |
+| P3 | Great Hive, room 11 | Cradles | Act 1 |
+| P4 | G6 Boggy Hollow | Quest 3 | Act 1 |
+| P5 | E7 Lighthouse Point | Quest 5 | Act 1 |
+| P6 | B6 Rock Pools | Dive through the joined pools | Act 2 |
+| P7 | Sunken Temple, room 13 | Library | Act 2 |
+| P8 | C4 Windmill Hill | Glide from the third windmill to the first | Act 3 |
+| P9 | F2 Hot Springs | Heat all 3 pools at once | Act 3 |
+| P10 | C3 Standing Stones | Join in the dance at night | Act 1 |
+| P11 | Windworks, room 12 | The cuckoo clock | Act 3 |
+| P12 | B1 Gannet Stacks | Glide out over the sea | Act 3 |
+
+### 24 stolen teaspoons
+
+One each, numbered in the table of squares in section 8. The answers are in [SPOILERS.md](SPOILERS.md).
+
+| Returned | Reward |
+| --- | --- |
+| 6 | The inn serves tea: sleeping gives 1 extra heart for the day |
+| 12 | A bigger acorn bag, free |
+| 18 | The Bell charm, free |
+| 24 | A golden scarf, and the Crow King sulks in the credits |
+
+### A thank-you to Tailwind players
+
+If the same browser has a Tailwind save with all 24 feathers, the fox can wear her **golden tail** here from the start. It's only for show. Foxglove reads that save and never changes it.
+
+---
+
+## 15. Look
+
+**In one line:** a hand-made miniature on a sunny windowsill.
+
+- Rounded, chunky shapes with soft bevelled edges. Smooth shading, not faceted. Big readable outlines: you can name anything by its shadow.
+- Everything moves a little: grass, bunting, washing, smoke, water, ears.
+- Slight blur at the very top and bottom of the screen for the miniature feel. Gentle glow on bright things. No heavy effects.
+
+| Used for | Colours |
+| --- | --- |
+| Grass, noon | `#8FCB4F` `#6DB33F` `#4E9A3A` |
+| Foxgloves and heather | `#C65BC9` `#8E4EC6` `#F2A7E0` |
+| Buttercups and honey | `#FFD23F` `#F7A81B` `#D97B0B` |
+| Sea | `#2FC4C9` `#1597B8` `#0E6E9E` |
+| Chalk, marble, sand | `#FFF6E3` `#F1E2BF` `#D9C49A` |
+| Fox and scarf | `#F0742B` `#FFF1DC` `#3B2430` / `#1AB3A3` |
+| Crow King and his army | `#2B2140` `#4B3B75` `#C9CEDA` |
+| Night | Moonlight `#A9C4FF`, shadows `#2E4A7D`. Never pure black |
+
+**Sun through the day:** morning light `#FFE0A8` from the east at 25°, noon `#FFFBEF` at 62°, late afternoon `#FFC56B` from the west at 28°, sunset `#FF8F5A` at 9°, moon `#A9C4FF` at 48°.
+
+**All of it made in code.** No models, pictures or sounds from anywhere else.
+
+| | Low (older phones) | Medium | High |
+| --- | --- | --- | --- |
+| Grass blades in view | 6,000 | 25,000 | 70,000 |
+| Shadows | 1024, fox and enemies only | 2048 | 4096 |
+| Miniature blur and glow | Off | Glow | Both |
+| Triangles in view, at most | 150,000 | 400,000 | 900,000 |
+| Draw calls, at most | 120 | 200 | 300 |
+| Aim | 30 frames a second | 60 | 60 |
+
+The game picks a setting in the first few seconds and lowers it if it can't keep up. The player can change it.
+
+---
+
+## 16. Sound
+
+- **Music** comes from the same program as Tailwind's soundtrack (`soundtrack/` in that repo). Instruments only, with no singing.
+- Each tune has a full version and a quiet one, playing in step. Fights bring in drums. Night drops to a few instruments.
+
+| Tune | Where | Style |
+| --- | --- | --- |
+| Foxglove | Title, Sundial | The main theme: whistle, guitar, strings. Hidden in most of the others |
+| Bunting | Village, harbour | Accordion waltz |
+| Buttercups | Meadows, farm, pasture | Bright and bouncy, plucked strings and clarinet |
+| Windfall | Orchards, hive outside | Folk fiddle and stomps |
+| Sea Glass | Beach, lagoon | Steel pan and marimba, slow |
+| Highwind | Mountain | Wide strings, whistle, big drums far away |
+| Bedtime for Badgers | Night | Pizzicato and xylophone, creeping but funny |
+| The Great Hive, The Sunken Temple, The Windworks, Cloudnest | Dungeons | Honeyed organ / glass and harp / ticking and brass / a grand, wonky march |
+| Champion, The King of Spoons | Bosses | Fast. The King's is Tailwind's castle tune, turned round |
+
+- **Effects** are made on the spot, as in the other games. The fox's feet sound different on grass, sand, wood, stone, water and snow. Every attack has its own warning sound.
+- Voices are short animal mutters at a different pitch for each person.
+
+---
+
+## 17. Screens and saving
+
+- **Title:** the fox on the Sundial hill, with the real time of day in the player's own timezone.
+- **While playing:** hearts and petals top left, buttons under them, a small sundial top right, and the coat, sling and jars bottom right. They fade when nothing's happening.
+- **Map:** fills in as you go. You can put down 12 pins. Shows how many finds are left in a square once you've met Marigold.
+- **Talking:** a small bubble by the speaker with up to 2 lines. Any button moves on.
+- **Options:** sound and music volume, picture quality, bigger text, less shaking and flashing, change buttons, and **Gentle mode**, where hits do half damage and falls cost nothing.
+- **Saving:** by itself on entering a square, finishing a room, finding something or sleeping. Three slots in the browser, under `foxglove-1` to `foxglove-3`, plus a short code to copy to another device. Saves carry a version number, and **old saves must always load**.
+- **Scoreboard:** none at first. Later, perhaps, fastest finish.
+
+---
+
+## 18. How it's built
+
+Plain files with no build step, like the other experiments, so it's published by copying the repo. Three.js is kept in `vendor/`.
+
+| Part | Job |
+| --- | --- |
+| `sim/` | The game itself, with no drawing in it. Steps 60 times a second and gives the same result every time from the same inputs |
+| `sim/data/` | Enemies, items, coats, squares, rooms and quests as plain tables. Once a table exists there, **the file is right and this document is updated to match** |
+| `view/` | Everything seen: models, grass, water, light, effects. Only reads the game, never changes it |
+| `sound/` | Effects and music |
+| `ui/` | Title, map, talking, menus, touch controls |
+| `design/` | This plan's map and checks |
+| `test/` | Automatic players |
+
+**Why keep the game apart from the drawing?** So that automatic players can run through it in seconds without a screen, to prove it can be finished after every change.
+
+**Checks that must always pass**
+
+1. Each dungeon can be finished, from any order of picking things up, and you can never lock yourself out.
+2. An automatic player can walk from the harbour to every open square, and to every petal and teaspoon with the right items.
+3. Every boss can be beaten with the health and sword you'd have by then.
+4. A save made in one version loads in the next.
+5. No errors on the page at laptop and phone size.
+
+**What can't be checked automatically:** whether it's fun, whether fights feel right, how it sounds, and how fast it runs on real phones. Those need Arthur.
+
+---
+
+## 19. Build order
+
+Each step ends with something that works and is published. [PROGRESS.md](PROGRESS.md) has the live checklist.
+
+| Step | What gets built | Finished when |
+| --- | --- | --- |
+| **0** | Repo, plan, title screen | Done with this commit |
+| **1** | The fox in one meadow: moving, rolling, sword, camera, grass, light | Running about is fun with nothing else there |
+| **2** | The tail: ground grid, four coats, everything in the reaction table | You can burn, flood, stick and shock a test field |
+| **3** | First enemies: Jackdaw, Guard, Snapper, Slug, Hornet, Rollerbeetle | A fight in the meadow is worth repeating |
+| **4** | Village, harbour, Old Town, people, talking, shop, saving, map | You can arrive, look round, buy cider, sleep, leave and come back |
+| **5** | Meadow, orchards, pasture, beekeeper's, Crow Camp. Day and night, skeletons | Everything up to the door of the Hive |
+| **6** | The Great Hive, the sling and the Wasp Baroness | **Act 1 is a complete game** |
+| **7** | Act 1's side quests, music and polish. The rest of rows 3 to 7, C to H | Arthur has played it, and the feel is right |
+| **8** | Beach, pools, lagoon, swimming. The Sunken Temple | Act 2 is complete |
+| **9** | The mountain, gliding. The Windworks | Act 3 is complete |
+| **10** | Cloudnest, the Crow King, the ending | The game can be finished |
+| **11** | Remaining finds, balance, phones, trailer | Nothing left on the list |
+
+Until step 6 is done, the public page stays "under construction". After that, each finished act ends on a proper "to be continued" screen.
+
+**Working rules for whoever's building**
+
+- Finish the step you're on before starting another. Commit after every piece that works.
+- Update PROGRESS.md in the same commit, including what you were about to do next.
+- Never publish a step whose checks fail.
+- If a choice isn't covered here, pick the one that best fits the three rules in section 1, and write it down.
+
+---
+
+## 20. If something has to go
+
+In this order. The first ones cost least to lose.
+
+1. Quests 4, 6, 9 and 10
+2. Squares A4, B3, G7, F7 and C1 (join their neighbours up)
+3. The optional rooms: Hive 11, Temple 13, Windworks 12
+4. Corvin's night market
+5. Cloudnest's four wings become two
+6. Dungeon 3 joins Cloudnest as one big finale
+
+**Never drop:** the feel of the fox, the tail and its reactions, the daylight, or a proper ending.
