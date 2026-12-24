@@ -15,11 +15,13 @@
 
 ## What the title screen left ready to use
 
-- `view/kit.js`: smooth, rounded models made in code. `view/fox.js`: the hero, fully jointed, with `stand` and `swing` poses. Both are meant for the game too.
-- `view/foes.js`: Jackdaw, Rook Guard, Rattler, the Souldier and a teaspoon. `view/effects.js`: flames, auras and the sword's crescent. `view/scenery.js`: grass, flowers, trees, house, bridge, fence, sheep, campfire.
+- `models/clay.mjs` is the sculpting kit: shapes that melt together, materials, and the mesh maker. `fox`, `foes`, `souldier` and `props` use it. After a change, run `node models/bake.mjs fox` (or whichever).
+- `view/stuff.js`: the one material that draws everything, and the loader. `view/world.js`: ground, paths, grass, flowers, water, sky, and `grow()` to fill a place with plants. `view/light.js`, `view/film.js` (shade, focus, glow, colour) and `view/stage.js` (puts a scene on the page, and draws fewer pixels on slow computers).
+- `view/fox.js` has `stand` and `swing` poses. `view/foes.js` has the Jackdaw, Rook Guard, Rattler and Souldier. `view/effects.js` has flames and the sword's crescent.
 - `art/look.js`: four scenes made from those. `game()` uses the real camera from SPEC section 4, so it's the best starting point for step 1.
-- `view/title.js`: swaying grass and flowers by the thousand, sea, sky, and light for four times of day. Try `?when=morning`, `day`, `evening` or `night`. The game's own versions should start from these.
+- Try the title screen at other times of day with `?when=morning`, `day` or `evening`.
 - `vendor/three.js` holds only the parts of three.js in use. To add more, bundle it again with esbuild from an entry file that lists the exports.
+- For the game: the hero is about 380,000 triangles, which is for close-ups. Bake a lighter one with `ROUGH=1.6` for ordinary play and for phones.
 - `?still` stops the animation and gives you `__draw(seconds)`, for taking pictures in tests.
 
 ## Steps
@@ -43,6 +45,8 @@
 When something in SPEC.md changes, add a line here: the date, what changed and why.
 
 - **23 December 2026.** From Arthur: three and a half hours is the right length, the humour stays, no jump button. The fox now stands on two legs and looks heroic. Added the Souldier, a hidden last boss, with his own build step (11, so "everything left" is now 12). Added `art/`, so the look can be agreed before building.
+
+- **24 December 2026.** From Arthur: the fox is now an arctic fox with a braver face, the Souldier has no face, and the graphics take a big step up. Models are now sculpted as smooth surfaces and baked to files (see `models/`), with proper materials, soft light and a shallow-focus camera. The opening of the story now gives an arctic fox a reason to care about daylight (a proposal).
 
 ## Known problems
 

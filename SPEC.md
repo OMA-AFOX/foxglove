@@ -19,8 +19,9 @@ A sunny adventure seen from above at an angle, like a beautiful toy world. You'r
 - About **three and a half hours** long is right.
 - **Dry, silly British humour** throughout.
 - **No jump button.**
-- The hero is a **valiant fox who stands on two legs**, with clothes, boots and a sword. Not an animal on all fours.
-- There's a **final hidden boss, the hardest of all: the Souldier.** A dead soldier caught between life and death, ghoulish, with a purple aura. He's the hero of another of Arthur's ideas, so he's **not evil**. He has a good heart, he's been waiting for a worthy challenger so that he can move on to the next plane, and when he's beaten he does.
+- The hero is a **valiant fox who stands on two legs**, with clothes, boots and a sword. Not an animal on all fours. An **arctic fox**, white, with a brave face.
+- There's a **final hidden boss, the hardest of all: the Souldier.** A dead soldier caught between life and death, ghoulish, with a purple aura and **no face**: under the helmet there's only dark. He's the hero of another of Arthur's ideas, so he's **not evil**. He has a good heart, he's been waiting for a worthy challenger so that he can move on to the next plane, and when he's beaten he does.
+- The graphics should be as rich as the newest 2.5D adventures: smooth sculpted characters, real materials, soft light and a miniature feel. Nothing that looks polygonal.
 - The look gets agreed before the game gets built. It's at [`art/`](https://afox.im/experiments/foxglove/art/).
 - This specification comes first. The game is then built from it a piece at a time, and things can be added or dropped along the way.
 
@@ -36,11 +37,13 @@ A sunny adventure seen from above at an angle, like a beautiful toy world. You'r
 
 ## 2. Story
 
-The fox from Tailwind sails into Foxglove Valley for the Honey Fair. It ought to be four in the afternoon, but the sun is already going down.
+An arctic fox sails into Foxglove Valley for the Honey Fair, from so far north that the winter sun never rises. She's waited all year to stand in some daylight. It ought to be four in the afternoon, but the sun is already going down.
 
 The valley tells the time by the **Great Sundial** on the hill above the village, and its three **Golden Hours** have been stolen. Without them the days are too short, and the old badger army under the graveyard keeps waking up. The badgers aren't evil. They're skeletons who'd like to go back to sleep, and they're grumpy about it.
 
-The thief is the **Crow King**. Last time he took the wind, and this time he wants the daylight. He's given one Golden Hour to each of his three champions, and he's taken every teaspoon in the village as well, because he can't help himself around shiny things.
+That's why this fox, of everyone there, picks up a sword: she already knows what it's like without the sun. *(A proposal, to give the arctic fox a reason to be here.)*
+
+The thief is the **Crow King**. In Tailwind he took the wind, and this time he wants the daylight. He's given one Golden Hour to each of his three champions, and he's taken every teaspoon in the village as well, because he can't help himself around shiny things.
 
 **Shape of the story**
 
@@ -93,11 +96,13 @@ What that shows:
 
 ## 5. The fox
 
-The same fox as in Tailwind, grown into a hero: on two legs, chin up, with a cream tunic, a teal and gold tabard, one steel shoulder guard, leather boots and gauntlets, and a teal scarf long enough to stream out behind like a cape. The tail is as big as the rest of her, because it does half the work.
+An arctic fox, and a hero. White fur shading to blue-grey at the ears and underneath, ice-blue eyes, straight brows, and a small, sure smile. A blue tunic with a teal and gold tabard and a golden sun on the chest, one steel shoulder guard, leather boots and gauntlets, and a teal scarf long enough to stream out behind like a cape. The tail is as big as the rest of her, because it does half the work.
 
-One unit is about a metre. She's 1.6 units tall, plus ears. In a fight she stands tall between swings and holds the sword up and ready. She salutes anyone who fights fairly.
+White is useful as well as handsome: **the tail takes on the colour of whatever it's dipped in**, so you can always tell which coat you're wearing.
 
-The model is `view/fox.js`.
+One unit is about a metre. She's 1.75 units tall, plus ears. In a fight she stands tall between swings and holds the sword up and ready. She salutes anyone who fights fairly.
+
+She's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
 
 | Thing | Value |
 | --- | --- |
@@ -517,7 +522,9 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 
 ### The Souldier: the hidden last fight
 
-**Who he is.** A dead soldier who never quite left. He's twice the fox's height and hangs a little way off the ground, because his legs fade out before they reach it. Black armour, tall horns rising from the collar, a plain domed helm, pale light showing through the ribs, a torn coat that moves in a wind nobody else can feel, and a long black sword held point down. Purple and magenta fire streams off one side of him.
+**Who he is.** A dead soldier who never quite left. He's twice the fox's height and hangs a little way off the ground, with long pointed boots that fade out before they reach it.
+
+**What he looks like,** from Arthur's painting: a low bell of a helmet over a deep hollow that runs down into his chest. **There's no face in there and no eyes, only dark.** Heavy carved plates lean in around the hollow, with worn copper runes on them. Two tall thin horns stand up behind the helmet and spikes rise off his shoulders. Below the hollow there's a broken cross of bone and a row of pale ribs, then a narrow waist. His arms come in to rest on a long black sword, held point down, and his hands are the only part of him that gives any light. A torn coat splits open and blows to one side. Purple and magenta fire streams off the other.
 
 **What he's like.** Courteous, tired and kind. He isn't guarding anything, hasn't stolen anything and doesn't hate anyone. He's waiting for someone good enough to beat him, because that's how he gets to move on. He has the only serious lines in the game, and very few of them. *Arthur's character: nothing about his past gets made up here. Ask Arthur.*
 
@@ -538,7 +545,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 | Normal | 420 | 3–4 half hearts |
 | Gentle mode | 420 | Half that, like everything else |
 
-The model is `makeSouldier` in `view/foes.js`. *The fight, the numbers, the Soul coat, the ending's details and the reward are proposals.*
+He's sculpted in `models/souldier.mjs` and put together in `view/foes.js`. *The fight, the numbers, the Soul coat, the ending's details and the reward are proposals.*
 
 ---
 
@@ -639,14 +646,21 @@ If the same browser has a Tailwind save with all 24 feathers, the fox can wear h
 
 ## 15. Look
 
-**In one line:** a hand-made miniature on a sunny windowsill.
+**In one line:** a hand-made miniature on a sunny windowsill, photographed up close.
 
-- Rounded, chunky shapes with soft bevelled edges. Smooth shading, not faceted. Big readable outlines: you can name anything by its shadow.
+**What makes it look rich**
+
+- **Sculpted, not built from blocks.** Every model is one smooth surface, shaped like clay in `models/*.mjs` and baked into small files. No flat faces, no visible edges.
+- **Real materials.** Fur, cloth, leather, steel, wood, stone, feather, bone and leaf each have their own grain and catch the light their own way.
+- **Soft light from all round,** a warm sun, soft-edged shadows, and gentle shade wherever two things touch.
+- **A miniature camera.** Sharp where the fox is, soft at the near and far edges.
+
+- Rounded, chunky shapes with soft edges. Big readable outlines: you can name anything by its shadow.
 - People and animals who talk stand on two legs and wear clothes. Sheep, chickens and bees don't.
 - Everyone is built to be read from above: big heads, big hands, one strong colour each.
 - The Souldier's ring is the one place that looks different: teal, blue and purple mist. It's still luminous, never black.
 - Everything moves a little: grass, bunting, washing, smoke, water, ears.
-- Slight blur at the very top and bottom of the screen for the miniature feel. Gentle glow on bright things. No heavy effects.
+- Gentle glow on bright things. No heavy effects.
 
 | Used for | Colours |
 | --- | --- |
@@ -655,7 +669,7 @@ If the same browser has a Tailwind save with all 24 feathers, the fox can wear h
 | Buttercups and honey | `#FFD23F` `#F7A81B` `#D97B0B` |
 | Sea | `#2FC4C9` `#1597B8` `#0E6E9E` |
 | Chalk, marble, sand | `#FFF6E3` `#F1E2BF` `#D9C49A` |
-| Fox and scarf | `#F0742B` `#FFF1DC` `#3B2430` / `#1AB3A3` |
+| Fox, tunic and scarf | `#DCE4EF` `#93ABCD` / `#24508F` / `#18B0A2` / gold `#E9AE3C` |
 | Crow King and his army | `#2B2140` `#4B3B75` `#C9CEDA` |
 | The Souldier | Armour `#1B1526` `#5A4C75`, fire `#EE2FB8` `#7A2FC0`, light `#CFE3EA`, his sky `#5FA9CC` `#215C78` |
 | Night | Moonlight `#A9C4FF`, shadows `#2E4A7D`. Never pure black |
@@ -669,7 +683,7 @@ If the same browser has a Tailwind save with all 24 feathers, the fox can wear h
 | Grass blades in view | 6,000 | 25,000 | 70,000 |
 | Shadows | 1024, fox and enemies only | 2048 | 4096 |
 | Miniature blur and glow | Off | Glow | Both |
-| Triangles in view, at most | 150,000 | 400,000 | 900,000 |
+| Triangles in view, at most | 400,000 | 1,200,000 | 3,000,000 |
 | Draw calls, at most | 120 | 200 | 300 |
 | Aim | 30 frames a second | 60 | 60 |
 
@@ -720,6 +734,7 @@ Plain files with no build step, like the other experiments, so it's published by
 | --- | --- |
 | `sim/` | The game itself, with no drawing in it. Steps 60 times a second and gives the same result every time from the same inputs |
 | `sim/data/` | Enemies, items, coats, squares, rooms and quests as plain tables. Once a table exists there, **the file is right and this document is updated to match** |
+| `models/` | The sculptures. `node models/bake.mjs` turns them into `models/baked/`, and `python3 models/textures.py` makes the materials. Run them after a change; the game loads the results |
 | `view/` | Everything seen: models, grass, water, light, effects. Only reads the game, never changes it |
 | `sound/` | Effects and music |
 | `ui/` | Title, map, talking, menus, touch controls |
