@@ -4,7 +4,7 @@ import { DepthTexture, HalfFloatType, LinearFilter, Mesh, OrthographicCamera, Pl
 const flat = 'varying vec2 at; void main() { at = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', DEPTH = 'uniform sampler2D depth; uniform vec2 lens; float away(vec2 p) { float z = texture2D(depth, p).r * 2.0 - 1.0; return 2.0 * lens.x * lens.y / (lens.y + lens.x - z * (lens.y - lens.x)); }';
 const pass = (uniforms, fragmentShader) => new ShaderMaterial({ uniforms: Object.fromEntries(Object.entries(uniforms).map(([k, value]) => [k, { value }])), vertexShader: flat, fragmentShader, depthTest: false, depthWrite: false, toneMapped: false });
 
-export function makeFilm(renderer, { samples = 0, smooth = true, glow = true, shade = true, taps = 36, type = HalfFloatType } = {}) {
+export function makeFilm(renderer, { samples = 2, smooth = true, glow = true, shade = true, taps = 36, type = HalfFloatType } = {}) {
   const target = (o = {}) => new WebGLRenderTarget(4, 4, { type: HalfFloatType, format: RGBAFormat, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, ...o });
   const shot = target({ samples, depthBuffer: true, type }); shot.depthTexture = new DepthTexture(4, 4, UnsignedIntType);
   const near = target(), mixed = target(), half = target(), soft = target(), blooms = Array.from({ length: 5 }, () => target()), up = Array.from({ length: 4 }, () => target());

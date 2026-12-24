@@ -21,6 +21,7 @@
 - `art/look.js`: four scenes made from those. `game()` uses the real camera from SPEC section 4, so it's the best starting point for step 1.
 - Try the title screen at other times of day with `?when=morning`, `day` or `evening`.
 - `vendor/three.js` holds only the parts of three.js in use. To add more, bundle it again with esbuild from an entry file that lists the exports.
+- Speed: at 1920 × 1080 on an M2 MacBook the scenes take about 18 ms a frame. Most of that is plants and shadows. Before adding more, split the grass into squares so only what's on screen gets drawn.
 - For the game: the hero is about 380,000 triangles, which is for close-ups. Bake a lighter one with `ROUGH=1.6` for ordinary play and for phones.
 - `?still` stops the animation and gives you `__draw(seconds)`, for taking pictures in tests.
 
