@@ -41,6 +41,13 @@ export function pose(f, name, t) {
     set(right.shoulder, -0.45, 0, 1.45); set(right.elbow, 0, 0, 0.12); f.sword.rotation.set(0, 0, -2.95); set(left.shoulder, 0.75, 0, -0.7); set(left.elbow, 0, 0, 0.9);
     set(rl.hip, -0.12, 0, 0.75); set(rl.knee, 0, 0, -0.62); set(ll.hip, 0.18, 0, -0.62); set(ll.knee, 0, 0, -0.35);
     f.tail.forEach((j, i) => set(j, 0, -0.3 + Math.sin(t * 5 - i) * 0.08, [0.1, -0.12, -0.15, -0.2][i])); f.cape.forEach((j, i) => set(j, 0.12 * (i ? 0.4 : 1), 0, (i ? -0.12 : -0.85) + Math.sin(t * 9 - i) * 0.1));
+  } else if (name === 'dare') {
+    // One boot up on a rock, sword held high, everything streaming in the wind
+    f.hips.position.y = f.tall - 0.035; set(f.hips, 0, 0.08, 0); set(f.chest, 0, -0.2, 0.1); set(f.head, 0, 0.42, 0.24 + Math.sin(t * 0.8) * 0.02);
+    set(right.shoulder, -2.35 - breath * 0.02, 0, 0.25); set(right.elbow, -0.25, 0, 0.15); f.sword.rotation.set(2.75, 0, 0); set(left.shoulder, 0.62, 0, -0.55); set(left.elbow, -0.5, 0, 0.85);
+    set(rl.hip, -0.2, -0.2, 0.4); set(rl.knee, 0.08, 0, -0.3); set(ll.hip, 0.2, 0.15, -0.26); set(ll.knee, -0.1, 0, -0.04);
+    f.tail.forEach((j, i) => set(j, Math.sin(t * 2.2 - i * 0.7) * 0.06, -0.34 + Math.sin(t * 2.6 - i * 0.8) * (0.07 + i * 0.05), [-0.1, -0.5, -0.42, -0.2][i] + Math.sin(t * 2.4 - i * 0.7) * 0.05));
+    f.cape.forEach((j, i) => set(j, Math.sin(t * 3.1 - i * 0.8) * 0.08, 0, [-1.5, -0.1, 0.12, -0.08][i] + Math.sin(t * 5.2 - i * 1.0) * (0.07 + i * 0.05)));
   } else {
     // Feet planted, chest out, sword ready, free hand on her belt
     f.hips.position.y = f.tall - 0.02; set(f.hips, 0, 0.1, 0); set(f.chest, 0, -0.18, 0.07); set(f.head, 0, 0.12 + Math.sin(t * 0.45) * 0.1, 0.02 + Math.sin(t * 0.8) * 0.02);

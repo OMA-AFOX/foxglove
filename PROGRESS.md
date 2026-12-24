@@ -19,7 +19,7 @@
 - `view/stuff.js`: the one material that draws everything, and the loader. `view/world.js`: ground, paths, grass, flowers, water, sky, and `grow()` to fill a place with plants. `view/light.js`, `view/film.js` (shade, focus, glow, colour) and `view/stage.js` (puts a scene on the page, and draws fewer pixels on slow computers).
 - `view/fox.js` has `stand` and `swing` poses. `view/foes.js` has the Jackdaw, Rook Guard, Rattler and Souldier. `view/effects.js` has flames and the sword's crescent.
 - `art/look.js`: four scenes made from those. `game()` uses the real camera from SPEC section 4, so it's the best starting point for step 1.
-- Try the title screen at other times of day with `?when=morning`, `day` or `evening`.
+- `view/title.js`: the title picture, with a wide and a tall version. `view/king.js`: the Crow King, flying.
 - `vendor/three.js` holds only the parts of three.js in use. To add more, bundle it again with esbuild from an entry file that lists the exports.
 - Speed: at 1920 × 1080 on an M2 MacBook the scenes take about 18 ms a frame. Most of that is plants and shadows. Before adding more, split the grass into squares so only what's on screen gets drawn.
 - For the game: the hero is about 380,000 triangles, which is for close-ups. Bake a lighter one with `ROUGH=1.6` for ordinary play and for phones.
@@ -49,6 +49,7 @@ When something in SPEC.md changes, add a line here: the date, what changed and w
 
 - **24 December 2026.** From Arthur: the fox is now an arctic fox with a braver face, the Souldier has no face, and the graphics take a big step up. Models are now sculpted as smooth surfaces and baked to files (see `models/`), with proper materials, soft light and a shallow-focus camera. The opening of the story now gives an arctic fox a reason to care about daylight (a proposal).
 - **24 December 2026.** The Souldier's bone cross and white ribs are gone, after Arthur questioned them. Worn iron plates instead. His hands are dark iron gauntlets now, not glowing white.
+- **24 December 2026.** New title picture and thumbnail, after Arthur found the old ones uninspired: the Crow King steals the sun, and the fox isn't having it.
 
 ## Known problems
 

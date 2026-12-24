@@ -515,7 +515,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 2. *Below 88:* he crows, and the whole roof tips. Honeyed feet hold you. Whatever isn't stuck down slides off, including his own guards.
 3. *Below 44:* he takes off with the roof in bits. Glide between the pieces on the warm air from his fire, and pull the key out.
 
-**The Crow King.** He remembers you.
+**The Crow King.** He remembers you. Indigo feathers, a tall gold crown with coloured jewels, a red waistcoat with gold buttons, and a collar and chain that he certainly didn't pay for. Sculpted in `models/king.mjs`, put together in `view/king.js`.
 1. *240 to 160, the throne room.* He fights as he did in Tailwind: he dives, and his beak gets stuck in the floor for 3 s. This time the floor's silver, so heat it first and he can't pull free for 5.
 2. *160 to 80.* He puts on the three Golden Hours, and wherever he isn't becomes night. Rattlers climb out. They don't like him either: knock a Golden Hour loose and light falls on them, and they turn on him.
 3. *80 to 0, the roof.* He takes to the air over a sea of cloud. You follow on warm air, using any coat you like, with every one you've learned to use somewhere on that roof.
@@ -716,7 +716,7 @@ The game picks a setting in the first few seconds and lowers it if it can't keep
 
 ## 17. Screens and saving
 
-- **Title:** the fox on the Sundial hill. Morning, day or evening follows the player's own clock, and after dark it shows daytime, so the first thing anyone sees is sunny.
+- **Title:** the Crow King flying off with the sun in his claws and dusk trailing behind him, while the fox stands on a rock with sword raised and tail alight. The valley, windmills and sea are below. Always sunny. The lettering is Caprasimo (open licence, in `type/`), with a foxglove for the letter l.
 - **While playing:** hearts and petals top left, buttons under them, a small sundial top right, and the coat, sling and jars bottom right. They fade when nothing's happening.
 - **Map:** fills in as you go. You can put down 12 pins. Shows how many finds are left in a square once you've met Marigold.
 - **Talking:** a small bubble by the speaker with up to 2 lines. Any button moves on.
