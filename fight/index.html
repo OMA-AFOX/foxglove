@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#4dae3e" />
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
     <link rel="stylesheet" href="../feel/feel.css" />
+    <link rel="stylesheet" href="../ui/fray.css" />
     <link rel="stylesheet" href="./fight.css" />
   </head>
   <body>
@@ -16,7 +17,7 @@
     <div id="top"><div id="hearts" role="img" aria-label="Health"></div><div id="coat" hidden><i></i><b></b><span></span></div></div>
     <p id="shout" role="status"></p>
     <div id="over"></div>
-    <p id="hint" hidden></p>
+    <p id="dip" hidden></p>
     <p id="keys"></p>
     <div id="stick" hidden><i></i></div>
     <div id="thumbs"><button id="tail" type="button">Tail</button><button id="roll" type="button">Roll</button><button id="sword" type="button">Sword</button></div>
@@ -25,12 +26,12 @@
       <h1>Fighting test</h1>
       <div class="picks" role="group" aria-label="Starting points"><button type="button" data-feel="LIGHT">Nimbler</button><button type="button" data-feel="FIRST">First plan</button><button type="button" data-feel="HEAVY">Heavier</button></div>
       <h2>Bring on</h2>
-      <div class="bring"><button type="button" data-bring="jackdaw">Jackdaw</button><button type="button" data-bring="guard">Rook Guard</button><button type="button" data-bring="rattler">Rattler</button><button type="button" id="waves">Five waves</button><button type="button" id="clear">Clear the field</button></div>
+      <div class="bring"><button type="button" data-bring="jackdaw">Jackdaw</button><button type="button" data-bring="guard">Rook Guard</button><button type="button" data-bring="rattler">Rattler</button><button type="button" data-bring="hornet">Hornet</button><button type="button" data-bring="potcrab">Potcrab</button><button type="button" data-bring="sporeling">Sporeling</button><button type="button" data-bring="conker">Conker</button><button type="button" data-bring="adder">Adder</button><button type="button" data-bring="cinder">Cinder</button><button type="button" data-bring="snowman">Snowman</button><button type="button" id="waves">Five waves</button><button type="button" id="clear">Clear the field</button></div>
       <h2>Dip your tail in</h2>
       <p class="dips"><span><i style="background:#ff6a1a"></i>the campfire</span><span><i style="background:#3aa5f0"></i>the river</span><span><i style="background:#f5a615"></i>the beehives</span><span><i style="background:#ffe94d"></i>a sheep</span></p>
       <div id="sliders"></div>
       <h2>Switches</h2>
-      <label class="row"><span>Sword</span><select id="blade"><option value="wooden">Wooden</option><option value="thorn">Thorn</option><option value="sunthorn">Sunthorn</option></select></label>
+      <label class="row"><span>Sword</span><select id="blade"><option value="wooden">Wooden</option><option value="thorn">Thorn</option><option value="ember">Emberthorn</option><option value="sunthorn">Sunthorn</option></select></label>
       <label class="row"><span>Can’t be beaten</span><input type="checkbox" id="immortal" /></label>
       <label class="row"><span>Show damage numbers</span><input type="checkbox" id="numbers" checked /></label>
       <div class="ends"><button type="button" id="copy">Copy my settings</button><button type="button" id="refill">Refill hearts</button><button type="button" id="hush" aria-pressed="false">Sound on</button></div>

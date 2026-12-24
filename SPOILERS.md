@@ -24,13 +24,13 @@ He'd never say so. The clues are there for anyone looking:
 
 ## The ending
 
-You win. He's on his back on the roof, crownless, and the three Golden Hours float up. The fox reaches for them, and hears a tap.
+You win. He's on his back on the roof, crownless, and the five Golden Hours float up. The fox reaches for them, and hears a tap.
 
 She goes and looks at the egg. Then she puts her tail round it. Players choose which coat to dip it in first, and any warm answer works: fire held close, a honeyed blanket, or just the tail by itself. If they choose badly she shakes her head and they try again.
 
 It hatches. The chick looks at the fox, then at him, and steals his last button.
 
-The Golden Hours go home. The valley gets its days back. The Sundial, now that anyone thinks to look, has a fourth hour carved on it in tiny letters: *lend to neighbours*. From then on, one small patch of sun always falls on Cloudnest.
+The Golden Hours go home. The valley gets its days back. The Sundial, now that anyone thinks to look, has a sixth hour carved on it in tiny letters: *lend to neighbours*. From then on, one small patch of sun always falls on Cloudnest.
 
 **Credits:** the Honey Fair, at last. Everyone you helped is there doing something they enjoy. The four foxes from *Teeth & Neon* are the band. The Crow King stands at the back holding a very small umbrella over a very small crow. He's still wearing one teaspoon.
 

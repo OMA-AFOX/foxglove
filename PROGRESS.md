@@ -37,6 +37,15 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - `sim/walk.js` moves the fox anywhere. `sim/valley.js` says what's in the way.
 - `valley/?still&fresh` gives you `__valley.go(x, z, { hour, part })` for pictures.
 
+## Fighting in the valley (24 December 2026)
+
+- `sim/wild.js`: `LIVES` says which monsters live in which square, by day and by night. `camps()` finds each a clear spot, and `stir()` wakes them as he comes near. Beaten camps stay beaten for nine minutes. `HAVENS` in `world/plan.js` are the places monsters won't enter.
+- The whole valley is one big fighting yard. Burnable grass is `TINDER` in `world/plan.js`. Only squares of ground with something happening to them are stepped (`g.live`).
+- Knocked out, he wakes at the nearest safe campfire with three hearts. Sitting by a fire fills them. Lava hurts and throws him clear.
+- Ten kinds of monster, in `FOES` in `sim/fight.js`, drawn in `view/fight.js`, sculpted in `models/fight.mjs`.
+- The sword follows "Story so far" in the menu until dungeons and smiths can hand them out.
+- **Next:** the Great Hive, the first dungeon.
+
 ## How fighting works
 
 - `sim/fight.js` is all the rules, with no drawing. It runs on top of `sim/walk.js`. `sim/yard.js` is the test's corner of the valley, by the Stone Bridge.

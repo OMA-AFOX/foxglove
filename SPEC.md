@@ -16,7 +16,7 @@ A sunny adventure seen from above at an angle, like a beautiful toy world. You'r
 - **Bright and upbeat.** Mostly daylight. There can be a night with skeletons, but the game is never spent walking around in the dark.
 - The hero is a **fox**. Some of the villagers are foxes too, though not all of them.
 - The villain is the **Crow King**, as in Tailwind and The Crow's Deck.
-- About **three and a half hours** long is right.
+- About **five hours** long, with **five dungeons** and **five Golden Hours**. (Changed from three and a half hours and three of each on 24 December 2026, once the map had grown.)
 - **Dry, silly British humour** throughout.
 - **No jump button.**
 - The hero is a **valiant fox who stands on two legs**, with clothes, boots and a sword. Not an animal on all fours. An **arctic fox**, white, with a brave face.
@@ -39,11 +39,11 @@ A sunny adventure seen from above at an angle, like a beautiful toy world. You'r
 
 An arctic fox sails into Foxglove Valley for the Honey Fair, from so far north that the winter sun never rises. She's waited all year to stand in some daylight. It ought to be four in the afternoon, but the sun is already going down.
 
-The valley tells the time by the **Great Sundial** on the hill above the village, and its three **Golden Hours** have been stolen. Without them the days are too short, and the old badger army under the graveyard keeps waking up. The badgers aren't evil. They're skeletons who'd like to go back to sleep, and they're grumpy about it.
+The valley tells the time by the **Great Sundial** on the hill above the village, and its five **Golden Hours** have been stolen. Without them the days are too short, and the old badger army under the graveyard keeps waking up. The badgers aren't evil. They're skeletons who'd like to go back to sleep, and they're grumpy about it.
 
 That's why this fox, of everyone there, picks up a sword: she already knows what it's like without the sun. *(A proposal, to give the arctic fox a reason to be here.)*
 
-The thief is the **Crow King**. In Tailwind he took the wind, and this time he wants the daylight. He's given one Golden Hour to each of his three champions, and he's taken every teaspoon in the village as well, because he can't help himself around shiny things.
+The thief is the **Crow King**. In Tailwind he took the wind, and this time he wants the daylight. He's given one Golden Hour to each of his five champions, and he's taken every teaspoon in the village as well, because he can't help himself around shiny things.
 
 **Shape of the story**
 
@@ -52,12 +52,14 @@ The thief is the **Crow King**. In Tailwind he took the wind, and this time he w
 | Opening | You arrive by boat, find the fair called off, and see him fly off with the last Golden Hour. | You get the wooden sword. |
 | Act 1 | The Great Hive has been taken over by wasps. | First Golden Hour back. The fair's bunting goes up. |
 | Act 2 | Something is wearing the Sunken Temple's bell. | Second Golden Hour back. The beach café opens. |
-| Act 3 | The Windworks on the mountain is running backwards. | Third Golden Hour back. The Sundial shines. |
+| Act 3 | The Hourglass in the desert has stopped at ten to three. | Third Golden Hour back. Sandwich gets its evenings. |
+| Act 4 | Somebody has put a lid on the Kettle. | Fourth Golden Hour back. Clinker's forge is lit. |
+| Act 5 | The Windworks on the mountain is running backwards. | Fifth Golden Hour back. The Sundial shines. |
 | Finale | Up to Cloudnest, the castle in the clouds. | See [SPOILERS.md](SPOILERS.md). |
 
 **Tone:** warm, dry and a bit silly. Nobody makes speeches. A villager says two or three short lines, and says something new after each act.
 
-**How long it should take:** about an hour for each of Acts 1 and 2, and about ninety minutes for Act 3 and the finale. That's three and a half hours, and the Souldier is extra. These are targets until someone has played it.
+**How long it should take:** about fifty minutes for each of the five acts, and about fifty for the finale and looking round. That's five hours, and the Souldier is extra. These are targets until someone has played it.
 
 ---
 
@@ -122,7 +124,8 @@ She's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
 | --- | --- | --- | --- | --- |
 | Wooden sword | 2 / 2 / 3 | 7 | 4 | The harbour, at the start |
 | Thorn | 3 / 3 / 5 | 11 | 7 | Tansy the smith, after Act 1 |
-| Sunthorn | 5 / 5 / 8 | 18 | 12 | The Sundial, after Act 3 |
+| Emberthorn | 4 / 4 / 6 | 14 | 9 | Clinker the smith, during Act 4 |
+| Sunthorn | 5 / 5 / 8 | 18 | 12 | The Sundial, after Act 5 |
 
 - Swings land at 0.10 s and take 0.28, 0.28 and 0.42 s. A roll can cut any of them short.
 - Reach is 1.7 units over 110°. The spin reaches 2.3 all the way round after 0.7 s of holding.
@@ -242,7 +245,7 @@ The river runs from Silver Falls (E3) south through River Bend (E4), under Stone
 | Hive door | G4 | Bramwell's smoker (quest step 3) |
 | Beach road | C5, west side. A drawbridge with a bell across the gap | The acorn sling |
 | Mountain Gate | D3. Barred from the inside | The Diving Cap: swim under Silver Falls (E3) and open it from behind |
-| Cloudnest | E1. Warm air rising off the Summit | The Kite Tail and all three Golden Hours |
+| Cloudnest | E1. Warm air rising off the Summit | The Kite Tail and all five Golden Hours |
 
 Rows 3 to 7 from C to H are open from the start, apart from the water itself. That's the Act 1 area. Column A and B squares are only reached over the C5 drawbridge or by swimming, and rows 1 and 2 only through the Mountain Gate. Cliffs close off everything else.
 
@@ -312,9 +315,11 @@ One full day is **10 minutes**. Time stops indoors, in dungeons, in menus and wh
 | Golden Hours returned | Day | Night |
 | --- | --- | --- |
 | 0 | 7:00 | 3:00 |
-| 1 | 7:40 | 2:20 |
-| 2 | 8:20 | 1:40 |
-| 3 | 9:00 | 1:00 |
+| 1 | 7:24 | 2:36 |
+| 2 | 7:48 | 2:12 |
+| 3 | 8:12 | 1:48 |
+| 4 | 8:36 | 1:24 |
+| 5 | 9:00 | 1:00 |
 
 - **Morning** is gold, **noon** is clear and blue, **late afternoon** is amber, and **sunset** is pink and orange for the last 40 seconds.
 - **Night is moonlit, never black.** Everything can be seen without a light. The darkest pixel of grass should still look green.
@@ -517,7 +522,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 
 **The Crow King.** He remembers you. Indigo feathers, a tall gold crown with coloured jewels, a red waistcoat with gold buttons, and a collar and chain that he certainly didn't pay for. Sculpted in `models/king.mjs`, put together in `view/king.js`.
 1. *240 to 160, the throne room.* He fights as he did in Tailwind: he dives, and his beak gets stuck in the floor for 3 s. This time the floor's silver, so heat it first and he can't pull free for 5.
-2. *160 to 80.* He puts on the three Golden Hours, and wherever he isn't becomes night. Rattlers climb out. They don't like him either: knock a Golden Hour loose and light falls on them, and they turn on him.
+2. *160 to 80.* He puts on the five Golden Hours, and wherever he isn't becomes night. Rattlers climb out. They don't like him either: knock a Golden Hour loose and light falls on them, and they turn on him.
 3. *80 to 0, the roof.* He takes to the air over a sea of cloud. You follow on warm air, using any coat you like, with every one you've learned to use somewhere on that roof.
 
 ### The Souldier: the hidden last fight
@@ -579,11 +584,13 @@ He's sculpted in `models/souldier.mjs` and put together in `view/foes.js`. *The 
 5. Take star iron from the Crow Camp (H5) to Tansy for **Thorn**.
 6. Ring the bell at the drawbridge (C5) with the sling. Cross to Glass Beach (B5).
 7. **The Sunken Temple** (A6). Second Golden Hour.
-8. Swim under Silver Falls (E3) and open the Mountain Gate (D3).
-9. Climb by Highwind Pass (D2) or the Rope Bridges (E2). Either way works.
-10. **The Windworks** (D1). Third Golden Hour. The Sundial wakes, and your sword becomes **Sunthorn**.
-11. From the Summit (E1), ride the warm air to **Cloudnest**.
-12. The Crow King, and the ending.
+8. Cross to Sandwich (I6) and the desert. **The Hourglass** (K4). Third Golden Hour.
+9. Through the Slot (J4) to Little Scorching (I3). Clinker reforges Thorn as **Emberthorn**. **The Kettle** (J2). Fourth Golden Hour.
+10. Swim under Silver Falls (E3) and open the Mountain Gate (D3).
+11. Climb by Highwind Pass (D2) or the Rope Bridges (E2). Either way works.
+12. **The Windworks** (D1). Fifth Golden Hour. The Sundial wakes, and your sword becomes **Sunthorn**.
+13. From the Summit (E1), ride the warm air to **Cloudnest**.
+14. The Crow King, and the ending.
 
 ### Side quests
 
@@ -758,7 +765,7 @@ Plain files with no build step, like the other experiments, so it's published by
 
 ### The bigger valley: stronger enemies and two more dungeons
 
-*Started 24 December 2026. Arthur wants more dungeons now the map is larger, each with the theme of its country. The details below are a proposal until he's agreed them.*
+*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. The Hourglass and the Kettle still need rooms and bosses designing to the same detail as section 11.*
 
 | Order | Country | Dungeon | Theme | Ordinary enemies' health | Sword by then |
 | --- | --- | --- | --- | --- | --- |
@@ -770,10 +777,19 @@ Plain files with no build step, like the other experiments, so it's published by
 | End | The clouds | Cloudnest | Night | 24 to 40 | Sunthorn, 18 |
 
 - With the right sword an ordinary enemy takes 3 to 6 hits everywhere. Coming early is allowed and hard. Going back is easy, which is the reward.
-- New countries get enemies of their own, not the same ones with more health.
+- New countries have enemies of their own, listed below. All of them are built.
 - Later bosses need their health raised to match. Sections 10 to 12 still have the old numbers.
-- If each dungeon returns a Golden Hour there are five, not three. That changes lines in sections 2 and 13 and in `world/people.js`.
-- Rough length: 5.5 to 6 hours, up from 3.5. Each new country with its dungeon is 50 to 60 minutes, and the wider map adds 20 to 30 of looking round. Nobody has timed any of it.
+- Rough length: 5 hours. Nobody has timed any of it.
+
+| Enemy | Lives in | Health | Hits for | What it does | How to be clever |
+| --- | --- | --- | --- | --- | --- |
+| **Hornet** | Orchards, the Great Hive | 4 | 1 | Circles, then darts in a straight line | It panics when alight |
+| **Conker** | Autumn wood, quarry | 10 | 2 | Curls into a spiky ball and rolls | Get it to hit something and it lands on its back |
+| **Potcrab** | Lagoon, beaches | 10 | 1 | Can't be hurt in its pot | Hit it just after it snaps, or finish a combo on the pot |
+| **Sporeling** | Swamp | 10 | 1 | Looks like a mushroom till he's close. Puffs a cloud all round | Back away, then go in |
+| **Adder** | Desert | 16 | 2 | Swims under the sand and comes up under him | Wet the sand, or honey it, and it has to come up |
+| **Cinder** | Volcano | 20 | 2 | Leaps and slams | Water does 6 and stops it. Fire does nothing |
+| **Snowman** | Snowy mountains | 24 | 1 | Stands like scenery, then throws snowballs | Hit the snowball back for 6. Fire melts it |
 
 ---
 
