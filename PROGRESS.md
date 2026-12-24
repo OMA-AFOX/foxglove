@@ -48,7 +48,7 @@ When something in SPEC.md changes, add a line here: the date, what changed and w
 - **23 December 2026.** From Arthur: three and a half hours is the right length, the humour stays, no jump button. The fox now stands on two legs and looks heroic. Added the Souldier, a hidden last boss, with his own build step (11, so "everything left" is now 12). Added `art/`, so the look can be agreed before building.
 
 - **24 December 2026.** From Arthur: the fox is now an arctic fox with a braver face, the Souldier has no face, and the graphics take a big step up. Models are now sculpted as smooth surfaces and baked to files (see `models/`), with proper materials, soft light and a shallow-focus camera. The opening of the story now gives an arctic fox a reason to care about daylight (a proposal).
-- **24 December 2026.** The Souldier's bone cross and white ribs are gone, after Arthur questioned them. Worn iron plates instead.
+- **24 December 2026.** The Souldier's bone cross and white ribs are gone, after Arthur questioned them. Worn iron plates instead. His hands are dark iron gauntlets now, not glowing white.
 
 ## Known problems
 

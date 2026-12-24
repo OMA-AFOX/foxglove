@@ -2,7 +2,7 @@
 // a narrow waist, long thin horns, and a black sword held point down. There is no face. There is only dark.
 import { abs, at, ball, both, box, bumpy, carve, clamp, cos, drum, egg, hypot, limb, max, meet, melt, min, noise, part, piping, puff, ring, shell, sin, size, spots, tube, turn, turned } from './clay.mjs';
 
-const BLACK = '#1D1B26', IRON = '#302D3B', PLUM = '#4C435E', BONE = '#8498A2', RUNE = '#B8674C', DARK = '#000000', GLOW = '#D9CDF0';
+const BLACK = '#1D1B26', IRON = '#302D3B', PLUM = '#4C435E', BONE = '#8498A2', RUNE = '#B8674C', DARK = '#000000';
 const worn = (f, k = 0.006, s = 9) => bumpy(f, (x, y, z) => k * (noise(x * s, y * s, z * s) + 0.5 * noise(x * s * 2.7, y * s * 2.7, z * s * 2.7)));
 const shade = (a, b) => (x, y, z, g) => [a, b, clamp(noise(x * 6, y * 6, z * 6) * 0.35 + 0.35 + g[1] * 0.3)];
 
@@ -14,6 +14,11 @@ const collar = melt(0.012, both(tube([0.06, 1.24, 0.21, 0.05], [0.2, 1.17, 0.25,
 const runes = both(melt(0.004, ...[[1.13, 0.292], [1.05, 0.33], [0.97, 0.37], [0.89, 0.415], [0.81, 0.455]].flatMap(([y, z], i) => { const x = 0.325 - (1.0 - y) * 0.13 + (y > 1.05 ? -0.012 : 0), t = 0.0075, o = [[[-0.026, -0.03], [-0.026, 0.02], [0.026, 0.02], [0.026, -0.02]], [[-0.028, 0.02], [0.028, 0.02], [0.0, 0.02], [0.0, -0.03]], [[0.026, 0.026], [-0.026, 0.026], [-0.026, -0.024], [0.02, -0.024]]][i % 3]; return [tube(...o.map(([a, b]) => [x + 0.02 - b * 0.12, y + b - a * 0.42, z + a * 0.9 + b * 0.35, t]))]; })));
 const layers = (z0) => melt(0.012, ...[[0.0, 0.21, 0.0], [-0.13, 0.195, 0.035], [-0.26, 0.17, 0.045], [-0.38, 0.14, 0.035]].map(([dy, r, dz], i) => meet(0.012, shell(at(egg(r * 1.12, r * 0.92, r), 0, 1.0 + dy, z0 + dz), 0.02), (x, y) => 1.0 + dy - 0.03 - y)));
 const point = (...p) => tube(...p);
+
+/** One hand on the sword. s is which side it comes from, y is how high it grips */
+const row = [0.052, 0.018, -0.016, -0.05];
+const gauntlet = (s, y) => melt(0.02, limb([0.44, 0.03, 0.17 * s], [0.52, y, 0.085 * s], 0.062, 0.055), at(egg(0.05, 0.072, 0.045), 0.535, y, 0.066 * s), ...row.map((o, i) => tube([0.545, y + o, 0.075 * s, 0.021], [0.606, y + o * 1.06, 0.056 * s, 0.0205], [0.622, y + o * 1.04, 0.004 * s, 0.018], [0.603, y + o - 0.006, -0.04 * s, 0.013], [0.572, y + o - 0.014, -0.066 * s, 0.003])), tube([0.5, y + 0.05, 0.05 * s, 0.024], [0.49, y + 0.075, 0.0, 0.02], [0.515, y + 0.07, -0.045 * s, 0.006]));
+const knuckles = (s, y) => melt(0.002, ...row.map((o) => at(turn(egg(0.012, 0.0155, 0.02), 0, 0.75 * s, 0), 0.618, y + o * 1.06, 0.05 * s)), ...row.map((o) => at(egg(0.01, 0.0135, 0.016), 0.632, y + o * 1.04, 0.008 * s)));
 
 export const PIECES = {
   torso: [[
@@ -40,8 +45,9 @@ export const PIECES = {
     part('armour', (x, y, z, g) => [BLACK, PLUM, clamp(0.4 + 0.5 * cos(Math.atan2(z - 0.66, x) * 9) + noise(x * 5, y * 5, z * 5) * 0.3)], both((x, y, z) => { const t = clamp((0.95 - y) / 0.52), cx = 0.02 + 0.06 * t, cz = 0.66 + 0.03 * sin(t * 3), a = Math.atan2(z - cz, x - cx); return (hypot(x - cx, z - cz) - (0.118 - 0.03 * t + 0.009 * cos(a * 9))) * 0.8 + max(0, 0.42 - y) + max(0, y - 0.95); })),
     part('armour', shade(BLACK, PLUM), both(worn(melt(0.03, limb([0.09, 0.42, 0.67], [0.46, 0.02, 0.16], 0.112, 0.066), at(egg(0.1, 0.115, 0.1), 0.05, 0.43, 0.69), point([0.02, 0.46, 0.7, 0.06], [-0.14, 0.54, 0.76, 0.004])), 0.004, 13))),
     part('armour', PLUM, both(melt(0.004, ...[0.25, 0.5, 0.75].map((t) => at(turn(ring(0.118 - t * 0.04, 0.014), -0.62, 0, -0.62), 0.09 + 0.37 * t, 0.42 - 0.4 * t, 0.67 - 0.51 * t))))),
-    // The only light he has is in his hands
-    part('bone', GLOW, both(melt(0.008, at(egg(0.066, 0.05, 0.064), 0.51, 0.0, 0.105), ...[0, 1, 2, 3].map((i) => point([0.52, 0.03 - i * 0.03, 0.12 - i * 0.012, 0.022], [0.585, 0.028 - i * 0.034, 0.075 - i * 0.008, 0.02], [0.6, 0.012 - i * 0.036, 0.02, 0.016], [0.575, -0.004 - i * 0.036, -0.012, 0.006])))), 0.011),
+    // Iron gauntlets, one above the other, with clawed fingers wrapped round the hilt
+    part('armour', shade(IRON, PLUM), worn(melt(0.012, gauntlet(1, 0.085), gauntlet(-1, -0.05)), 0.003, 20), 0.0095),
+    part('armour', (x, y, z) => ['#77748C', PLUM, clamp(0.45 + noise(x * 30, y * 30, z * 30) * 0.9)], melt(0.003, knuckles(1, 0.085), knuckles(-1, -0.05)), 0.008),
   ], 0.015, [[-0.25, -0.2, -0.95], [0.72, 1.05, 0.95]]],
   sword: [[
     part('armour', (x, y, z) => [BLACK, '#6B4C8E', clamp(0.15 + noise(x * 20, y * 5, z * 20) * 0.4)], (x, y, z) => { const t = clamp(-y / 1.75), w = (0.066 - 0.012 * t) * (t > 0.86 ? 1 - ((t - 0.86) / 0.14) ** 1.3 : 1); return max((abs(x) * 1.9 + abs(z) - max(0.001, w)) * 0.45, y - 0.02, -1.77 - y); }),

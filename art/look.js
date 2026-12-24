@@ -64,7 +64,8 @@ function souldier(M, R) {
   aura({ count: 260, from: (k) => [-0.45 + Math.sin(k * 91) * 0.15, -0.75 + F(k, 7.13) * 1.95, 0.4 + Math.sin(k * 57) * 0.55], size: 0.85, rise: 1.7, life: 3, sway: 0.36, strength: 0.42, power: 1.35, tall: 2.1, ...SOUL });
   aura({ count: 110, from: (k) => [-0.42 + Math.sin(k * 71) * 0.1, 0.0 + F(k, 5.31) * 1.3, -0.45 + Math.sin(k * 37) * 0.32], size: 0.6, rise: 1.0, life: 2.4, sway: 0.2, strength: 0.36, power: 1.3, tall: 2, ...SOUL });
   aura({ count: 110, from: (k) => [-0.25 + Math.sin(k * 31) * 0.25, -1.8 + F(k, 5.7) * 1.4, Math.sin(k * 77) * 0.32], size: 0.75, rise: 0.7, life: 2.8, sway: 0.24, strength: 0.34, power: 1.2, tall: 1.9, ...SOUL, colours: ['#FFC9F6', '#B64FE8', '#2F5FE0'] });
-  aura({ count: 30, from: (k) => [0.52, -0.02 + Math.sin(k * 20) * 0.04, Math.sin(k * 44) * 0.14], size: 0.34, rise: 0.3, life: 1.5, sway: 0.05, strength: 0.3, power: 1.3, tall: 1.6, ...SOUL });
+  // A faint light behind his hands, so that they stand out dark against it
+  aura({ count: 34, from: (k) => [0.36, -0.02 + Math.sin(k * 20) * 0.07, Math.sin(k * 44) * 0.17], size: 0.42, rise: 0.3, life: 1.8, sway: 0.05, strength: 0.26, power: 1.2, tall: 1.5, ...SOUL });
   const mist = makeFlame(time, { count: 70, from: (k) => [Math.cos(k * 50) * (0.4 + F(k, 9.1) * 3.4), 0.05 + F(k, 3.3) * 0.25, Math.sin(k * 50) * (0.4 + F(k, 9.1) * 3)], size: 1.9, rise: 0.35, life: 6, sway: 0.5, colours: ['#7FD0FF', '#4AA6E8', '#2F7FC8'], strength: 0.24, power: 0.9, soft: 1, tall: 0.7 }); mist.position.set(s.root.position.x, 0, -0.7); scene.add(mist);
   const rose = new PointLight('#FF3CC0', 34, 8); rose.position.set(-0.7, 0.7, 1.3); const front = new PointLight('#E4C8FF', 1.1, 2.6); front.position.set(1.0, 0.12, 0.1); const cold = new PointLight('#5AB4FF', 16, 7); cold.position.set(0.8, -1.7, -0.8); s.body.add(rose, front, cold);
   const f = makeFox(M.fox); put(scene, f.root, upright ? -0.95 : -1.75, upright ? 1.9 : 1.45, 0.62);
