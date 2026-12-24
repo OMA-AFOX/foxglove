@@ -2,14 +2,14 @@
 import { HalfFloatType, NoToneMapping, PCFShadowMap, PerspectiveCamera, Vector3, WebGLRenderTarget, WebGLRenderer } from '../vendor/three.js';
 import { makeFilm } from './film.js';
 
-const MOST = 2.1e6, LEAST = 0.55e6; // pixels to draw each frame, however big or sharp the screen is
+const MOST = 1.7e6, LEAST = 0.5e6; // pixels to draw each frame, however big or sharp the screen is
 
-export function makeStage(canvas, { small = false } = {}) {
+export function makeStage(canvas, { small = false, taps = 36 } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NoToneMapping;
-  const film = makeFilm(renderer, small ? { taps: 22, samples: 0 } : {}), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(), above = new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false }); let pixels = small ? 1.1e6 : MOST, last, gaps = [], tried, settled = false;
+  const film = makeFilm(renderer, small ? { taps: Math.min(taps, 22), samples: 0 } : { taps }), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(), above = new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false }); let pixels = small ? 0.9e6 : MOST, last, gaps = [], tried, settled = false;
   /** Halves the pixels if this computer can't keep up. If that doesn't help, something else is slow, so it puts them back */
   const pace = () => {
-    const clock = performance.now(), gap = clock - last; last = clock; if (settled || !(gap < 400)) return; gaps.push(gap); if (gaps.length < 40) return; const usual = gaps.sort((a, b) => a - b)[24]; gaps = [];
+    const clock = performance.now(), gap = clock - last; last = clock; if (settled || !(gap < 400)) return; gaps.push(gap); if (gaps.length < 40) return; const usual = gaps.sort((a, b) => a - b)[31]; gaps = [];
     if (tried && usual > tried.usual * 0.88) { pixels = tried.pixels; settled = true; } else if (usual > 20 && pixels > LEAST) { tried = { usual, pixels }; pixels = Math.max(LEAST, pixels / 2); } else settled = true;
   };
   return {

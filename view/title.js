@@ -24,7 +24,7 @@ const SKY = `c = mix(b, a, smoothstep(0.015, 0.36, q.y)); c = mix(c, vec3(1.0, 0
   float puffs = smoothstep(0.5, 0.62, fbm(vec3(q.xz / (q.y + 0.2) * 2.1 + vec2(time * 0.01, 0.0), 2.0))) * smoothstep(0.02, 0.14, q.y); c = mix(c, vec3(1.0, 0.95, 0.88), puffs * 0.85 * (1.0 - night)); float stars = step(0.9975, h(floor(q * 170.0))); c += stars * smoothstep(0.7, 1.0, night) * 0.8;`;
 
 export async function makeTitle(canvas, { small = false } = {}) {
-  const [{ title: all }] = await Promise.all([load('title'), loadLand()]), pick = (set) => Object.fromEntries(Object.entries(all).filter(([n]) => n.startsWith(`${set}.`)).map(([n, g]) => [n.slice(set.length + 1), g])), F = pick('fox'), P = pick('props'), K = pick('king'), E = pick('foes'), stage = makeStage(canvas, { small }), roll = dice(77), scene = new Scene(), sky = new Scene(), COAST = -34;
+  const [{ title: all }] = await Promise.all([load('title'), loadLand()]), pick = (set) => Object.fromEntries(Object.entries(all).filter(([n]) => n.startsWith(`${set}.`)).map(([n, g]) => [n.slice(set.length + 1), g])), F = pick('fox'), P = pick('props'), K = pick('king'), E = pick('foes'), stage = makeStage(canvas, { small, taps: 20 }), roll = dice(77), scene = new Scene(), sky = new Scene(), COAST = -34;
   dome(sky, '#2C8FE8', '#FFE3B4', SKY); scene.fog = new Fog('#CFE0E6', 26, 105); scene.environment = skyLight(stage.renderer, { side: '#F5EEDF', top: '#5AA6F0', window: 5 }); scene.environmentIntensity = 0.62; sunLight(scene, { colour: '#FFE7BC', power: 2.9, from: [-0.7, 0.85, 0.75], reach: 13, map: 2048, soft: 3 });
   // The stolen sun catches the fox's edges from behind
   const rim = new DirectionalLight('#FFB04A', 2.6); rim.position.set(-1.5, 5, -7); scene.add(rim, rim.target);
