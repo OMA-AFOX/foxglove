@@ -6,14 +6,20 @@ const MOST = 1.7e6, LEAST = 0.5e6; // pixels to draw each frame, however big or 
 
 export function makeStage(canvas, { small = false, taps = 36 } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NoToneMapping;
-  const film = makeFilm(renderer, small ? { taps: Math.min(taps, 22), samples: 0 } : { taps }), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(), above = new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false }); let pixels = small ? 0.9e6 : MOST, last, gaps = [], tried, settled = false;
-  /** Halves the pixels if this computer can't keep up. If that doesn't help, something else is slow, so it puts them back */
+  const film = makeFilm(renderer, small ? { taps: Math.min(taps, 22), samples: 0 } : { taps }), camera = new PerspectiveCamera(30, 1, 0.8, 220), look = new Vector3(), above = new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false }); let pixels = small ? 0.9e6 : MOST, last, gaps = [];
+  /**
+   * Draws fewer pixels if this computer can't keep up, a step at a time and never very few, and goes back up when it can.
+   * It takes no notice of the first few seconds, when everything's still being unpacked, or of a pause while the page was hidden.
+   */
+  const MIN = small ? LEAST : 1.0e6, FULL = pixels, STEP = 0.78; let from = 0, wait = 5000, tryAt = 0, fixed = false;
   const pace = () => {
-    const clock = performance.now(), gap = clock - last; last = clock; if (settled || !(gap < 400)) return; gaps.push(gap); if (gaps.length < 40) return; const usual = gaps.sort((a, b) => a - b)[31]; gaps = [];
-    if (tried && usual > tried.usual * 0.88) { pixels = tried.pixels; settled = true; } else if (usual > 20 && pixels > LEAST) { tried = { usual, pixels }; pixels = Math.max(LEAST, pixels / 2); } else settled = true;
+    const clock = performance.now(), gap = clock - last; last = clock; if (!(gap < 250)) { from = clock + 4000; gaps = []; return; } if (fixed || clock < from) return; gaps.push(gap); if (gaps.length < 90) return; const usual = gaps.sort((a, b) => a - b)[54]; gaps = [];
+    if (usual > 20.5 && pixels > MIN) { if (clock - tryAt < 9000) wait = Math.min(120000, wait * 3); pixels = Math.max(MIN, pixels * STEP); tryAt = clock + wait; from = clock + 600; } else if (usual < 17.6 && pixels < FULL && clock > tryAt) { pixels = Math.min(FULL, pixels / STEP); tryAt = clock; from = clock + 600; }
   };
   return {
     renderer, film, camera,
+    /** 'sharp' draws everything, 'fast' draws as little as looks all right, and anything else sorts itself out */
+    quality(q) { fixed = q === 'sharp' || q === 'fast'; pixels = q === 'fast' ? Math.min(FULL, 0.7e6) : FULL; gaps = []; from = performance.now() + 1500; }, get pixels() { return pixels; },
     draw(now, t, spin, tilt) {
       pace(); const W = canvas.clientWidth || 2, H = canvas.clientHeight || 2, sharp = Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (W * H))), w = Math.max(2, Math.floor(W * sharp)), h = Math.max(2, Math.floor(H * sharp)), { fov, at, to, tall = 1, drift = 0, rise = 0 } = now.camera; if (canvas.width !== w || canvas.height !== h) { renderer.setSize(w, h, false); film.size(w, h); above.setSize(Math.ceil(w / 3), Math.ceil(h / 3)); } camera.aspect = w / h;
       // On tall screens, step back so that nothing's cut off at the sides

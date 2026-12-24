@@ -63,7 +63,7 @@ export function step(g, push, hits, holding, aim, move, feel) {
   const dt = SLICE, s = g.s; g.time += dt; if (hits.sword) { g.asked = 0.15; g.queue = 'sword'; } else if (hits.tail) { g.asked = 0.15; g.queue = 'tail'; } if (hits.roll) g.rollAsked = 0.15;
   if (g.still > 0) { g.still -= dt; return; }
   g.asked = Math.max(0, g.asked - dt); g.safe = Math.max(0, g.safe - dt); g.since += dt; if (g.coat && (g.coat.left -= dt) <= 0) shed(g);
-  if (g.out > 0) { g.out -= dt; walk(s, { x: 0, z: 0 }, false, move, g.place); if (g.out <= 0) { g.hp = g.full; g.safe = 2; g.news.push(['up', s.x, s.y, s.z]); if (g.wave) { g.foes.length = 0; g.wave.rest = 1; g.wave.again = true; } } world(g, dt, feel); return; }
+  if (g.out > 0) { g.out -= dt; walk(s, { x: 0, z: 0 }, false, move, g.place); if (g.out <= 0) { g.hp = g.full; g.safe = 2; g.stung = true; g.news.push(['up', s.x, s.y, s.z]); if (g.wave) { g.foes.length = 0; g.wave.rest = 1; g.wave.again = true; } } world(g, dt, feel); return; }
 
   // ---- What he's doing
   const speed = feel.quick; if (g.act) { const a = g.act; a.t += dt * speed; if (a.kind === 'sword' || a.kind === 'spin') { if (!a.done && a.t >= LANDS) { a.done = true; swing(g, a, feel); } } else if (!a.done && a.t >= 0.12) { a.done = true; swish(g, feel); } if (a.t >= a.long) { g.act = null; g.since = 0; } }
@@ -126,7 +126,7 @@ export function coat(g, f, c, feel) {
 function stun(g, f, dmg, feel) { if (dmg) strike(g, f, dmg, { x: g.s.x, z: g.s.z, through: true, feel, soft: true }); if (alive(f) && f.st !== 'pile') { f.st = 'stun'; f.t = 0; f.token = false; g.news.push(['zap', f.x, f.y, f.z, f.id]); } }
 
 export function hurt(g, n, x, z, feel, always) {
-  const s = g.s; if (g.safe > 0 || g.out > 0) return false; if (s.rolling && !always) { if (g.time - g.dodged > 0.5) { g.dodged = g.time; g.news.push(['dodge', s.x, s.y, s.z]); } return false; } const lose = Math.round(n * feel.hurt); g.safe = 0.9; g.act = null; g.charge = 0; g.ready = false; const a = Math.atan2(s.z - z, s.x - x); g.kx = Math.cos(a) * 9; g.kz = Math.sin(a) * 9; if (!g.immortal) g.hp -= lose; g.still = feel.freeze * 1.2; g.news.push(['ouch', s.x, s.y + 0.8, s.z, lose]); if (g.hp <= 0) { g.hp = 0; g.out = 1.7; g.coat = null; g.news.push(['down', s.x, s.y, s.z]); } return true;
+  const s = g.s; if (g.safe > 0 || g.out > 0) return false; if (s.rolling && !always) { if (g.time - g.dodged > 0.5) { g.dodged = g.time; g.news.push(['dodge', s.x, s.y, s.z]); } return false; } const lose = Math.round(n * feel.hurt); g.safe = 0.9; g.stung = true; g.act = null; g.charge = 0; g.ready = false; const a = Math.atan2(s.z - z, s.x - x); g.kx = Math.cos(a) * 9; g.kz = Math.sin(a) * 9; if (!g.immortal) g.hp -= lose; g.still = feel.freeze * 1.2; g.news.push(['ouch', s.x, s.y + 0.8, s.z, lose]); if (g.hp <= 0) { g.hp = 0; g.out = 1.7; g.coat = null; g.news.push(['down', s.x, s.y, s.z]); } return true;
 }
 
 // ---- Everything else
