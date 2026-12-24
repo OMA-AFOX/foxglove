@@ -15,9 +15,9 @@ function eyeball(s) {
 /** Maps the picture straight on from the front */
 function faced(g) { const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) uv.set([0.5 - p.getZ(i) / 0.118, 0.5 + p.getY(i) / 0.154], i * 2); const o = g.clone(); o.setAttribute('uv', new Float32BufferAttribute(uv, 2)); o.deleteAttribute('color'); return o; }
 
-export function makeFox(p) {
+export function makeFox(p, out = 0) {
   const root = joint(0, 0, 0), hips = joint(0, 0.7, 0, solid(p.hips)), chest = joint(0, 0.06, 0, solid(p.chest)), head = joint(0.03, 0.62, 0, solid(p.head)); root.add(hips); hips.add(chest); chest.add(head); head.scale.setScalar(0.88);
-  const eye = faced(p.eye), eyes = [1, -1].map((s) => { const e = joint(0.196, 0.064, 0.146 * s, solid(eye, eyeball(s), false)); e.rotation.y = -0.52 * s; return e; });
+  const eye = faced(p.eye), eyes = [1, -1].map((s) => { const e = joint(0.196 + out, 0.064, (0.146 + out * 0.5) * s, solid(eye, eyeball(s), false)); e.rotation.y = -0.52 * s; return e; });
   const flipped = mirror(p.ear), ears = [1, -1].map((s) => { const e = joint(-0.03, 0.25, 0.165 * s, solid(s > 0 ? p.ear : flipped)); e.rotation.set(0.3 * s, -0.3 * s, 0.06); return e; });
   head.add(...eyes, ...ears);
   const arms = [1, -1].map((s) => {

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Foxglove: movement test</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#4dae3e" />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <link rel="stylesheet" href="./feel.css" />
+  </head>
+  <body>
+    <canvas id="stage" tabindex="-1" role="img" aria-label="A meadow seen from above, with a white fox to run about as."></canvas>
+    <p id="wait">Planting the meadow…</p>
+    <div id="lap" role="status"><i></i><b>Run through the suns</b><span></span></div>
+    <p id="keys"></p>
+    <div id="stick" hidden><i></i></div>
+    <button id="roll" type="button">Roll</button>
+    <button id="open" type="button" aria-expanded="true" aria-controls="panel">Hide</button>
+    <aside id="panel" aria-label="How the fox moves">
+      <h1>Movement test</h1>
+      <div class="picks" role="group" aria-label="Starting points"><button type="button" data-feel="PLAN">The plan</button><button type="button" data-feel="LIGHT">Nimbler</button><button type="button" data-feel="HEAVY">Heavier</button></div>
+      <div id="sliders"></div>
+      <div class="ends"><button type="button" id="copy">Copy my settings</button><button type="button" id="home">Back to the start</button><button type="button" id="hush" aria-pressed="false">Sound on</button></div>
+    </aside>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>

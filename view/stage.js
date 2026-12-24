@@ -13,11 +13,11 @@ export function makeStage(canvas, { small = false, taps = 36 } = {}) {
     if (tried && usual > tried.usual * 0.88) { pixels = tried.pixels; settled = true; } else if (usual > 20 && pixels > LEAST) { tried = { usual, pixels }; pixels = Math.max(LEAST, pixels / 2); } else settled = true;
   };
   return {
-    renderer, film,
+    renderer, film, camera,
     draw(now, t, spin, tilt) {
       pace(); const W = canvas.clientWidth || 2, H = canvas.clientHeight || 2, sharp = Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (W * H))), w = Math.max(2, Math.floor(W * sharp)), h = Math.max(2, Math.floor(H * sharp)), { fov, at, to, tall = 1, drift = 0, rise = 0 } = now.camera; if (canvas.width !== w || canvas.height !== h) { renderer.setSize(w, h, false); film.size(w, h); above.setSize(Math.ceil(w / 3), Math.ceil(h / 3)); } camera.aspect = w / h;
       // On tall screens, step back so that nothing's cut off at the sides
-      const far = Math.max(1, (tall * 1.05) / camera.aspect); camera.fov = fov; camera.position.set(...at).sub(look.set(...to)).multiplyScalar(far).add(look); const focus = now.camera.focus ?? camera.position.distanceTo(look); look.y += (far - 1) * rise; camera.position.y += (far - 1) * rise; camera.position.x += Math.sin(t * 0.2) * drift + (tilt?.x ?? 0) * 0.5; camera.position.y -= (tilt?.y ?? 0) * 0.25; camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      const far = Math.max(1, (tall * 1.05) / camera.aspect); camera.fov = fov; camera.position.set(...at).sub(look.set(...to)).multiplyScalar(far).add(look); let focus = now.camera.focus ?? camera.position.distanceTo(look); look.y += (far - 1) * rise; camera.position.y += (far - 1) * rise; camera.position.x += Math.sin(t * 0.2) * drift + (tilt?.x ?? 0) * 0.5; camera.position.y -= (tilt?.y ?? 0) * 0.25; camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); if (now.camera.sharp) focus = camera.position.distanceTo(look.set(...now.camera.sharp));
       now.draw(t, now.turns ? spin : undefined);
       // The sky is soft, so it's painted small and stretched. It has no edges to lose
       if (now.sky) { renderer.setRenderTarget(above); renderer.render(now.sky, camera); now.scene.background = above.texture; }

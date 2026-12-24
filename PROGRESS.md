@@ -1,8 +1,12 @@
 # Where the build has got to
 
-**Now:** step 0. The plan has Arthur's changes in it, and the look is at [`art/`](https://afox.im/experiments/foxglove/art/) for him to approve. **Don't start step 1 until he has.**
-**Next:** step 1, the fox in one meadow.
-**Half-done work:** none.
+**Now:** Arthur approved the look and agreed this order on 24 December 2026:
+1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Waiting for the numbers he likes. They go in `sim/feel.js`.
+2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. He's happy for this to be built without him.
+3. **Combat test:** sword, tail coats and enemies, in a real corner of the valley.
+4. **Dungeons, bosses and where enemies stand,** once fighting feels good.
+
+This replaces the order in SPEC.md section 19.
 
 ## How to pick this up
 
@@ -42,6 +46,8 @@
 - [ ] **12** Everything left, balance, phones, trailer
 
 ## Changes to the plan
+
+- **24 December 2026.** From Arthur: movement test first, then the whole valley, then combat, then dungeons (see the top of this file). The game steps 120 times a second, not 60, so buttons answer sooner.
 
 When something in SPEC.md changes, add a line here: the date, what changed and why.
 

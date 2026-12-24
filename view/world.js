@@ -39,16 +39,21 @@ export function plant(scene, geometry, material, spots, { colour, ground = () =>
   spots.forEach(([x, z, size = 1, lean = 0, turn = roll() * 6.283], i) => { put.position.set(x, ground(x, z) - sink, z); put.rotation.set(lean, turn, lean * 0.6); put.scale.set(size, size * (0.9 + roll() * 0.2), size); put.updateMatrix(); m.setMatrixAt(i, put.matrix); if (colour) tones.set(typeof colour === 'function' ? colour(x, z) : rgb(colour[Math.floor(roll() * colour.length)]), i * 3); });
   m.instanceColor = new InstancedBufferAttribute(tones, 3); m.receiveShadow = true; m.castShadow = shadow; m.frustumCulled = false; scene.add(m); return m;
 }
+/** Like plant, but in squares, so that only what's near the camera gets drawn */
+export function sow(scene, geometry, material, spots, { across = 8, ...options } = {}) {
+  const squares = new Map(); for (const s of spots) { const k = `${Math.floor(s[0] / across)},${Math.floor(s[1] / across)}`; if (!squares.has(k)) squares.set(k, []); squares.get(k).push(s); }
+  return [...squares.values()].map((list) => { const m = plant(scene, geometry, material, list, options); m.frustumCulled = true; return m; });
+}
 /** A little tuft: a few soft blades, bending outwards. Its roots are darker, so it sits in the ground */
-export function tuft() {
-  const P = [], N = [], C = [], I = [], O = []; for (let b = 0; b < 5; b++) { const a = b * 1.257 + 0.4, c = Math.cos(a), s = Math.sin(a), h = 0.85 + 0.3 * hash(b, 2), out = 0.3 + 0.22 * hash(b, 5), n = P.length / 3; for (let k = 0; k < 4; k++) { const t = k / 3, w = 0.085 * (1 - t ** 1.6) + 0.004, r = 0.05 + out * t * t, y = t * h * (1 - 0.18 * t); for (const e of k < 3 ? [-1, 1] : [0]) { P.push(c * r - s * w * e, y, s * r + c * w * e); N.push(c * 0.22 - s * e * 0.2, 0.95, s * 0.22 + c * e * 0.2); const v = 0.86 + 0.38 * t; C.push(v, v, v); O.push(185 + 70 * Math.min(1, t * 1.6)); } } I.push(n, n + 1, n + 2, n + 1, n + 3, n + 2, n + 2, n + 3, n + 4, n + 3, n + 5, n + 4, n + 4, n + 5, n + 6); }
+export function tuft(rows = 4) {
+  const P = [], N = [], C = [], I = [], O = [], end = rows - 1; for (let b = 0; b < 5; b++) { const a = b * 1.257 + 0.4, c = Math.cos(a), s = Math.sin(a), h = 0.85 + 0.3 * hash(b, 2), out = 0.3 + 0.22 * hash(b, 5), n = P.length / 3; for (let k = 0; k < rows; k++) { const t = k / end, w = 0.085 * (1 - t ** 1.6) + 0.004, r = 0.05 + out * t * t, y = t * h * (1 - 0.18 * t); for (const e of k < end ? [-1, 1] : [0]) { P.push(c * r - s * w * e, y, s * r + c * w * e); N.push(c * 0.22 - s * e * 0.2, 0.95, s * 0.22 + c * e * 0.2); const v = 0.86 + 0.38 * t; C.push(v, v, v); O.push(185 + 70 * Math.min(1, t * 1.6)); } } for (let k = 0; k < end - 1; k++) { const q = n + k * 2; I.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } const q = n + end * 2; I.push(q - 2, q - 1, q); }
   const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(N), 3)); g.setIndex(I); made(g, 'leaf', '#ffffff', new Uint8Array(O)); g.attributes.color.array.set(C); return g;
 }
 /** A daisy with fat rounded petals. The petals take the colour it's planted with */
 export function daisy(petals = 6, fine = true) {
   const part = (g, kind, colour) => made(g.index ? g.toNonIndexed() : g, kind, colour); return mergeGeometries([...Array.from({ length: petals }, (_, i) => part(new SphereGeometry(0.06, fine ? 12 : 7, fine ? 8 : 4).scale(1.05, 0.36, 0.68).translate(0.066, 0, 0).rotateZ(0.26).translate(0, 0.27, 0).rotateY((i / petals) * 6.283), 'plain', '#ffffff')), part(new SphereGeometry(0.043, fine ? 12 : 7, fine ? 8 : 4).scale(1, 0.62, 1).translate(0, 0.29, 0), 'plain', '#F5A623'), part(new CylinderGeometry(0.009, 0.012, 0.28, 6).translate(0, 0.14, 0), 'leaf', '#4C9A3A')]);
 }
-const cache = new Map(); export function breezy(time, reach, two = false) { const k = `${reach}${two}`; if (!cache.has(k)) cache.set(k, dress(new MeshStandardMaterial({ vertexColors: true, side: two ? DoubleSide : 0 }), { wind: { time, reach } })); return cache.get(k); }
+const cache = new Map(); export function breezy(time, reach, two = false) { const k = `${reach}${two}`; if (!cache.has(k)) cache.set(k, dress(new MeshStandardMaterial({ vertexColors: true, side: two ? DoubleSide : 0 }), { wind: { time, reach }, lit: two === 'lit' })); return cache.get(k); }
 export { STUFF };
 
 /** A stream seen from above. bed(x) is where its middle runs, half is half its width */

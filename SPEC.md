@@ -732,7 +732,7 @@ Plain files with no build step, like the other experiments, so it's published by
 
 | Part | Job |
 | --- | --- |
-| `sim/` | The game itself, with no drawing in it. Steps 60 times a second and gives the same result every time from the same inputs |
+| `sim/` | The game itself, with no drawing in it. Steps 120 times a second and gives the same result every time from the same inputs |
 | `sim/data/` | Enemies, items, coats, squares, rooms and quests as plain tables. Once a table exists there, **the file is right and this document is updated to match** |
 | `models/` | The sculptures. `node models/bake.mjs` turns them into `models/baked/`, and `python3 models/textures.py` makes the materials. Run them after a change; the game loads the results |
 | `view/` | Everything seen: models, grass, water, light, effects. Only reads the game, never changes it |

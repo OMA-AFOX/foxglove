@@ -1,0 +1,29 @@
+// The fox in motion: standing, running, rolling, landing and leaning into turns, all blended. Reads the game, never changes it.
+import { pose } from './fox.js';
+
+const to = (j, x, y, z, w) => { const r = j.rotation; r.x += (x - r.x) * w; r.y += (y - r.y) * w; r.z += (z - r.z) * w; }, calm = (now, want, dt, slow) => now + (want - now) * (1 - Math.exp(-dt / slow)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+export function mover(f) {
+  let going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0;
+  /** s is where he is now: x, y, z, face, pace, ran, rolling, up. feel is how he's set up to move */
+  return {
+    land(hard) { squash = Math.min(1, 0.35 + hard * 0.09); },
+    show(s, feel, t, dt) {
+      const [right, left] = f.arms, [rl, ll] = f.legs, quick = Math.min(1.25, s.pace / 5.2); facing ??= s.face; const swing = wrap(s.face - facing) / Math.max(dt, 1e-3); facing = s.face;
+      going = calm(going, s.up ? 0.75 : Math.min(1, s.pace / 2.2), dt, 0.045); bank = calm(bank, Math.max(-1, Math.min(1, swing / 9)) * Math.min(1, s.pace / 4), dt, 0.06); squash = calm(squash, 0, dt, 0.075); wind = calm(wind, Math.min(1, s.pace / 5), dt, 0.16);
+      pose(f, 'stand', t); f.root.position.set(s.x, s.y, s.z); f.root.rotation.set(0, -s.face, 0);
+      const w = going, p = (s.ran / 1.9) * 6.283, a = Math.sin(p), b = -a, up = Math.cos(p), air = s.up ? 1 : 0, reach = 0.72 + 0.3 * quick;
+      f.hips.position.y += (f.tall - 0.075 + 0.1 * a * a - f.hips.position.y) * w; to(f.hips, bank * 0.3, 0.16 * a, -0.2 * quick, w); to(f.chest, bank * 0.08, -0.34 * a, -0.1, w); to(f.head, -bank * 0.16, 0.18 * a, 0.24 * quick, w);
+      // Each knee folds as its leg comes forward
+      to(rl.hip, -0.04, 0, a * reach + 0.18, w); to(rl.knee, 0, 0, -0.3 - 1.25 * Math.max(0, up), w); to(ll.hip, 0.04, 0, b * reach + 0.18, w); to(ll.knee, 0, 0, -0.3 - 1.25 * Math.max(0, -up), w);
+      if (air) { to(rl.hip, -0.1, 0, 0.75, 0.8); to(rl.knee, 0, 0, -1.1, 0.8); to(ll.hip, 0.1, 0, -0.25, 0.8); to(ll.knee, 0, 0, -0.7, 0.8); }
+      // The sword trails low behind him; the other arm pumps
+      to(right.shoulder, -0.42, 0, -0.62 + b * 0.22, w); to(right.elbow, 0, 0, 0.5, w); f.sword.rotation.x += (2.95 - f.sword.rotation.x) * w; f.sword.rotation.z += (0.5 - f.sword.rotation.z) * w; to(left.shoulder, 0.3 + air * 0.8, 0, a * 0.85, w); to(left.elbow, 0, 0, 1.25, w);
+      const k = wind; f.tail.forEach((j, i) => to(j, Math.sin(p * 0.5 - i * 0.8) * 0.12 - bank * 0.1, Math.sin(p * 0.5 - i * 0.9) * (0.1 + i * 0.05) - bank * 0.22, [-0.1, 0.02, 0.06, 0.12][i] + Math.sin(p - i * 0.7) * 0.06, k)); f.cape.forEach((j, i) => to(j, Math.sin(t * 9 - i * 0.8) * 0.08, 0, [-1.28, 0.04, 0.12, 0.08][i] + Math.sin(t * 13 - i) * (0.07 + i * 0.04), k)); f.ears.forEach((e, i) => { e.rotation.z = 0.06 + k * 0.34; e.rotation.x = 0.3 * (i ? -1 : 1); });
+      // Rolling: a tight ball, once round
+      const e = s.rolling ? Math.min(1, s.rolling / feel.rollTime) : 0; tuck = s.rolling ? Math.min(1, e / 0.16, (1 - e) / 0.2) : 0;
+      if (s.rolling) { const c = Math.max(0, tuck); f.hips.position.y = f.tall + (0.44 - f.tall) * c; to(f.hips, 0, 0, 0, c); to(f.chest, 0, 0, -0.75, c); to(f.head, 0, 0, -0.7, c); for (const l of [rl, ll]) { to(l.hip, 0, 0, 1.75, c); to(l.knee, 0, 0, -2.1, c); } to(right.shoulder, -0.2, 0, 0.9, c); to(right.elbow, 0, 0, 1.5, c); to(left.shoulder, 0.2, 0, 0.9, c); to(left.elbow, 0, 0, 1.5, c); f.tail.forEach((j, i) => to(j, 0, 0, [0.9, 0.75, 0.7, 0.5][i], c)); f.cape.forEach((j) => to(j, 0, 0, -0.1, c)); const turn = e < 0.08 ? 0 : Math.min(1, (e - 0.08) / 0.84); f.hips.rotation.z -= 6.283 * turn * (1.25 - 0.25 * turn); }
+      f.root.scale.set(1 + squash * 0.16, 1 - squash * 0.24, 1 + squash * 0.16);
+    },
+  };
+}
