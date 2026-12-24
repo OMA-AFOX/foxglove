@@ -74,9 +74,12 @@ function souldier(M, R) {
 export const SCENES = { hero, game, cast, souldier };
 const NEEDS = { hero: ['fox', 'props'], game: ['fox', 'foes', 'props'], cast: ['fox', 'foes', 'props'], souldier: ['fox', 'souldier', 'props'] };
 export function makeLook(canvas) {
-  const stage = makeStage(canvas, { small }), made = {}, models = {}; let now;
+  const stage = makeStage(canvas, { small }), made = {}, fetching = {}, models = {}; let now;
+  const bring = (n) => (fetching[n] ??= load(n).then((got) => { Object.assign(models, got); }));
   return {
-    async show(name) { const need = NEEDS[name].filter((n) => !models[n]); if (need.length) { const [got] = await Promise.all([load(...need), loadLand()]); Object.assign(models, got); } now = made[name] ??= SCENES[name](models, stage.renderer); return now; },
+    async show(name) { await Promise.all([...NEEDS[name].map(bring), loadLand()]); now = made[name] ??= SCENES[name](models, stage.renderer); return now; },
+    /** Fetches what the other scenes need, so they open quickly */
+    async ahead() { for (const n of ['foes', 'souldier']) await bring(n); },
     draw(t, spin) { if (now) { time.value = t; stage.draw(now, t, spin); } },
   };
 }

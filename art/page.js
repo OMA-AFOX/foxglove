@@ -13,7 +13,7 @@ function go(name, first) {
   document.body.dataset.scene = name; [title.textContent, words.textContent] = WORDS[name]; canvas.setAttribute('aria-label', ALT[name]); buttons.forEach((b) => b.setAttribute('aria-current', b.dataset.go === name)); turn = undefined;
   if (!first) history.replaceState(null, '', `#${name}`);
   // The picture shows until the real thing is ready
-  document.body.style.backgroundImage = `url(./${name}.jpg)`; if (look) { ready = false; canvas.style.opacity = 0; look.show(name).then(() => { if (document.body.dataset.scene !== name) return; ready = true; canvas.style.opacity = 1; if (still) draw(0); }).catch(give); }
+  document.body.style.backgroundImage = `url(./${name}.jpg)`; if (look) { ready = false; canvas.style.opacity = 0; look.show(name).then(() => { if (document.body.dataset.scene !== name) return; ready = true; canvas.style.opacity = 1; look.ahead().catch(() => {}); if (still) draw(0); }).catch(give); }
 }
 buttons.forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
 let held; canvas.addEventListener('pointerdown', (e) => { if (document.body.dataset.scene !== 'hero') return; held = [e.clientX, turn ?? 0]; canvas.setPointerCapture(e.pointerId); });
