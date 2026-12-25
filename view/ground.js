@@ -1,6 +1,6 @@
 // The valley's ground, water and grass. Three patches follow the camera and take their shape from pictures of the land, so
 // there's nothing to load as you walk about.
-import { ClampToEdgeWrapping, Color, DataTexture, FloatType, InstancedMesh, LinearFilter, Mesh, MeshLambertMaterial, MeshStandardMaterial, NearestFilter, Object3D, PlaneGeometry, RedFormat, ShaderMaterial, Vector2, Vector3 } from '../vendor/three.js';
+import { ClampToEdgeWrapping, Box3, Color, DataTexture, FloatType, Frustum, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshLambertMaterial, MeshStandardMaterial, NearestFilter, Object3D, PlaneGeometry, RedFormat, ShaderMaterial, Vector2, Vector3 } from '../vendor/three.js';
 import { CELL, DEEP, WIDE } from '../world/plan.js';
 import { H, W } from '../sim/land.js';
 import { LAMPLIGHT, LAMPS, dress } from './stuff.js';
@@ -54,13 +54,19 @@ export function makeGround(scene, land, { small = false, roll }) {
         float lap = r > 0.5 ? 0.09 + 0.03 * sin(p.y * 5.0 - time * 3.0) : 0.035 + 0.055 * (0.5 + 0.5 * sin(time * 0.9 + p.x * 0.35 + n(p * 0.5) * 3.0)); float shore = smoothstep(lap + 0.05, lap - 0.04, deep + (n(p * 1.9 + vec2(time * 0.3, 0.0)) * 0.6 + n(p * 4.3 - vec2(time * 0.5, 0.0)) * 0.4 - 0.5) * 0.08); float roll = r < 0.5 ? smoothstep(0.5, 0.95, sin(deep * 9.0 + time * 1.3 + n(p * 0.7) * 2.0)) * smoothstep(0.7, 0.3, deep) * smoothstep(0.08, 0.2, deep) * 0.3 : 0.0;
         float drop = smoothstep(0.35, 1.6, fall), veil = n(vec2(p.x * 7.0, at.y * 0.9 + time * 6.0)) * 0.6 + n(vec2(p.x * 17.0, at.y * 1.6 + time * 9.0)) * 0.4, white = drop * smoothstep(0.25, 0.72, veil) * 0.95; c = mix(c, vec3(0.22, 0.62, 0.74), drop * 0.8); { float foam = smoothstep(5.2, 0.0, length((p - vec2(144.0, 67.6)) * vec2(0.9, 1.25))) * (1.0 - drop); white += foam * smoothstep(0.35, 0.8, n(p * 1.7 - vec2(0.0, time * 1.1)) + foam * 0.35); } c = mix(c, vec3(0.92, 0.98, 1.0), clamp(max(shore * 0.85, roll) + white, 0.0, 1.0)); gl_FragColor = vec4(c * light + glint * light, clamp(mix(0.55 + d * 0.42, 1.0, max(shore, drop)), 0.0, 1.0)); }` })); water.frustumCulled = false; water.renderOrder = 1; scene.add(water);
 
-  // ---- Grass and flowers that wrap round as you move
+  // ---- Grass and flowers that wrap round as you move. They're in squares, so that the ones off the screen needn't be drawn
+  const span = small ? [22, 26] : [36, 26], ACROSS = small ? 6 : 9, DOWN = 6, wide = span[0] / ACROSS, long = span[1] / DOWN, plots = Array.from({ length: ACROSS * DOWN }, (_, k) => ({ x: (k % ACROSS + 0.5) * wide, z: (Math.floor(k / ACROSS) + 0.5) * long, beds: [] })), sight = new Frustum(), lens = new Matrix4(), box = new Box3();
+  const high = (x, z) => land.high[Math.max(0, Math.min(W - 1, Math.floor(x / CELL))) + W * Math.max(0, Math.min(H - 1, Math.floor(z / CELL)))];
+  const seen = (x, z) => { let low = 1e9, top = -1e9; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const y = high(x + (i / 5 - 0.5) * wide, z + (j / 5 - 0.5) * long); low = Math.min(low, y); top = Math.max(top, y); } box.min.set(x - wide / 2 - 0.5, low - 0.8, z - long / 2 - 0.5); box.max.set(x + wide / 2 + 0.5, top + 1.4, z + long / 2 + 0.5); return sight.intersectsBox(box); };
   const carpet = (geometry, count, span, size, lean, options) => {
-    const mesh = new InstancedMesh(geometry, dress(new MeshStandardMaterial({ vertexColors: true, side: 2 }), { wind: { time, reach: options.reach }, lit: options.lit, carpet: { share, lookup: LOOKUP, span, ...options } }), count), o = new Object3D();
-    for (let i = 0; i < count; i++) { const s = size * (0.7 + roll() * 0.6), t = (roll() - 0.5) * lean; o.position.set(roll() * span[0], roll(), roll() * span[1]); o.rotation.set(t, roll() * 6.283, t * 0.6); o.scale.set(s, s * (0.9 + roll() * 0.2), s); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); mesh.setColorAt(i, options.colours ? new Color(options.colours[Math.floor(roll() * options.colours.length)]) : new Color(1, 1, 1).multiplyScalar(0.92 + roll() * 0.3)); }
-    mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); return mesh;
+    const material = dress(new MeshStandardMaterial({ vertexColors: true, side: 2 }), { wind: { time, reach: options.reach }, lit: options.lit, carpet: { share, lookup: LOOKUP, span, ...options } }), o = new Object3D(), white = new Color(), beds = Array.from({ length: ACROSS * DOWN }, () => []);
+    for (let i = 0; i < count; i++) { const s = size * (0.7 + roll() * 0.6), t = (roll() - 0.5) * lean; o.position.set(roll() * span[0], roll(), roll() * span[1]); o.rotation.set(t, roll() * 6.283, t * 0.6); o.scale.set(s, s * (0.9 + roll() * 0.2), s); o.updateMatrix(); beds[Math.min(ACROSS - 1, Math.floor(o.position.x / span[0] * ACROSS)) + ACROSS * Math.min(DOWN - 1, Math.floor(o.position.z / span[1] * DOWN))].push([o.matrix.clone(), options.colours ? new Color(options.colours[Math.floor(roll() * options.colours.length)]) : new Color(1, 1, 1).multiplyScalar(0.92 + roll() * 0.3)]); }
+    beds.forEach((all, k) => { const mesh = new InstancedMesh(geometry, material, Math.max(1, all.length)); mesh.count = all.length; mesh.setColorAt(0, white); all.forEach(([at, colour], i) => { mesh.setMatrixAt(i, at); mesh.setColorAt(i, colour); }); mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); plots[k].beds.push(mesh); });
   };
-  const span = small ? [22, 26] : [36, 26]; carpet(tuft(3), small ? 11000 : 33000, span, 0.178, 0.5, { reach: 0.7, lit: true, tinted: true, sparse: 0.25 });
+  carpet(tuft(3), small ? 11000 : 33000, span, 0.178, 0.5, { reach: 0.7, lit: true, tinted: true, sparse: 0.25 });
   carpet(daisy(6, false), small ? 220 : 440, span, 1.05, 0.35, { reach: 0.5, colours: ['#FFFFFF', '#FFFFFF', '#FFD94A', '#FFC93A', '#F7B6DE'], flowers: true });
-  return { share, water, move(x, z) { share.middle0.value.set(Math.round(x / 0.5) * 0.5, Math.round((z - 3) / 0.5) * 0.5); } };
+  return { share, water,
+    /** Shows only the squares of grass this camera can see. One on the seam, where the carpet wraps round, is looked for on both sides */
+    look(camera) { sight.setFromProjectionMatrix(lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const m = share.middle0.value; for (const p of plots) { const x0 = p.x + span[0] * Math.round((m.x - p.x) / span[0]), z0 = p.z + span[1] * Math.round((m.y - p.z) / span[1]); let on = false; for (let i = -1; i < 2 && !on; i++) for (let j = -1; j < 2 && !on; j++) { const x = x0 + i * span[0], z = z0 + j * span[1]; if (Math.abs(x - m.x) < (span[0] + wide) / 2 && Math.abs(z - m.y) < (span[1] + long) / 2) on = seen(x, z); } for (const b of p.beds) b.visible = on; } },
+    move(x, z) { share.middle0.value.set(Math.round(x / 0.5) * 0.5, Math.round((z - 3) / 0.5) * 0.5); } };
 }
