@@ -1,1 +1,0 @@
-[{"camera":{"fov":43,"at":[1.6,2.15,4.9],"to":[1.12,2.8,0],"drift":0,"focus":5},"king":[-1.95,5.35,-6.5],"size":1.62,"js":"T.film.blur=.0035;T.film.bloom=.14;T.parts.mills.forEach(m=>m.parent.visible=false);T.parts.fox.root.rotation.y=-2.5;T.parts.flock.forEach((j,i)=>j.root.visible=i==2);T.parts.flock[2].at.set(5.5,1.0,-1)"}]

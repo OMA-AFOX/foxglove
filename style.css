@@ -14,11 +14,12 @@ h1 span { display: inline-block; -webkit-text-stroke: 0.1em #3b1d5c; paint-order
 @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(2.6deg); } }
 @media (prefers-reduced-motion: reduce) { .stem { animation: none; } }
 p { margin: 20px 0 20px; font-size: clamp(18px, 1.7vw, 24px); font-weight: 700; line-height: 1.35; text-wrap: pretty; text-shadow: none; -webkit-text-stroke: 5px #3b1d5c; paint-order: stroke fill; }
-strong { display: inline-block; padding: 6px 14px; border: 3px solid #3b1d5c; border-radius: 10px; background: #ffd23f; font-size: 17px; color: #3b2430; font-weight: 700; text-shadow: none; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; } .go a { padding: 11px 22px; border: 3px solid #3b1d5c; border-radius: 13px; background: #ffd23f; color: #3b2430; font-size: 21px; font-weight: 800; text-decoration: none; text-shadow: none; box-shadow: 0 4px 0 #3b1d5c; pointer-events: auto; } .go a:hover { background: #fff6e3; } .go a:active { transform: translateY(3px); box-shadow: 0 1px 0 #3b1d5c; } .go a:focus-visible { outline: 3px solid #fff6e3; outline-offset: 3px; }
+strong { font-size: 17px; font-weight: 700; text-shadow: none; -webkit-text-stroke: 5px #3b1d5c; paint-order: stroke fill; }
 @media (max-aspect-ratio: 9/10) {
   body { background-image: url(./still-tall.jpg); background-position: 50% 50%; }
   main { inset: 0; width: auto; display: flex; flex-direction: column; align-items: center; padding: calc(max(16px, env(safe-area-inset-top)) + 62px) 22px max(26px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; }
   h1 { font-size: min(19.5vw, 9.4vh); }
-  p { max-width: 340px; margin: auto 0 14px; }
+  p { max-width: 340px; margin: auto 0 14px; } .go { justify-content: center; }
 }
 @media (max-height: 460px) { h1 { font-size: 54px; } p { margin: 12px 0; font-size: 16px; } }

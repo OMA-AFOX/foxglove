@@ -125,3 +125,8 @@ None yet.
 - Lamps are worked out in `LAMPLIGHT` (view/stuff.js), not as three.js lights, so they cost next to nothing when they're out.
 - The ground looks up each pattern only where it shows. Grass is in 54 squares and `ground.look()` draws only the ones on screen.
 - `view/stage.js` starts at 1.3 million pixels and drops to 0.8 million if frames run late. Before raising it, time paced frames on a real laptop: the aim is well under 16 ms.
+
+## The demo and the cover
+
+- `demo/` is One Night on the Bridge: seven hours of visitors, a choice of three presents after each, then morning. It's what people can play while the title page says Under construction. Rules in `sim/night.js`, tested in `test/night.test.mjs` by a computer player at three levels of skill. It shares its fighting, land and models with the valley, so those tests have to pass before anything ships.
+- The Experiments page's picture is `design/cover.html`, photographed by `design/cover.py`. Its open-mouthed heads are in `models/cover.mjs`, baked only when needed.

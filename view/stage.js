@@ -18,8 +18,8 @@ export function makeStage(canvas, { small = false, taps = 36 } = {}) {
   };
   return {
     renderer, film, camera,
-    /** 'sharp' draws everything, 'fast' draws as little as looks all right, and anything else sorts itself out */
-    quality(q) { fixed = q === 'sharp' || q === 'fast'; pixels = q === 'fast' ? Math.min(FULL, 0.7e6) : FULL; gaps = []; from = performance.now() + 1500; }, get pixels() { return pixels; },
+    /** 'print' is for photographs. 'sharp' draws everything, 'fast' draws as little as looks all right, and anything else sorts itself out */
+    quality(q) { fixed = q === 'sharp' || q === 'fast' || q === 'print'; pixels = q === 'fast' ? Math.min(FULL, 0.7e6) : q === 'print' ? 4e6 : FULL; gaps = []; from = performance.now() + 1500; }, get pixels() { return pixels; },
     draw(now, t, spin, tilt) {
       pace(); const W = canvas.clientWidth || 2, H = canvas.clientHeight || 2, sharp = Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (W * H))), w = Math.max(2, Math.floor(W * sharp)), h = Math.max(2, Math.floor(H * sharp)), { fov, at, to, tall = 1, drift = 0, rise = 0 } = now.camera; if (canvas.width !== w || canvas.height !== h) { renderer.setSize(w, h, false); film.size(w, h); above.setSize(Math.ceil(w / 3), Math.ceil(h / 3)); } camera.aspect = w / h;
       // On tall screens, step back so that nothing's cut off at the sides

@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Foxglove: the cover</title>
+<link rel="stylesheet" href="../style.css" />
+<style>
+  body { background: #1b1040; } #stage { opacity: 1 !important; }
+  #logo { position: fixed; left: 3.2vw; top: 2.2vw; transform: rotate(-4deg); transform-origin: 0 0; } #logo h1 { font-size: 14.6vw; line-height: 1.1; letter-spacing: -0.025em; }
+  /* Thick letters: a dark edge, a side you can see, and a face that goes from cream to gold */
+  #logo h1 > span { filter: none; -webkit-text-stroke: 0; position: relative; } #logo .side, #logo .face { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  #logo .base { color: #2a0f4c; -webkit-text-stroke: 0.135em #2a0f4c; paint-order: stroke fill; text-shadow: 0 0.02em 0 #2a0f4c, 0 0.04em 0 #2a0f4c, 0 0.06em 0 #2a0f4c, 0 0.08em 0 #2a0f4c, 0 0.16em 0.12em #12062a; }
+  #logo .side { color: #d97a12; -webkit-text-stroke: 0.045em #d97a12; paint-order: stroke fill; text-shadow: 0 0.012em 0 #b95a10, 0 0.024em 0 #b95a10, 0 0.036em 0 #a04a14; }
+  #logo .face { background: linear-gradient(#fffdf2 22%, #fff0b8 48%, #ffcf3a 74%, #ff9d1c 92%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; }
+  #logo .gap { display: inline-block; width: 0.4em; } #logo .stem { position: absolute; left: 2.105em; top: -0.2em; width: 0.5em; height: 1.5em; margin: 0; animation: none; filter: drop-shadow(0 0.02em 0 #2a0f4c) drop-shadow(0 0.05em 0.04em #12062a); }
+</style>
+<canvas id="stage"></canvas>
+<div id="logo"><h1><span><span class="base">Foxg<i class="gap"></i>ove</span><span class="side">Foxg<i class="gap"></i>ove</span><span class="face">Foxg<i class="gap"></i>ove</span><svg class="stem" viewBox="-10 0 80 200"><g fill="none" stroke-linecap="round"><path d="M31 188C29 130 32 70 30 10" stroke="#2a0f4c" stroke-width="22" /><path d="M31 188C29 130 32 70 30 10" stroke="#8fd651" stroke-width="10" /></g><g id="bells" stroke="#2a0f4c" stroke-width="7" stroke-linejoin="round"></g></svg></span></h1></div>
+<script type="module" src="./cover.js"></script>

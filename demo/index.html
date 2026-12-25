@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Foxglove: One Night on the Bridge</title>
+    <meta name="description" content="A five-minute taste of Foxglove. The Crow King wants the bridge by morning, and you’re standing on it." />
+    <meta name="theme-color" content="#24386e" />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <link rel="stylesheet" href="../valley/valley.css" />
+    <link rel="stylesheet" href="../ui/fray.css" />
+    <link rel="stylesheet" href="../ui/journey.css" />
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <canvas id="stage" tabindex="-1" role="img" aria-label="A meadow beside a stone bridge at dusk, seen from above, with a white fox holding a wooden sword."></canvas>
+    <div id="wait"><p>Waiting for it to get dark…</p><i><b></b></i></div>
+    <h1 id="place" aria-live="polite"></h1>
+    <div id="corner"><span id="dial" aria-hidden="true"><i></i></span><button id="opts" type="button">Pause</button></div>
+    <div id="top"><div id="hearts" role="img" aria-label="Health"></div><div id="coat" hidden><i></i><b></b><span></span></div></div>
+    <div id="over"></div>
+    <p id="dip" hidden></p>
+    <p id="keys"></p>
+    <div id="boss" hidden><b></b><i><u></u></i></div>
+    <div id="stick" hidden><i></i></div>
+    <button id="act" type="button">Roll</button><button id="tail" type="button">Tail</button><button id="sword" type="button">Sword</button>
+    <section id="card" role="dialog" aria-modal="true" aria-labelledby="head" hidden></section>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>
