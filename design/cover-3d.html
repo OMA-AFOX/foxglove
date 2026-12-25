@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Foxglove: the cover</title>
+<style>
+  @font-face { font-family: Caprasimo; src: url(../type/caprasimo-title.woff2) format('woff2'); }
+  body { margin: 0; overflow: hidden; background: #1b1040; } img { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; }
+  #logo { position: fixed; left: 2.2vw; top: 1.3vw; transform: rotate(-4deg); transform-origin: 0 100%; font: 400 14.1vw/1.1 Caprasimo, serif; letter-spacing: -0.022em; filter: drop-shadow(0 .7vw .8vw #0b062890); } #logo span { white-space: nowrap; } #logo span + span { position: absolute; left: 0; top: 0; }
+  /* Thick letters: a dark edge, a side you can see, and a face that goes from cream to gold */
+  .base { color: #1d0f3a; -webkit-text-stroke: 0.13em #1d0f3a; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 0.02em 0 #1d0f3a, 0 0.04em 0 #1d0f3a, 0 0.06em 0 #1d0f3a, 0 0.085em 0 #1d0f3a; }
+  .side { color: #d4560e; -webkit-text-stroke: 0.05em #d4560e; paint-order: stroke fill; text-shadow: 0 0.014em 0 #a8380c, 0 0.028em 0 #a8380c, 0 0.042em 0 #a8380c; } .face { background: linear-gradient(#ffffff 24%, #fff3b0 46%, #ffd035 66%, #ff9f1a 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+</style>
+<img id="art" alt="" /><div id="logo"><span class="base">Foxglove</span><span class="side">Foxglove</span><span class="face">Foxglove</span></div>
+<script type="module">const i = document.getElementById('art'); i.src = new URLSearchParams(location.search).get('art') ?? './cover3d/art.jpg'; await i.decode(); await document.fonts.load('10px Caprasimo'); await document.fonts.ready; window.done = 1;</script>

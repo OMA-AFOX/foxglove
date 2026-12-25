@@ -1,12 +1,13 @@
 """Puts sculptures into Blender, with materials that look like the real thing."""
 import bpy, numpy as np, warnings; from clay import *
-warnings.filterwarnings('ignore', category=DeprecationWarning); MATS = {}
+warnings.filterwarnings('ignore', category=DeprecationWarning); MATS = {}; XF = []  # put (turn, shift) in here and everything made after it moves together
 def start():
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.use_denoising = True; c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 3; c.transparent_max_bounces = 6; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; s.cycles_curves.shape = 'RIBBONS'
     s.view_settings.view_transform = 'Standard'; s.render.film_transparent = False; cam = bpy.data.cameras.new('cam'); cam.sensor_width = 36; cam.lens = 36 * D / 12; o = bpy.data.objects.new('cam', cam); o.location = (0, -D, ZC); cam.shift_y = -ZC / 12; cam.clip_end = 500; o.rotation_euler = (np.pi / 2, 0, 0); s.collection.objects.link(o); s.camera = o; return s
 def mat(name, rough=.6, metal=0, coat=0, sss=0, sheen=0, emit=0, bump=None, spec=.5, sssc=(1, .4, .25), colour=None):
     """Colour comes from the sculpture's own 'col'. bump = (size, depth, kind) adds a fine surface"""
     if name in MATS: return MATS[name]
+    if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; b = T.nodes['Principled BSDF']; I = b.inputs; a = T.nodes.new('ShaderNodeAttribute'); a.attribute_name = 'col'; T.links.new(a.outputs['Color'], I['Base Color']); I['Roughness'].default_value = rough; I['Metallic'].default_value = metal; I['Coat Weight'].default_value = coat; I['Coat Roughness'].default_value = .06; I['Specular IOR Level'].default_value = spec; I['Subsurface Weight'].default_value = sss; I['Subsurface Radius'].default_value = sssc; I['Subsurface Scale'].default_value = .12; I['Sheen Weight'].default_value = sheen; I['Sheen Roughness'].default_value = .4
     if emit: T.links.new(a.outputs['Color'], I['Emission Color']); I['Emission Strength'].default_value = emit
     if bump:
@@ -20,6 +21,7 @@ def mesh(v, t, n, col, m, M=None, T=None):
     v = np.asarray(v, float); 
     if M is not None: v = v @ M.T
     if T is not None: v = v + T
+    for A, B in XF: v = v @ A.T + B
     d = bpy.data.meshes.new('m'); d.vertices.add(len(v)); d.vertices.foreach_set('co', v.astype('f').ravel()); d.loops.add(len(t) * 3); d.loops.foreach_set('vertex_index', np.asarray(t).astype('i').ravel()); d.polygons.add(len(t)); d.polygons.foreach_set('loop_start', np.arange(len(t)) * 3); d.polygons.foreach_set('use_smooth', np.ones(len(t), bool)); d.update(calc_edges=True); paint(d, col, len(v)); d.materials.append(m); o = bpy.data.objects.new('m', d); bpy.context.scene.collection.objects.link(o); return o
 def hair(pts, col, m, root, tip=.12, M=None, T=None, belly=0.0):
     if M is not None: pts = pts @ M.T

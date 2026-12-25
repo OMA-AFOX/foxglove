@@ -129,5 +129,4 @@ None yet.
 ## The demo and the cover
 
 - `demo/` is One Night on the Bridge: seven hours of visitors, a choice of three presents after each, then morning. It's what people can play while the title page says Under construction. Rules in `sim/night.js`, tested in `test/night.test.mjs` by a computer player at three levels of skill. It shares its fighting, land and models with the valley, so those tests have to pass before anything ships.
-- The Experiments page's picture is `design/cover.html`, a drawing in code rather than the game's own models: `cover/ink.js` is the drawing kit (smooth shapes, cut-out shadows, a heavy outside line), then `fox.js`, `king.js` and `scene.js`. `design/cover.py` photographs it. The name is always spelt with a real letter l.
-- A 3D cover is half done in `design/cover3d`. Start with its `NOTES.md`.
+- The Experiments page's picture is a 3D cover made in Blender: see `design/cover3d/NOTES.md`. The drawn one before it is `design/cover.html`. The name is always spelt with a real letter l.
