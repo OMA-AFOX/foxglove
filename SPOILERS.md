@@ -26,7 +26,7 @@ He'd never say so. The clues are there for anyone looking:
 
 You win. He's on his back on the roof, crownless, and the five Golden Hours float up. The fox reaches for them, and hears a tap.
 
-She goes and looks at the egg. Then she puts her tail round it. Players choose which coat to dip it in first, and any warm answer works: fire held close, a honeyed blanket, or just the tail by itself. If they choose badly she shakes her head and they try again.
+He goes and looks at the egg. Then he puts his tail round it. Players choose which coat to dip it in first, and any warm answer works: fire held close, a honeyed blanket, or just the tail by itself. If they choose badly he shakes his head and they try again.
 
 It hatches. The chick looks at the fox, then at him, and steals his last button.
 

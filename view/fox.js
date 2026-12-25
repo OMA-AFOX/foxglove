@@ -32,7 +32,7 @@ export function makeFox(p, out = 0) {
 }
 
 const set = (j, x, y, z) => j.rotation.set(x, y, z);
-/** Puts her in a pose. t is in seconds, for the parts that never keep still */
+/** Puts him in a pose. t is in seconds, for the parts that never keep still */
 export function pose(f, name, t) {
   const [right, left] = f.arms, [rl, ll] = f.legs, breath = Math.sin(t * 2.1);
   f.hips.position.y = f.tall; set(f.hips, 0, 0, 0); set(f.chest, 0, 0, 0); f.chest.scale.set(1 + breath * 0.008, 1, 1 + breath * 0.012);
@@ -49,7 +49,7 @@ export function pose(f, name, t) {
     f.tail.forEach((j, i) => set(j, Math.sin(t * 2.2 - i * 0.7) * 0.06, -0.34 + Math.sin(t * 2.6 - i * 0.8) * (0.07 + i * 0.05), [-0.1, -0.5, -0.42, -0.2][i] + Math.sin(t * 2.4 - i * 0.7) * 0.05));
     f.cape.forEach((j, i) => set(j, Math.sin(t * 3.1 - i * 0.8) * 0.08, 0, [-1.5, -0.1, 0.12, -0.08][i] + Math.sin(t * 5.2 - i * 1.0) * (0.07 + i * 0.05)));
   } else {
-    // Feet planted, chest out, sword ready, free hand on her belt
+    // Feet planted, chest out, sword ready, free hand on his belt
     f.hips.position.y = f.tall - 0.02; set(f.hips, 0, 0.1, 0); set(f.chest, 0, -0.18, 0.07); set(f.head, 0, 0.12 + Math.sin(t * 0.45) * 0.1, 0.02 + Math.sin(t * 0.8) * 0.02);
     set(right.shoulder, -0.8, -0.1, 0.5 + breath * 0.02); set(right.elbow, 0.1, 0, 1.3); f.sword.rotation.set(2.23, 0, -0.23 + breath * 0.02);
     set(left.shoulder, 0.95, 0, -0.42); set(left.elbow, -1.7, 0, 0.5);

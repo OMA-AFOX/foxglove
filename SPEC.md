@@ -37,11 +37,11 @@ A sunny adventure seen from above at an angle, like a beautiful toy world. You'r
 
 ## 2. Story
 
-An arctic fox sails into Foxglove Valley for the Honey Fair, from so far north that the winter sun never rises. She's waited all year to stand in some daylight. It ought to be four in the afternoon, but the sun is already going down.
+An arctic fox sails into Foxglove Valley for the Honey Fair, from so far north that the winter sun never rises. He's waited all year to stand in some daylight. It ought to be four in the afternoon, but the sun is already going down.
 
 The valley tells the time by the **Great Sundial** on the hill above the village, and its five **Golden Hours** have been stolen. Without them the days are too short, and the old badger army under the graveyard keeps waking up. The badgers aren't evil. They're skeletons who'd like to go back to sleep, and they're grumpy about it.
 
-That's why this fox, of everyone there, picks up a sword: she already knows what it's like without the sun. *(A proposal, to give the arctic fox a reason to be here.)*
+That's why this fox, of everyone there, picks up a sword: he already knows what it's like without the sun. *(A proposal, to give the arctic fox a reason to be here.)*
 
 The thief is the **Crow King**. In Tailwind he took the wind, and this time he wants the daylight. He's given one Golden Hour to each of his five champions, and he's taken every teaspoon in the village as well, because he can't help himself around shiny things.
 
@@ -89,7 +89,7 @@ What that shows:
 | Map | M or Tab | View button | Tap the small sundial |
 | Pause | Esc | Menu button | Pause button |
 
-- With a mouse, the fox faces the pointer when attacking. Otherwise she attacks the way she's facing, with a gentle pull (up to 25°) towards the nearest enemy.
+- With a mouse, the fox faces the pointer when attacking. Otherwise he attacks the way he's facing, with a gentle pull (up to 25°) towards the nearest enemy.
 - Buttons can be changed. Presses made up to 0.15 seconds early still count.
 
 **Camera:** fixed direction, looking down at 52°. Narrow lens (28°) so it reads like a miniature. About 20 × 12 units are in view on a laptop. It leads the fox by up to 2 units, eases in by 15% indoors and out by 20% for bosses. It never spins. Anything tall between the camera and the fox fades to 25%.
@@ -98,13 +98,13 @@ What that shows:
 
 ## 5. The fox
 
-An arctic fox, and a hero. White fur shading to blue-grey at the ears and underneath, ice-blue eyes, straight brows, and a small, sure smile. A blue tunic with a teal and gold tabard and a golden sun on the chest, one steel shoulder guard, leather boots and gauntlets, and a teal scarf long enough to stream out behind like a cape. The tail is as big as the rest of her, because it does half the work.
+An arctic fox, and a hero. White fur shading to blue-grey at the ears and underneath, ice-blue eyes, straight brows, and a small, sure smile. A blue tunic with a teal and gold tabard and a golden sun on the chest, one steel shoulder guard, leather boots and gauntlets, and a teal scarf long enough to stream out behind like a cape. The tail is as big as the rest of him, because it does half the work.
 
 White is useful as well as handsome: **the tail takes on the colour of whatever it's dipped in**, so you can always tell which coat you're wearing.
 
-One unit is about a metre. She's 1.75 units tall, plus ears. In a fight she stands tall between swings and holds the sword up and ready. She salutes anyone who fights fairly.
+One unit is about a metre. He's 1.75 units tall, plus ears. In a fight he stands tall between swings and holds the sword up and ready. He salutes anyone who fights fairly.
 
-She's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
+He's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
 
 | Thing | Value |
 | --- | --- |
@@ -112,7 +112,7 @@ She's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
 | Roll | 3.6 units in 0.42 s. Can't be hurt from 0.04 s to 0.30 s. Next roll after 0.12 s |
 | Swim (needs the Diving Cap) | 3.4 units a second. Dive for up to 8 s |
 | Glide (needs the Kite Tail) | Falls at 1.2 units a second, moves at 6 |
-| Steps and ledges | Walks up 0.5. Hops off ledges by herself. No jump button |
+| Steps and ledges | Walks up 0.5. Hops off ledges by himself. No jump button |
 | Health | Starts at 4 hearts. Damage is counted in **half hearts**, so that's 8 |
 | Most health | 10 hearts: 4 to start, 3 from bosses, 3 from petals (4 petals each) |
 | After being hit | Can't be hurt for 0.9 s |
@@ -676,7 +676,7 @@ The Souldier isn't on the map, isn't in any quest list and isn't counted in a pl
 
 ### A thank-you to Tailwind players
 
-If the same browser has a Tailwind save with all 24 feathers, the fox can wear her **golden tail** here from the start. It's only for show. Foxglove reads that save and never changes it.
+If the same browser has a Tailwind save with all 24 feathers, the fox can wear his **golden tail** here from the start. It's only for show. Foxglove reads that save and never changes it.
 
 ---
 
