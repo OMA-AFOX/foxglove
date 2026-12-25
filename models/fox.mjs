@@ -71,5 +71,3 @@ export const PIECES = {
     part('gold', GOLD, melt(0.02, both(tube([0, 0.082, 0, 0.034], [0, 0.086, 0.08, 0.024], [0, 0.066, 0.15, 0.019], [0, 0.1, 0.19, 0.013])), at(egg(0.036, 0.05, 0.045), 0, 0.09, 0))), part('eye', '#17C9B6', both((x, y, z) => egg(0.014, 0.02, 0.02)(abs(x) - 0.032, y - 0.092, z))),
   ], 0.0062, [[-0.07, -0.24, -0.23], [0.07, 1.1, 0.23]]],
 };
-/** For design/cover.html, which needs a fox who's shouting */
-export const CLAY = { SNOW, FROST, INK, EYE, brow, ruff, crown };

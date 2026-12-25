@@ -2,4 +2,3 @@ node_modules/
 package-lock.json
 models/baked/bits.mesh
 models/baked/satchel.mesh
-models/baked/cover.mesh

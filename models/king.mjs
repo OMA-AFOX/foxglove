@@ -46,5 +46,3 @@ export const PIECES = {
   crag: [[part('stone', (x, y, z, g) => g[1] > 0.55 && noise(x * 3, y * 3, z * 3) > -0.35 ? ['#4E9A3E', '#7FB848', clamp(0.5 + noise(x * 7, y * 7, z * 7) * 0.5)] : [STONE2, '#C9C0B0', clamp(0.45 + g[1] * 0.3 + noise(x * 2.5, y * 2.5, z * 2.5) * 0.4)],
     bumpy(melt(0.09, at(box(1.0, 0.5, 0.72, 0.2), 0, 0.1, 0), at(turn(box(0.62, 0.4, 0.5, 0.17), 0, 0.5, 0.05), -0.35, 0.56, -0.08), at(turn(box(0.4, 0.26, 0.34, 0.12), 0, -0.4, 0), 0.72, 0.42, 0.28), at(box(0.5, 0.35, 0.4, 0.15), -1.05, -0.05, 0.3)), (x, y, z) => 0.055 * noise(x * 2.6, y * 2.6, z * 2.6) + 0.02 * noise(x * 7, y * 7, z * 7)))], 0.032, [[-1.75, -0.6, -1.0], [1.35, 1.15, 0.95]], { ao: 0.4 }],
 };
-/** For design/cover.html, where he's enormous */
-export const CLAY = { plume, scruff, crown, jewels, BEAK, BEAK2, GOLD, INKY };
