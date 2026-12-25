@@ -11,10 +11,10 @@ export function makeStage(canvas, { small = false, taps = 36 } = {}) {
    * Draws fewer pixels if this computer can't keep up, a step at a time and never very few, and goes back up when it can.
    * It takes no notice of the first few seconds, when everything's still being unpacked, or of a pause while the page was hidden.
    */
-  const MIN = small ? LEAST : 1.0e6, FULL = pixels, STEP = 0.78; let from = 0, wait = 5000, tryAt = 0, fixed = false;
+  const MIN = small ? LEAST : 0.8e6, FULL = pixels, STEP = 0.78; let from = 0, wait = 5000, tryAt = 0, fixed = false;
   const pace = () => {
     const clock = performance.now(), gap = clock - last; last = clock; if (!(gap < 250)) { from = clock + 4000; gaps = []; return; } if (fixed || clock < from) return; gaps.push(gap); if (gaps.length < 90) return; const usual = gaps.sort((a, b) => a - b)[54]; gaps = [];
-    if (usual > 20.5 && pixels > MIN) { if (clock - tryAt < 9000) wait = Math.min(120000, wait * 3); pixels = Math.max(MIN, pixels * STEP); tryAt = clock + wait; from = clock + 600; } else if (usual < 17.6 && pixels < FULL && clock > tryAt) { pixels = Math.min(FULL, pixels / STEP); tryAt = clock; from = clock + 600; }
+    if (usual > 18.5 && pixels > MIN) { if (clock - tryAt < 9000) wait = Math.min(120000, wait * 3); pixels = Math.max(MIN, pixels * STEP); tryAt = clock + wait; from = clock + 600; } else if (usual < 17.6 && pixels < FULL && clock > tryAt) { pixels = Math.min(FULL, pixels / STEP); tryAt = clock; from = clock + 600; }
   };
   return {
     renderer, film, camera,

@@ -2,7 +2,7 @@
 import { Color, InstancedMesh, Object3D, Scene, SphereGeometry, Vector3 } from '../vendor/three.js';
 import { readLand } from '../sim/land.js';
 import { dice } from './kit.js';
-import { FEET, HOLE, STUFF, load, made, pixels } from './stuff.js';
+import { FEET, HOLE, LAMPS, STUFF, load, made, pixels } from './stuff.js';
 import { keep, unzip } from './keep.js';
 import { skyLight, sunLight } from './light.js';
 import { loadLand, time } from './world.js';
@@ -44,7 +44,7 @@ export async function makeValley(canvas, land, { small = false } = {}) {
       const reach = 15 * Math.max(1, view.zoom), cam = sun.shadow.camera; if (cam.right !== reach) { cam.left = cam.bottom = -reach; cam.right = cam.top = reach; cam.updateProjectionMatrix(); } const speck = (reach * 2) / sun.shadow.mapSize.x, zz = z - 1, u = Math.round((x * right.x + y * right.y + zz * right.z) / speck) * speck, v = Math.round((x * above.x + y * above.y + zz * above.z) / speck) * speck, w = x * back.x + y * back.y + zz * back.z; sun.target.position.copy(right).multiplyScalar(u).addScaledVector(above, v).addScaledVector(back, w); sun.position.copy(sun.target.position).addScaledVector(back, 40);
       for (const fn of each) fn(t, dt, s, view); /* he only looks through things while they're really in front of him */ cover += ((this.hides?.(s.x, y0, s.z) ? 1 : 0) - cover) * calm(dt, 0.09);
       bits.forEach((p, i) => { if (p.life > 0) { p.life -= dt * p.fade; p.vy -= p.fall * dt; const drag = Math.exp(-dt * 3); p.vx *= drag; p.vz *= drag; p.x += p.vx * dt; p.y = Math.max(p.low + 0.02, p.y + p.vy * dt); p.z += p.vz * dt; } const q = Math.max(0, p.life) ? p.size * Math.min(1, p.life * 2.2) : 0; o.position.set(p.x ?? 0, p.y ?? 0, p.z ?? 0); o.rotation.set(p.x ?? 0, p.life * 4, 0); o.scale.set(q || 0.0001, (q || 0.0001) * (p.flat ?? 1), q || 0.0001); o.updateMatrix(); puffs.setMatrixAt(i, o.matrix); }); puffs.instanceMatrix.needsUpdate = true;
-      now.draw = () => { const cam2 = stage.camera, H = canvas.height; hero.set(s.x, y0 + 0.85, s.z); eye.copy(hero).applyMatrix4(cam2.matrixWorldInverse); const deep = -eye.z; hero.project(cam2); HOLE.value.set((hero.x * 0.5 + 0.5) * canvas.width, (hero.y * 0.5 + 0.5) * H, cover < 0.02 ? 0.001 : (1.45 * cover / (deep * Math.tan((cam2.fov * Math.PI) / 360) * 2)) * H, deep - 1.1); };
+      now.draw = () => { const cam2 = stage.camera, H = canvas.height; LAMPS.at.value.forEach((v, i) => { const l = this.lights?.[i]; if (!l?.far) { v.w = 0; return; } eye.copy(l.at).applyMatrix4(cam2.matrixWorldInverse); v.set(eye.x, eye.y, eye.z, l.far); LAMPS.tone.value[i].set(l.tone.r, l.tone.g, l.tone.b); }); hero.set(s.x, y0 + 0.85, s.z); eye.copy(hero).applyMatrix4(cam2.matrixWorldInverse); const deep = -eye.z; hero.project(cam2); HOLE.value.set((hero.x * 0.5 + 0.5) * canvas.width, (hero.y * 0.5 + 0.5) * H, cover < 0.02 ? 0.001 : (1.45 * cover / (deep * Math.tan((cam2.fov * Math.PI) / 360) * 2)) * H, deep - 1.1); };
       stage.draw(now, t);
     },
   };
