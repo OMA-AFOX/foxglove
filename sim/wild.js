@@ -1,6 +1,7 @@
 // Who lives where, and when. Camps wake up as he comes near and settle down again once he's gone.
-import { COLS, HAVENS, TINDER, area, middle } from '../world/plan.js';
+import { COLS, HAVENS, TINDER, area, middle, square } from '../world/plan.js';
 import { FOES, begin, bring } from './fight.js';
+import { CHAMPIONS, CHESTS, country, tougher } from './journey.js';
 
 const J = 'jackdaw', G = 'guard', R = 'rattler', H = 'hornet', C = 'potcrab', S = 'sporeling', K = 'conker', A = 'adder', E = 'cinder', N = 'snowman';
 /** [first camp by day, second camp by day, by night]. The badgers only get up after dark, and only in the green country */
@@ -15,20 +16,21 @@ export const haven = (x, z, m = 0) => HAVENS.some(([a, b, r]) => Math.hypot(x - 
 export const tinder = (land) => (x, z) => TINDER.some(([a, b, p, q]) => ((x - a) / p) ** 2 + ((z - b) / q) ** 2 < 1 + 0.12 * Math.sin(x * 2.1 + z)) && land.made(x, z, 0) < 0.35 && land.made(x, z, 1) < 0.35;
 
 /** Finds a clear spot for every camp, always the same one */
-export function camps(place) {
+export function camps(place, chests = []) {
   let seed = 4177; const roll = () => (seed = (seed * 16807) % 2147483647) / 2147483647, all = [], fine = (x, z, r) => { const y = place.land.height(x, z); for (let i = 0; i < 9; i++) { const a = i ? x + Math.cos(i * 0.785) * r : x, b = i ? z + Math.sin(i * 0.785) * r : z, p = { x: a, z: b, y, up: false }; if (place.shut(a, b, y) > -0.05 || place.wet(a, b, y) > -0.03) return false; place.bump(p); if (Math.hypot(p.x - a, p.z - b) > 0.02) return false; } return true; };
-  for (const [name, sets] of Object.entries(LIVES)) { const [mx, mz] = middle(name); sets.forEach((kinds, n) => { if (!kinds.length) return; for (let i = 0; i < 260; i++) { const x = mx + (roll() - 0.5) * 29, z = mz + (roll() - 0.5) * 29, r = i < 160 ? 1.7 : 0.9; if (haven(x, z, 5) || !fine(x, z, r) || all.some((c) => Math.hypot(c.x - x, c.z - z) < (n === 2 && c.when === 'day' ? 4 : i < 160 ? 11 : 6))) continue; if (kinds.includes(S) && area('swamp', x, z) < 0.5 || kinds.includes(N) && area('snow', x, z) < 0.5 || kinds.includes(E) && area('ash', x, z) < 0.6 || kinds.includes(A) && area('desert', x, z) < 0.6) continue; all.push({ x, z, square: name, kinds, when: n === 2 ? 'night' : 'day', on: false, left: 0, done: -1e9 }); return; } }); } return all;
+  for (const [name, sets] of Object.entries(LIVES)) { const [mx, mz] = middle(name); sets.forEach((kinds, n) => { if (!kinds.length) return; for (let i = 0; i < 260; i++) { const x = mx + (roll() - 0.5) * 29, z = mz + (roll() - 0.5) * 29, r = i < 160 ? 1.7 : 0.9; if (haven(x, z, 5) || !fine(x, z, r) || chests.some((c) => Math.hypot(c.x - x, c.z - z) < (c.champ ? 9 : 4)) || all.some((c) => Math.hypot(c.x - x, c.z - z) < (n === 2 && c.when === 'day' ? 4 : i < 160 ? 11 : 6))) continue; if (kinds.includes(S) && area('swamp', x, z) < 0.5 || kinds.includes(N) && area('snow', x, z) < 0.5 || kinds.includes(E) && area('ash', x, z) < 0.6 || kinds.includes(A) && area('desert', x, z) < 0.6) continue; all.push({ x, z, square: name, kinds, when: n === 2 ? 'night' : 'day', on: false, left: 0, done: -1e9 }); return; } }); } for (const c of chests) if (c.champ) { const [, k, times] = CHAMPIONS[c.champ]; all.push({ x: c.x, z: c.z + 1.7, square: c.square, kinds: [k], when: 'day', champ: c.champ, times, on: false, left: 0, done: -1e9 }); } return all;
 }
 /** The whole valley as one place to fight in */
-export function wild(place, at, springs) { const g = begin(place, { x: 176, z: 112, wide: 352, deep: 224, fence: false, dry: tinder(place.land), springs }, at); g.haven = haven; g.camps = camps(place); return g; }
+export function wild(place, at, springs, journey = false) { const g = begin(place, { x: 176, z: 112, wide: 352, deep: 224, fence: false, dry: tinder(place.land), springs }, at); g.haven = haven; g.journey = journey; g.camps = camps(place, journey ? CHESTS : []); return g; }
 
 /** Call a few times a second. dark is whether it's night. Beaten camps stay beaten for a day */
 export function stir(g, dark) {
+  const here = g.journey ? country(square(g.s.x, g.s.z)) : 'green'; g.harsh = ['desert', 'ash', 'heights', 'summit'].includes(here);
   for (const c of g.camps) {
     const d = Math.hypot(c.x - g.s.x, c.z - g.s.z), mine = c.on ? g.foes.filter((f) => f.camp === c) : null;
     if (c.on) { if (!mine.some((f) => f.st !== 'dead')) { c.on = false; c.done = g.time; g.news.push(['routed', g.s.x, g.s.y, g.s.z, c.square]); } else if (d > 40 && mine.every((f) => f.st === 'idle' || f.st === 'back' || Math.hypot(f.x - g.s.x, f.z - g.s.z) > 30)) { g.foes = g.foes.filter((f) => f.camp !== c); c.on = false; } else if (c.when === 'night' && !dark) { for (const f of mine) if (f.st !== 'dead') { f.st = 'dead'; f.t = 0; g.news.push(['pile', f.x, f.y, f.z, f.k]); } c.on = false; } continue; }
-    if (d > 27 || d < 7 || (c.when === 'night' && !dark) || (c.done > -1e8 && (g.time - c.done < 540 || d < 20))) continue;
-    c.on = true; c.kinds.forEach((k, i) => { const a = i * 2.2 + c.x, r = i ? 1.3 : 0, f = bring(g, k, c.x + Math.cos(a) * r, c.z + Math.sin(a) * r); g.news.pop(); f.st = 'idle'; f.home = [f.x, f.z]; f.camp = c; f.face = a; f.wait = i * 0.7; if (c.when === 'night' && d < 24) g.news.push(['rise', f.x, f.y, f.z]); });
+    if (c.champ && g.beaten?.has(c.champ)) continue; if (d > 27 || d < 7 || (c.when === 'night' && !dark) || (c.done > -1e8 && (g.time - c.done < 540 || d < 20))) continue;
+    c.on = true; c.kinds.forEach((k, i) => { const a = i * 2.2 + c.x, r = i ? 1.3 : 0, T = g.journey ? tougher(c.square) : null, f = bring(g, k, c.x + Math.cos(a) * r, c.z + Math.sin(a) * r, T && { times: T.times * (c.times ?? 1), plus: T.plus, champ: c.champ }); g.news.pop(); f.st = 'idle'; f.home = [f.x, f.z]; f.camp = c; f.face = a; f.wait = i * 0.7; if (c.when === 'night' && d < 24) g.news.push(['rise', f.x, f.y, f.z]); });
   }
 }
 export { FOES };

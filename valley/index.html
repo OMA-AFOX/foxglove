@@ -9,32 +9,39 @@
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
     <link rel="stylesheet" href="../ui/fray.css" />
     <link rel="stylesheet" href="./valley.css" />
+    <link rel="stylesheet" href="../ui/journey.css" />
   </head>
   <body>
     <canvas id="stage" tabindex="-1" role="img" aria-label="Foxglove Valley seen from above, with a white fox to explore it as."></canvas>
+    <div id="haze"></div>
     <div id="wait"><p>Unpacking the valley…</p><i><b></b></i></div>
     <h1 id="place" aria-live="polite"></h1>
-    <div id="corner"><span id="dial" aria-hidden="true"><i></i></span><button id="mapped" type="button">Map</button><button id="opts" type="button">Menu</button></div>
-    <div id="top"><div id="hearts" role="img" aria-label="Health"></div><div id="coat" hidden><i></i><b></b><span></span></div></div>
+    <div id="corner"><span id="dial" aria-hidden="true"><i></i></span><button id="satchel" type="button">Satchel</button><button id="mapped" type="button">Map</button><button id="opts" type="button">Menu</button></div>
+    <div id="top"><div id="hearts" role="img" aria-label="Health"></div><div id="purse" role="img"><b>1</b><i><u></u></i><span><em></em></span><button id="cider" type="button" aria-label="Drink some cider" hidden><em></em></button></div><div id="coat" hidden><i></i><b></b><span></span></div></div>
     <div id="over"></div>
     <p id="dip" hidden></p>
     <p id="keys"></p>
     <div id="hint" hidden></div>
+    <div id="boss" hidden><b></b><i><u></u></i></div>
+    <div id="toasts" aria-live="polite"></div>
     <div id="talk" role="dialog" aria-live="polite" hidden><strong></strong><p></p><div></div><i></i></div>
     <div id="stick" hidden><i></i></div>
     <button id="act" type="button">Roll</button><button id="tail" type="button">Tail</button><button id="sword" type="button">Sword</button>
     <div id="fade"></div>
-    <section id="map" aria-label="Map" hidden><canvas></canvas><footer><span>This is a preview, so you can click anywhere to go there.</span><button type="button">Close</button></footer></section>
+    <section id="map" aria-label="Map" hidden><canvas></canvas><footer><span><span class="free">Click anywhere to go there.</span></span><button type="button">Close</button></footer></section>
+    <section id="bag" aria-label="Satchel" hidden><div></div></section>
+    <section id="cards" aria-label="Level up" hidden></section>
     <section id="menu" aria-label="Menu" hidden>
       <div>
         <h2>Foxglove Valley</h2>
-        <p>Everything above ground, with monsters. No dungeons yet.</p>
-        <label>Story so far <select id="part"><option value="0">Arriving</option><option value="1">The hours are stolen</option><option value="2">One hour back</option><option value="3">Two hours back</option><option value="4">Three hours back</option><option value="5">Four hours back</option><option value="6">All five back</option></select></label>
-        <label>Sword <select id="blade"><option value="wooden">Wooden, 7 a combo</option><option value="thorn">Thorn, 11</option><option value="ember">Emberthorn, 14</option><option value="sunthorn">Sunthorn, 18</option></select></label>
-        <label class="tick"><input id="immortal" type="checkbox" /> Can’t be beaten, just looking round</label>
+        <p>Everything above ground. The dungeons come next.</p>
+        <label class="tick"><input id="roam" type="checkbox" /> Open everything and just look round</label>
+        <label class="free">Story so far <select id="part"><option value="0">Arriving</option><option value="1">The hours are stolen</option><option value="2">One hour back</option><option value="3">Two hours back</option><option value="4">Three hours back</option><option value="5">Four hours back</option><option value="6">All five back</option></select></label>
+        <label class="free">Sword <select id="blade"><option value="wooden">Wooden, 7 a combo</option><option value="thorn">Thorn, 11</option><option value="ember">Emberthorn, 14</option><option value="sunthorn">Sunthorn, 18</option></select></label>
+        <label class="tick free"><input id="immortal" type="checkbox" /> Can’t be beaten</label>
         <label>Time of day <select id="when"><option value="">Leave it</option><option value="7">Morning</option><option value="12.5">Midday</option><option value="17.6">Late afternoon</option><option value="22">Night</option></select></label>
         <label>Picture <select id="crisp"><option value="auto">Automatic</option><option value="sharp">Always sharp</option><option value="fast">Always fast</option></select></label>
-        <button id="quiet" type="button">Sound on</button><button id="again" type="button">Start again</button><a href="../fight/">Fighting test</a><button id="resume" type="button">Back to the valley</button>
+        <button id="quiet" type="button">Sound on</button><button id="again" type="button">Start a new game</button><a href="../fight/">Fighting test</a><button id="resume" type="button">Back to the valley</button>
       </div>
     </section>
     <script type="module" src="./page.js"></script>

@@ -7,14 +7,14 @@ const AROUND = Array.from({ length: 12 }, (_, i) => [Math.cos(i * 0.5236), Math.
 /** solids: [x, z, r] for round things and [x, z, a, b, turn] for square ones */
 export function makePlace(land, solids = []) {
   const cells = new Map(), key = (i, j) => i * 1000 + j; for (const s of solids) { const r = s.length > 3 ? Math.hypot(s[2], s[3]) : s[2]; for (let i = Math.floor((s[0] - r - 1) / 4); i <= Math.floor((s[0] + r + 1) / 4); i++) for (let j = Math.floor((s[1] - r - 1) / 4); j <= Math.floor((s[1] + r + 1) / 4); j++) { const k = key(i, j); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(s); } }
-  const deck = (x, z, y) => { for (const d of DECKS) { if (Math.abs(x - d.x) + Math.abs(z - d.z) > d.long + 2) continue; const p = onDeck(d, x, z); if (Math.abs(p.u) <= d.long / 2 && Math.abs(p.v) <= d.half && Math.abs(p.y - y) < 0.75) return p.y; } for (const [a, b, c] of STONES) if (Math.hypot(a - x, b - z) < 0.72 && Math.abs(c - y) < 0.75) return c; return undefined; };
+  const deck = (x, z, y) => { for (const d of DECKS) { if (d.up || Math.abs(x - d.x) + Math.abs(z - d.z) > d.long + 2) continue; const p = onDeck(d, x, z); if (Math.abs(p.u) <= d.long / 2 && Math.abs(p.v) <= d.half && Math.abs(p.y - y) < 0.75) return p.y; } for (const [a, b, c] of STONES) if (Math.hypot(a - x, b - z) < 0.72 && Math.abs(c - y) < 0.75) return c; return undefined; };
   /** Above zero where you can't go: too big a step up, or water that's too deep */
   const shut = (x, z, y, climb = CLIMB) => { if (deck(x, z, y) !== undefined) return -1; const h = land.height(x, z); if (h < y - 0.55 && climb === CLIMB) for (const [a, b] of BELOW) if (land.level(x + a, z + b) > land.height(x + a, z + b) + 0.1) return 0.3; // no diving off cliffs into the water
     return Math.max(h - y - climb, (land.level(x, z) - h - WADE) * 1.5); };
   const place = {
     land, shut, deck, cells,
     /** The highest place to stand, so on a bridge rather than under it */
-    top(x, z) { for (const d of DECKS) { const p = onDeck(d, x, z); if (Math.abs(p.u) <= d.long / 2 && Math.abs(p.v) <= d.half) return p.y; } const h = land.height(x, z); return Math.max(deck(x, z, h + 0.6) ?? -9, h); },
+    top(x, z) { for (const d of DECKS) { if (d.up) continue; const p = onDeck(d, x, z); if (Math.abs(p.u) <= d.long / 2 && Math.abs(p.v) <= d.half) return p.y; } const h = land.height(x, z); return Math.max(deck(x, z, h + 0.6) ?? -9, h); },
     floor: (x, z, y) => Math.max(deck(x, z, y) ?? -9, land.height(x, z)),
     wet: (x, z, y) => (deck(x, z, y) === undefined ? land.level(x, z) - land.height(x, z) : 0),
     surface(x, z, y) { if (deck(x, z, y) !== undefined) return 'wood'; if (land.level(x, z) - land.height(x, z) > 0.03) return 'water'; return land.made(x, z, 2) > 0.5 ? 'snow' : land.made(x, z, 0) > 0.4 ? 'stone' : land.made(x, z, 1) > 0.5 ? 'sand' : 'grass'; },

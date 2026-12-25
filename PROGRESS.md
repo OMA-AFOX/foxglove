@@ -43,8 +43,15 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - The whole valley is one big fighting yard. Burnable grass is `TINDER` in `world/plan.js`. Only squares of ground with something happening to them are stepped (`g.live`).
 - Knocked out, he wakes at the nearest safe campfire with three hearts. Sitting by a fire fills them. Lava hurts and throws him clear.
 - Ten kinds of monster, in `FOES` in `sim/fight.js`, drawn in `view/fight.js`, sculpted in `models/fight.mjs`.
-- The sword follows "Story so far" in the menu until dungeons and smiths can hand them out.
 - **Next:** the Great Hive, the first dungeon.
+
+## The journey (24 December 2026)
+
+- `sim/journey.js` holds all the rules: countries, dangers, gear, levels, deals and barriers. `world/hoard.js` is where the chests and barriers are, written by `node world/hide.mjs`. Run that again if the land changes.
+- `view/journey.js` draws them, `ui/journey.js` is the level cards, satchel, messages and champion bar, and `models/loot.mjs` has the sculptures.
+- `valley/page.js` ties it together: `settle()` puts what he's earned into effect, `deal()` is the people who make and sell things, `perils()` is bad air and hot ground.
+- The menu has "Open everything and just look round", which brings back the old free roaming, with story and sword choices.
+- A game is kept in `foxglove-journey`. The earlier preview's save isn't used, apart from sound and picture settings.
 
 ## How fighting works
 
@@ -57,7 +64,7 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - Speed: 10 to 13 ms a frame on Arthur's M2 MacBook.
 - Music. There are footsteps, birds, sea, wind and voices so far.
 - Inside the buildings. Doors don't open yet.
-- The gates all stand open, because the things that open them come with the combat and dungeons. `gate`, `draw` and the wax door need closed versions.
+- The Great Hive's wax door needs a closed version.
 - Side quests, teaspoons and petals, shop, rain, the night market.
 - Scenes for the end of each act (after the dungeons exist).
 
