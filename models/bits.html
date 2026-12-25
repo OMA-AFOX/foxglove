@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Bits</title><meta name=robots content=noindex><style>html,body{margin:0;background:none}canvas{display:block}</style><canvas id=c width=1792 height=1024></canvas><script type=module>
+// Takes the pictures in ui/bits.webp: node models/bake.mjs bits, then photograph this page with a clear background.
+import { OrthographicCamera, Scene, WebGLRenderer } from '../vendor/three.js'; import { load, solid } from '../view/stuff.js'; import { skyLight, sunLight } from '../view/light.js';
+const { bits } = await load('bits'), names = Object.keys(bits), r = new WebGLRenderer({ canvas: document.getElementById('c'), alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(1792, 1024, false); r.setClearColor(0, 0); r.shadowMap.enabled = true;
+const scene = new Scene(); scene.environment = skyLight(r, { floor: '#B98A5A' }); scene.environmentIntensity = 0.95; sunLight(scene, { reach: 9, power: 3.1, from: [-0.6, 0.9, 1.1], soft: 3 }); names.forEach((n, i) => { const m = solid(bits[n]); m.position.set((i % 7) * 2.4 - 7.2, 3.6 - Math.floor(i / 7) * 2.4, 0); m.rotation.x = 0.16; m.rotation.y = -0.18; scene.add(m); });
+const cam = new OrthographicCamera(-8.4, 8.4, 4.8, -4.8, 0.1, 60); cam.position.set(0, 0, 20); r.render(scene, cam); window.names = names; window.ok = true;
+</script>

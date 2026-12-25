@@ -45,10 +45,18 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - Ten kinds of monster, in `FOES` in `sim/fight.js`, drawn in `view/fight.js`, sculpted in `models/fight.mjs`.
 - **Next:** the Great Hive, the first dungeon.
 
+## Loading, and baking things (24 December 2026)
+
+- `npm install` first: baking needs `meshoptimizer` and `sharp`. The game itself needs nothing.
+- `node models/bake.mjs town` writes `models/baked/town.mesh`. `models/pack.mjs` thins out flat places and squeezes the result, and `view/unpack.js` reads it. `SLACK` in there is the furthest anything may move, in metres.
+- `files.js` has a fingerprint for every big file, and `view/keep.js` keeps each one on the player's computer until its fingerprint changes. **Run `node files.mjs` after changing any of them** (baking models does it for you). A test checks it.
+- The valley went from 21 MB to 7 MB to download, and nearly nothing the second time.
+- The pictures in the satchel are sculptures too: `models/bits.mjs` and `models/satchel.mjs`, photographed on a clear background through `models/bits.html` and `models/satchel.html` into `ui/bits.webp` and `ui/satchel.webp`.
+
 ## The journey (24 December 2026)
 
 - `sim/journey.js` holds all the rules: countries, dangers, gear, levels, deals and barriers. `world/hoard.js` is where the chests and barriers are, written by `node world/hide.mjs`. Run that again if the land changes.
-- `view/journey.js` draws them, `ui/journey.js` is the level cards, satchel, messages and champion bar, and `models/loot.mjs` has the sculptures.
+- `view/journey.js` draws them, `ui/journey.js` is the satchel, messages and champion bar, and `models/loot.mjs` has the sculptures.
 - `valley/page.js` ties it together: `settle()` puts what he's earned into effect, `deal()` is the people who make and sell things, `perils()` is bad air and hot ground.
 - The menu has "Open everything and just look round", which brings back the old free roaming, with story and sword choices.
 - A game is kept in `foxglove-journey`. The earlier preview's save isn't used, apart from sound and picture settings.

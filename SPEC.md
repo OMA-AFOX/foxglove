@@ -205,27 +205,27 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 
 ## 7a. Getting stronger by exploring
 
-The numbers are in `sim/journey.js`, and `test/journey.test.mjs` walks the whole valley to prove that nothing can be reached before the thing that opens it.
+**No levels.** There were some for an evening, and Arthur preferred it the Zelda way: he gets stronger only by what he finds, makes or buys, and by heart petals (24 December 2026). The numbers are in `sim/journey.js`, and `test/journey.test.mjs` walks the whole valley to prove that nothing can be reached before the thing that opens it.
 
-| Country | Fair fight at level | What's in the way | What gets you past |
+| Country | What you'd want first | What's in the way | What gets you past |
 | --- | --- | --- | --- |
-| The green valley | 1 | Nothing | |
-| The orchards | 2 | Nothing | |
-| The coast | 4 | The drawbridge is up | A winch handle, from Sir Reginald Peck on Windmill Hill |
-| The thorny east | 4 | Tougher monsters | |
-| Glowcap Hollow | 5 | The smell hurts | A clothes peg, 35 buttons from Saffron |
-| Russet Wood | 5 | Tougher monsters | |
-| The desert | 7 | Blown sand hurts | Sand goggles, for 3 pearls from the coast. Professor Nettle |
-| The Kettle | 9 | Hot ground hurts | Kiln boots, for 3 sun glass from the desert and 60 buttons. Semolina |
-| The mountain | 10 | A rockfall at the Mountain Gate | Emberthorn, for 3 ember iron from the Kettle and 100 buttons. Clinker |
-| The snowfields | 12 | Walls of ice | Fire, carried up on the tail |
+| The green valley, the orchards, the thorny east | The wooden sword | Tougher monsters as you go east | |
+| The coast | Thorn, 5 hearts | The drawbridge is up | A winch handle, from Sir Reginald Peck on Windmill Hill |
+| Glowcap Hollow | Thorn, 5 hearts | The smell hurts | A clothes peg, 35 buttons from Saffron |
+| Russet Wood | Thorn, 5 hearts | Tougher monsters | |
+| The desert | Thorn, 6 hearts | Blown sand hurts | Sand goggles, for 3 pearls from the coast. Professor Nettle |
+| The Kettle | Thorn, 6 hearts | Hot ground hurts | Kiln boots, for 3 sun glass from the desert and 60 buttons. Semolina |
+| The mountain | Emberthorn, 6 hearts | A rockfall at the Mountain Gate | Emberthorn, for 3 ember iron from the Kettle and 100 buttons. Clinker |
+| The snowfields | Emberthorn, 6 hearts | Walls of ice | Fire, carried up on the tail |
 
 - **Three sorts of barrier.** Thorns burn, or fall to the sword Thorn (3 star iron and 40 buttons, from Tansy). Cracked rock needs Emberthorn. Ice only melts. They also ring some of the chests.
-- **Levels.** Beating monsters, opening chests and seeing new places all earn **pluck**. Each level, up to 14, lets you pick a Heart, Claw (1 more damage a swing), Tail (2 more swishes and more reach) or Feet (faster, and rolls further).
-- **52 chests**, placed by `world/hide.mjs`: 12 petals, the 12 pieces the smiths want, buttons, tonics and charms. The charms are Bell, Long scarf, Spinning top, Thorny sleeve, Lucky button and Second breakfast.
+- **Upgrades:** two whetstones (1 more damage a swing each), two tail brushes (2 more swishes and more reach each), springy boots, and a padded tunic (every hit hurts half a heart less, 160 buttons from Saffron).
+- **Charms:** Bell, Long scarf, Spinning top, Thorny sleeve, Lucky button and Second breakfast.
+- **52 chests**, placed by `world/hide.mjs`, hold the 12 petals, the 12 pieces the smiths want, the upgrades, the charms and buttons. Seeing a new place is worth 3 buttons.
 - **9 champions**, each sitting on a locked chest: Sir Reginald Peck, Big Sheila, the Bin Lid Baron, Nipper Harris, the Dowager Morel, Colonel Conker, Slightly Long Derek, Auntie Cinders and Abominable Norman.
 - Monsters get tougher by country, in health and in how hard they hit. In the desert and beyond, one more can attack at once and they give less warning.
-- Hearts: 4 to start, 3 from levels, 3 from petals, and never more than 10. Bosses will give something else.
+- Hearts: 4 to start, 3 from petals, 3 from bosses.
+- **The satchel** is a real bag with a place for everything, and gaps in the shape of what's missing.
 - When the dungeons are built, their tools join this ladder. They don't replace it.
 
 ---

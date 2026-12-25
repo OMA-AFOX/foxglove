@@ -1,4 +1,5 @@
 // Turns world/plan.js into the ground the game loads: node world/bake.mjs [picture.png]
+import sharp from 'sharp';
 import { writeFileSync } from 'node:fs';
 import { gzipSync, deflateSync } from 'node:zlib';
 import { noise } from '../models/clay.mjs';
@@ -76,9 +77,9 @@ for (let round = 0; round < 9; round++) { const was = near.slice(); for (let j =
 if (!land2.length) throw Error('no countries');
 
 // ---- Pack
-const FLOOR = -4, STEP = 1 / 2048, squeeze = (a) => { const o = new Uint8Array(N * 2); for (let j = 0, k = 0, last = 0; j < H; j++) for (let i = 0; i < W; i++, k++) { const v = Math.round((a[k] - FLOOR) / STEP), up = j ? Math.round((a[k - W] - FLOOR) / STEP) : last, d = (v - up) & 65535; last = v; o[k] = d & 255; o[N + k] = d >> 8; } return o; }, apart = (a, c) => { const n = a.length / c, o = new Uint8Array(a.length); for (let i = 0; i < n; i++) for (let j = 0; j < c; j++) o[j * n + i] = a[i * c + j]; return o; };
+const FLOOR = -4, STEP = 1 / 512, squeeze = (a) => { /* each height is guessed from its neighbours, and only the difference is kept */ const o = new Uint8Array(N * 2), v = new Int32Array(N); for (let k = 0; k < N; k++) v[k] = Math.round((a[k] - FLOOR) / STEP); for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k++) { const e = v[k] - (j && i ? v[k - W] + v[k - 1] - v[k - W - 1] : j ? v[k - W] : i ? v[k - 1] : 0), d = ((e << 1) ^ (e >> 31)) & 65535; o[k] = d & 255; o[N + k] = d >> 8; } return o; }, apart = (a, c) => { const n = a.length / c, o = new Uint8Array(a.length); for (let i = 0; i < n; i++) for (let j = 0; j < c; j++) o[j * n + i] = a[i * c + j]; return o; };
 for (let k = 0; k < N; k++) if (water[k] < -3.9) water[k] = -4;
-const file = gzipSync(Buffer.concat([squeeze(high), squeeze(water), apart(surf, 4), apart(tint, 4), apart(land2, 4)]), { level: 9 }); writeFileSync(new URL('./land.gz', import.meta.url), file); console.log('land', Math.round(file.length / 1024), 'KB');
+const file = gzipSync(Buffer.concat([squeeze(high), squeeze(water), apart(surf, 4), Uint8Array.from({ length: w2 * h2 }, (_, i) => tint[i * 4 + 3]), apart(land2, 4)]), { level: 9 }); writeFileSync(new URL('./land.gz', import.meta.url), file); { const rgb = Buffer.alloc(w2 * h2 * 3); for (let i = 0; i < w2 * h2; i++) for (let m = 0; m < 3; m++) rgb[i * 3 + m] = tint[i * 4 + m]; await sharp(rgb, { raw: { width: w2, height: h2, channels: 3 } }).webp({ quality: 92, smartSubsample: true, effort: 6 }).toFile(new URL('./tint.webp', import.meta.url).pathname); } console.log('land', Math.round(file.length / 1024), 'KB');
 
 // ---- A map, to check it by eye
 if (process.argv[2]) {

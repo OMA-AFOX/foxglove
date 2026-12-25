@@ -4,11 +4,13 @@ import { BLOCKS, CHESTS } from '../world/hoard.js';
 import { haven } from './wild.js';
 export { BLOCKS, CHESTS };
 
-/** Every country, easiest first. level is when it's a fair fight. times and plus are how much tougher its monsters are, in health and in half hearts a hit */
+/** Every country, easiest first. sword and hearts are what makes it a fair fight. times and plus are how much tougher its monsters are, in health and in half hearts a hit */
 export const COUNTRIES = {
-  green: { name: 'The green valley', level: 1, times: 1, plus: 0 }, orchard: { name: 'The orchards', level: 2, times: 1.15, plus: 0 }, east: { name: 'The thorny east', level: 4, times: 1.7, plus: 0 }, coast: { name: 'The coast', level: 4, times: 1.6, plus: 1 }, swamp: { name: 'The hollow', level: 5, times: 1.8, plus: 1 }, autumn: { name: 'Russet Wood', level: 5, times: 2, plus: 0 },
-  desert: { name: 'The desert', level: 7, times: 2.6, plus: 1 }, ash: { name: 'The Kettle', level: 9, times: 3, plus: 2 }, heights: { name: 'The mountain', level: 10, times: 4, plus: 2 }, summit: { name: 'The snowfields', level: 12, times: 3.4, plus: 2 },
+  green: { name: 'The green valley', sword: 0, hearts: 4, times: 1.15, plus: 0 }, orchard: { name: 'The orchards', sword: 0, hearts: 4, times: 1.25, plus: 0 }, east: { name: 'The thorny east', sword: 0, hearts: 4, times: 1.5, plus: 0 }, coast: { name: 'The coast', sword: 1, hearts: 5, times: 1.4, plus: 1 }, swamp: { name: 'The hollow', sword: 1, hearts: 5, times: 1.6, plus: 1 }, autumn: { name: 'Russet Wood', sword: 1, hearts: 5, times: 1.8, plus: 0 },
+  desert: { name: 'The desert', sword: 1, hearts: 6, times: 2, plus: 1 }, ash: { name: 'The Kettle', sword: 1, hearts: 6, times: 2.2, plus: 2 }, heights: { name: 'The mountain', sword: 2, hearts: 6, times: 2.8, plus: 2 }, summit: { name: 'The snowfields', sword: 2, hearts: 6, times: 2.6, plus: 2 },
 };
+/** What he'd want before going somewhere, or nothing if he's ready */
+export function lacking(me, c) { const { sword, hearts: h } = COUNTRIES[c], tier = SWORDS.indexOf(blade(me)); return tier < sword ? 'Monsters here want a better sword than yours' : hearts(me) < h ? 'It hits hard here. More hearts would help' : null; }
 const ORCHARD = new Set(['F4', 'F5', 'G4', 'G5']), SWAMP = new Set(['F7', 'G6', 'G7']), AUTUMN = new Set(['E3', 'F3', 'G3']);
 export function country(q) { const c = q[0], r = Number(q[1]); if (c >= 'I') return r <= 3 ? 'ash' : 'desert'; if (r === 1) return 'summit'; if (r === 2) return 'heights'; if (c <= 'B') return 'coast'; if (SWAMP.has(q)) return 'swamp'; if (AUTUMN.has(q)) return 'autumn'; if (ORCHARD.has(q)) return 'orchard'; return c === 'H' ? 'east' : 'green'; }
 export const tougher = (q) => COUNTRIES[country(q)];
@@ -24,38 +26,32 @@ export function peril(me, x, z) { if (me.free || haven(x, z, 1.5)) return null; 
 /** Things that change where he can go, and little extras found in chests */
 export const GEAR = {
   winch: ['Winch handle', 'Lowers the drawbridge to the coast'], thorn: ['Thorn', 'A proper sword. Cuts through thorns'], peg: ['Clothes peg', 'For your nose. The hollow stops hurting'], goggles: ['Sand goggles', 'You can see in the desert'], boots: ['Kiln boots', 'You can walk on hot ground'], ember: ['Emberthorn', 'Breaks cracked rocks'],
-  bell: ['Bell charm', 'Rings near a hidden chest, and puts chests on your map'], scarf: ['Long scarf', 'After a knock, you’re safe for longer'], top: ['Spinning top', 'Your spin charges in half the time'], sleeve: ['Thorny sleeve', 'Anything that hits you gets hurt back'], lucky: ['Lucky button', 'Half as many buttons again from every monster'], feast: ['Second breakfast', 'Hearts heal you twice as much'],
+  springs: ['Springy boots', 'You run faster and roll further'], tunic: ['Padded tunic', 'Every hit hurts half a heart less'], whet: ['Whetstone', 'Every swing does 1 more damage'], whet2: ['Finer whetstone', 'Every swing does 2 more damage'], brush: ['Tail brush', '2 more swishes a dip, and a longer reach'], brush2: ['Better tail brush', '4 more swishes a dip, and a longer reach still'],
+  bell: ['Bell charm', 'Rings near a hidden chest, and puts chests on your map'], scarf: ['Long scarf', 'After a knock, you’re safe for longer'], top: ['Spinning top', 'Your spin charges in half the time'], sleeve: ['Thorny sleeve', 'Anything that hits you gets hurt back'], lucky: ['Lucky button', 'Half as many buttons again from every monster'], feast: ['Second breakfast', 'Hearts heal you twice as much'], feather: ['A crow’s feather', 'From the top of everything. That’s as far as the road goes, for now'],
 };
 export const PARTS = { star: ['Star iron', 3], pearl: ['Pearl', 3], glass: ['Sun glass', 3], iron: ['Ember iron', 3] };
-export const CHAMPIONS = { reginald: ['Sir Reginald Peck', 'jackdaw', 10], sheila: ['Big Sheila', 'hornet', 11], baron: ['The Bin Lid Baron', 'guard', 4.5], nipper: ['Nipper Harris', 'potcrab', 6], dowager: ['The Dowager Morel', 'sporeling', 6], colonel: ['Colonel Conker', 'conker', 5], derek: ['Slightly Long Derek', 'adder', 5], auntie: ['Auntie Cinders', 'cinder', 4.5], norman: ['Abominable Norman', 'snowman', 5] };
+export const CHAMPIONS = { reginald: ['Sir Reginald Peck', 'jackdaw', 9], sheila: ['Big Sheila', 'hornet', 11], baron: ['The Bin Lid Baron', 'guard', 4.5], nipper: ['Nipper Harris', 'potcrab', 6], dowager: ['The Dowager Morel', 'sporeling', 6], colonel: ['Colonel Conker', 'conker', 5], derek: ['Slightly Long Derek', 'adder', 4], auntie: ['Auntie Cinders', 'cinder', 3.6], norman: ['Abominable Norman', 'snowman', 4] };
 
-/** Pluck is what he earns by fighting, finding and poking about. Every level lets him pick one thing to get better at */
-export const TOP = 14, need = (level) => 20 + 12 * level;
-export const PICKS = {
-  heart: ['Heart', 'One more heart', 3], claw: ['Claw', 'Every swing does 1 more damage', 4], tail: ['Tail', '2 more swishes a dip, and a longer reach', 3], feet: ['Feet', 'Run faster and roll further', 3],
-};
-export const fresh = () => ({ pluck: 0, level: 1, owed: 0, picks: { heart: 0, claw: 0, tail: 0, feet: 0 }, petals: 0, buttons: 0, cider: 0, parts: { star: 0, pearl: 0, glass: 0, iron: 0 }, gear: new Set(), opened: new Set(), broken: new Set(), beaten: new Set(), bridge: false, free: false });
+/** He gets stronger only by what he finds, makes or buys, and by heart petals */
+const SWORDS = ['wooden', 'thorn', 'ember', 'sunthorn'];
+export const fresh = () => ({ petals: 0, buttons: 0, cider: 0, parts: { star: 0, pearl: 0, glass: 0, iron: 0 }, gear: new Set(), opened: new Set(), broken: new Set(), beaten: new Set(), bridge: false, free: false });
 export const store = (me) => ({ ...me, gear: [...me.gear], opened: [...me.opened], broken: [...me.broken], beaten: [...me.beaten] });
-export const restore = (o) => { const me = fresh(); for (const k of Object.keys(me)) if (o?.[k] !== undefined) me[k] = me[k] instanceof Set ? new Set(o[k]) : typeof me[k] === 'object' ? { ...me[k], ...o[k] } : o[k]; return me; };
-/** Gives how many levels he went up */
-export function earn(me, n) { me.pluck += n; let up = 0; while (me.level < TOP && me.pluck >= need(me.level)) { me.pluck -= need(me.level); me.level++; me.owed++; up++; } return up; }
-export const left = (me) => Object.keys(PICKS).filter((k) => me.picks[k] < PICKS[k][2]);
-export function pick(me, k) { if (!me.owed || me.picks[k] >= PICKS[k][2]) return false; me.picks[k]++; me.owed--; return true; }
-export const hearts = (me) => Math.min(10, 4 + me.picks.heart + Math.floor(me.petals / 4));
+export const restore = (o) => { const me = fresh(); for (const k of Object.keys(me)) if (o?.[k] !== undefined) me[k] = me[k] instanceof Set ? new Set(o[k]) : typeof me[k] === 'object' ? { ...me[k], ...o[k] } : o[k]; for (const c of CHESTS) if (me.opened.has(c.id) && GEAR[c.gives[0]]) { const k = c.gives[0]; me.gear.add(k); if (GEAR[`${k}2`] && CHESTS.filter((q) => q.gives[0] === k && me.opened.has(q.id)).length > 1) me.gear.add(`${k}2`); } /* chests can change what they hold, so nobody misses out */ return me; };
+export const hearts = (me) => Math.min(10, 4 + Math.floor(me.petals / 4));
 export const blade = (me) => (me.gear.has('ember') ? 'ember' : me.gear.has('thorn') ? 'thorn' : 'wooden');
-export const worth = (kind, most, champ) => (champ ? 30 + Math.round(most / 4) : 1 + Math.round(most / 3)), coins = (me, most, champ) => Math.round((champ ? 20 : 1 + Math.floor(most / 7)) * (me.gear.has('lucky') ? 1.5 : 1));
+export const coins = (me, most, champ) => Math.round((champ ? 20 : 1 + Math.floor(most / 7)) * (me.gear.has('lucky') ? 1.5 : 1));
 /** Puts what he's earned to work. feel is how he fights and move is how he walks; base is how they were */
 export function apply(me, g, feel, move, base) {
-  g.full = hearts(me) * 2; g.hp = Math.min(g.hp, g.full); g.sword = blade(me); Object.assign(g.perks, { claw: me.picks.claw, tail: me.picks.tail, scarf: me.gear.has('scarf') ? 0.6 : 0, sleeve: me.gear.has('sleeve') ? 1 : 0, feast: me.gear.has('feast') ? 1 : 0 });
-  feel.tail = base.feel.tail + me.picks.tail * 0.2; feel.hold = base.feel.hold * (me.gear.has('top') ? 0.5 : 1); const k = 1 + me.picks.feet * 0.05; move.run = base.move.run * k; move.rollLength = base.move.rollLength * (1 + me.picks.feet * 0.07);
+  const has = (k) => me.gear.has(k), brush = has('brush2') ? 2 : has('brush') ? 1 : 0; g.full = hearts(me) * 2; g.hp = Math.min(g.hp, g.full); g.sword = blade(me); Object.assign(g.perks, { claw: has('whet2') ? 2 : has('whet') ? 1 : 0, tail: brush, scarf: has('scarf') ? 0.6 : 0, sleeve: has('sleeve') ? 1 : 0, feast: has('feast') ? 1 : 0, padded: has('tunic') ? 1 : 0 });
+  feel.tail = base.feel.tail + brush * 0.25; feel.hold = base.feel.hold * (has('top') ? 0.5 : 1); move.run = base.move.run * (has('springs') ? 1.1 : 1); move.rollLength = base.move.rollLength * (has('springs') ? 1.2 : 1);
 }
 
 /** What a chest gives. The caller says it out loud */
-export function open(me, chest) { me.opened.add(chest.id); const [k, n = 1] = chest.gives; if (k === 'petal') { me.petals++; return ['Heart petal', me.petals % 4 ? `${me.petals % 4} of 4. Four make a new heart` : 'That’s four. You’ve got a new heart!']; } if (k === 'buttons') { me.buttons += n; return [`${n} buttons`, 'Somebody’s coat is very draughty']; } if (k === 'tonic') return ['Pluck tonic', 'Fizzy, brown, and full of courage']; if (PARTS[k]) { me.parts[k]++; const [name, all] = PARTS[k], who = { star: 'Tansy, in the Old Town', pearl: 'Professor Nettle, on the Far Sandbar', glass: 'Semolina, in Sandwich', iron: 'Clinker, in Little Scorching' }[k]; return [name, me.parts[k] < all ? `${me.parts[k]} of ${all}` : `That’s all ${all}. Take them to ${who}`]; } me.gear.add(k); return GEAR[k]; }
+export function open(me, chest) { me.opened.add(chest.id); const [k, n = 1] = chest.gives; if (k === 'petal') { me.petals++; return ['Heart petal', me.petals % 4 ? `${me.petals % 4} of 4. Four make a new heart` : 'That’s four. You’ve got a new heart!']; } if (k === 'buttons') { me.buttons += n; return [`${n} buttons`, 'Somebody’s coat is very draughty']; } if (PARTS[k]) { me.parts[k]++; const [name, all] = PARTS[k], who = { star: 'Tansy, in the Old Town', pearl: 'Professor Nettle, on the Far Sandbar', glass: 'Semolina, in Sandwich', iron: 'Clinker, in Little Scorching' }[k]; return [name, me.parts[k] < all ? `${me.parts[k]} of ${all}` : `That’s all ${all}. Take them to ${who}`]; } const got = me.gear.has(k) && GEAR[`${k}2`] ? `${k}2` : k; me.gear.add(got); return GEAR[got]; }
 
 /** What people make or sell: [who, what he gets, buttons, part] */
 export const DEALS = { tansy: ['thorn', 40, 'star'], nettle: ['goggles', 0, 'pearl'], semolina: ['boots', 60, 'glass'], clinker: ['ember', 100, 'iron'] };
-export const SHOP = [['Cider, heals 3 hearts', 15, 'cider'], ['Clothes peg, for your nose', 35, 'peg'], ['Bell charm, rings near hidden chests', 70, 'bell']];
+export const SHOP = [['Cider, heals 3 hearts', 15, 'cider'], ['Clothes peg, for your nose', 35, 'peg'], ['Bell charm, rings near hidden chests', 70, 'bell'], ['Padded tunic, hits hurt less', 160, 'tunic']];
 export const canTrade = (me, who) => { const [gets, cost, part] = DEALS[who]; return !me.gear.has(gets) && me.parts[part] >= PARTS[part][1] && me.buttons >= cost; };
 export function trade(me, who) { if (!canTrade(me, who)) return false; const [gets, cost, part] = DEALS[who]; me.buttons -= cost; me.parts[part] -= PARTS[part][1]; me.gear.add(gets); return true; }
 

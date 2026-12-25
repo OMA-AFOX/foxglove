@@ -87,17 +87,4 @@ function skin(best, parts, cell, bounds, { ao = 0.22 } = {}) {
   }
   return { pos, nor, col, kind, shade, idx };
 }
-/** Packs named pieces into one small file */
-export function pack(pieces) {
-  const head = {}, chunks = []; let at = 0; const add = (a) => { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), pad = Buffer.alloc((4 - (b.length % 4)) % 4), start = at; chunks.push(b, pad); at += b.length + pad.length; return start; };
-  for (const [name, m] of Object.entries(pieces)) {
-    const N = m.pos.length / 3, lo = [0, 1, 2].map(() => 1e9), hi = lo.map((v) => -v); m.pos.forEach((v, i) => { lo[i % 3] = min(lo[i % 3], v); hi[i % 3] = max(hi[i % 3], v); }); const span = max(...hi.map((v, i) => v - lo[i]));
-    const p = new Uint16Array(N * 3), q = new Int8Array(N * 3), c = new Uint8Array(N * 4), k = Uint8Array.from(m.kind); m.pos.forEach((v, i) => { p[i] = Math.round(((v - lo[i % 3]) / span) * 65535); q[i] = Math.round(m.nor[i] * 127); }); for (let i = 0; i < N; i++) { for (let j = 0; j < 3; j++) c[i * 4 + j] = Math.round(sqrt(clamp(m.col[i * 3 + j])) * 255); c[i * 4 + 3] = Math.round(clamp(m.shade[i]) * 255); }
-    // Differences between neighbours squeeze far better than the numbers themselves
-    const delta = new Int32Array(m.idx.length); let last = 0; m.idx.forEach((v, i) => { delta[i] = v - last; last = v; }); const split = (a) => { const b = new Uint8Array(a.buffer), o = new Uint8Array(b.length), w = a.BYTES_PER_ELEMENT, n = b.length / w; for (let i = 0; i < n; i++) for (let j = 0; j < w; j++) o[j * n + i] = b[i * w + j]; return o; };
-    const dp = new Uint16Array(p.length); for (let i = 0; i < p.length; i++) dp[i] = p[i] - (i > 2 ? p[i - 3] : 0);
-    head[name] = { n: N, m: m.idx.length, lo, span, at: [add(split(dp)), add(q), add(c), add(k), add(split(delta))] };
-  }
-  const h = Buffer.from(JSON.stringify(head)), size = Buffer.alloc(4); size.writeUInt32LE(h.length + ((4 - (h.length % 4)) % 4)); return Buffer.concat([size, h, Buffer.alloc((4 - (h.length % 4)) % 4, 32), ...chunks]);
-}
 export { abs, clamp, cos, exp, hypot, max, min, sin, sqrt };

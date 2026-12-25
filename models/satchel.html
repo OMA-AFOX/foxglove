@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Bits</title><meta name=robots content=noindex><style>html,body{margin:0;background:none}canvas{display:block}</style><canvas id=c width=1640 height=1200></canvas><script type=module>
+// Takes the picture for ui/satchel.webp, the same way as bits.html.
+import { OrthographicCamera, Scene, WebGLRenderer } from '../vendor/three.js'; import { load, solid } from '../view/stuff.js'; import { skyLight, sunLight } from '../view/light.js';
+const { satchel } = await load('satchel'), names = Object.keys(satchel), r = new WebGLRenderer({ canvas: document.getElementById('c'), alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(1640, 1200, false); r.setClearColor(0, 0); r.shadowMap.enabled = true;
+const scene = new Scene(); scene.environment = skyLight(r, { floor: '#B98A5A' }); scene.environmentIntensity = 0.95; sunLight(scene, { reach: 4.4, power: 3.1, from: [-0.6, 0.9, 1.1], soft: 3 }); names.forEach((n, i) => { const m = solid(satchel[n]); m.position.set(0, 0, 0);  scene.add(m); });
+const cam = new OrthographicCamera(-3.553, 3.553, 2.7, -2.5, 0.1, 60); cam.position.set(0, 0, 20); r.render(scene, cam); window.names = names; window.ok = true;
+</script>

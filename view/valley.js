@@ -2,7 +2,8 @@
 import { Color, InstancedMesh, Object3D, Scene, SphereGeometry, Vector3 } from '../vendor/three.js';
 import { readLand } from '../sim/land.js';
 import { dice } from './kit.js';
-import { FEET, HOLE, STUFF, load, made } from './stuff.js';
+import { FEET, HOLE, STUFF, load, made, pixels } from './stuff.js';
+import { keep, unzip } from './keep.js';
 import { skyLight, sunLight } from './light.js';
 import { loadLand, time } from './world.js';
 import { makeStage } from './stage.js';
@@ -10,7 +11,8 @@ import { makeGround } from './ground.js';
 import { makeFox } from './fox.js';
 import { mover } from './move.js';
 
-export const fetchLand = async () => { const r = await fetch(new URL('../world/land.gz', import.meta.url)); return readLand(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
+export const warm = loadLand;
+export const fetchLand = async () => { const [b, tint] = await Promise.all([keep('world/land.gz').then(unzip), pixels('world/tint.webp')]); return readLand(b, tint.data); };
 export const pick = (all, set) => Object.fromEntries(Object.entries(all).filter(([n]) => n.startsWith(`${set}.`)).map(([n, g]) => [n.slice(set.length + 1), g]));
 
 export async function makeValley(canvas, land, { small = false } = {}) {

@@ -1,0 +1,20 @@
+// Written by files.mjs. Don't change it by hand.
+export const FILES = {
+  'models/baked/fight.mesh': ['70f83ff6480b', 245136],
+  'models/baked/foes.mesh': ['f7c3bde66e96', 360049],
+  'models/baked/folk.mesh': ['7942bb2d5145', 736892],
+  'models/baked/fox.mesh': ['4914619f0d48', 317858],
+  'models/baked/king.mesh': ['537a21eedbb7', 395410],
+  'models/baked/lands.mesh': ['23f4599b5af2', 792544],
+  'models/baked/loot.mesh': ['9b32ad9c9b54', 135912],
+  'models/baked/play.mesh': ['64c4fea60769', 604258],
+  'models/baked/props.mesh': ['4887190df877', 953812],
+  'models/baked/souldier.mesh': ['7c29f7b67d1e', 425088],
+  'models/baked/title.mesh': ['1b55675820d4', 769029],
+  'models/baked/town.mesh': ['d93a2326236d', 1079612],
+  'models/baked/wild.mesh': ['305899317f2a', 290956],
+  'view/land.webp': ['39929825c2de', 820504],
+  'view/stuff.webp': ['0ce0cc3c3d28', 1212252],
+  'world/land.gz': ['481e570ec624', 825056],
+  'world/tint.webp': ['88c3b6d4d854', 137936],
+};
