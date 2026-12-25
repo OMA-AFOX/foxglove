@@ -119,3 +119,9 @@ When something in SPEC.md changes, add a line here: the date, what changed and w
 ## Known problems
 
 None yet.
+
+## Speed
+
+- Lamps are worked out in `LAMPLIGHT` (view/stuff.js), not as three.js lights, so they cost next to nothing when they're out.
+- The ground looks up each pattern only where it shows. Grass is in 54 squares and `ground.look()` draws only the ones on screen.
+- `view/stage.js` starts at 1.3 million pixels and drops to 0.8 million if frames run late. Before raising it, time paced frames on a real laptop: the aim is well under 16 ms.
