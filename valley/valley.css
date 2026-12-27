@@ -27,3 +27,4 @@ section { position: fixed; inset: 0; z-index: 3; display: grid; place-content: c
 #saves h3 { margin: 8px 0 0; font-size: 16px; } #saves p:empty { display: none; } #said { font-weight: 700; color: #7a2f86; } #now, #saves .shut { background: #3b2430; color: #fff6e3; } #now:hover, #saves .shut:hover { background: #57364a; } #last { display: grid; gap: 7px; } #last[hidden] { display: none; }
 /* Controls */
 #moves > div { width: min(560px, calc(100vw - 32px)); } #moves .shut { background: #3b2430; color: #fff6e3; } #moves .shut:hover { background: #57364a; } #buttons, #keep { background: #ffe08a; }
+[data-panel] #keys { opacity: 0 !important; }

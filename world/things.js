@@ -1,5 +1,5 @@
 // Everything that stands in the valley. furnish(land) gives a list of { k, x, y, z, turn, size, lean }, the same every time.
-import { CHESTS } from './hoard.js';
+import { CHESTS, PENS } from './hoard.js';
 import { PEOPLE, POSTS, SIGNS } from './people.js';
 import { CLEAR, DECKS, DEEP, STONES, WIDE, area } from './plan.js';
 
@@ -88,7 +88,8 @@ const SPOTS = [...POSTS.flatMap(([, x, z]) => [[x, z - 1.4], [x, z]]), ...SIGNS,
 /** Would it stand between the camera and something he needs to find? The camera looks down from the south, so a tall thing hides what's behind it to the north. Arthur couldn't see a post box behind a tree */
 const hiding = (k, x, z, size) => { const t = TALL[k]; if (!t) return false; const high = t[0] * size, wide = t[1] * size + 0.75; return SPOTS.some(([a, b]) => Math.abs(x - a) < wide && z > b - 0.6 && z - b < high / 1.28 + t[1] * size * 0.5); };
 
-export function furnish(land) {
+/** bare leaves out everything that depends on where the chests are, for finding places for them */
+export function furnish(land, bare = false) {
   let seed = 4211; const roll = () => (seed = (seed * 16807) % 2147483647) / 2147483647, all = [], cells = new Map(), key = (x, z) => Math.floor(x / 4) * 1000 + Math.floor(z / 4), room = (k, s = 1) => { const c = KINDS[k][1] ?? {}; return (c.r ?? (c.box ? Math.hypot(...c.box) * 0.85 : c.posts ? 0.4 : 0.25)) * s; };
   const add = (k, x, z, turn = 0, size = 1, y = land.height(x, z), more = {}) => { const t = { k, x, y, z, turn, size, ...more }; all.push(t); const c = key(x, z); if (!cells.has(c)) cells.set(c, []); cells.get(c).push([x, z, room(k, size)]); return t; };
   const free = (x, z, r) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [a, b, q] of cells.get(key(x + i * 4, z + j * 4)) ?? []) if (Math.hypot(a - x, b - z) < q + r) return false; return true; };
@@ -98,13 +99,18 @@ export function furnish(land) {
   for (const [k0, x, z, turn, size] of PLACED) { const k = k0 === 'tree' && area('blossom', x, z) > 0.5 ? 'blossom' : k0; const low = k === 'overwater' ? 0 : k === 'sloop' ? -0.1 : k === 'boat' || k === 'stilts' ? Math.max(0, land.level(x, z), land.height(x, z)) - (land.level(x, z) > land.height(x, z) + 0.3 ? 0.1 : -0.3) : undefined; add(k, x, z, turn, size, low ?? land.height(x, z) - (['temple', 'windworks', 'inn', 'school', 'barn', 'post', 'crooked', 'house', 'shop', 'smithy', 'bathhouse', 'greatHive', 'gate', 'adobe', 'adobeTall', 'cinderhut', 'forge', 'hourglass', 'sphinx', 'arch', 'bones'].includes(k) ? 0.12 : 0.02)); }
   const wild = all.length; for (const [k0, n, mx, mz, across, down, lo, hi, on] of WILD) { let made = 0; for (let i = 0; i < n * 40 && made < n; i++) { const x = mx + (roll() - 0.5) * across, z = mz + (roll() - 0.5) * down, size = lo + roll() * (hi - lo), k = native(k0, x, z, (i * 0.618) % 1); if (!k) continue; const solid = KINDS[k][1]?.r ?? 0.2, wet = land.level(x, z) - land.height(x, z); if (x < 2 || z < 2 || x > WIDE - 2 || z > DEEP - 2) continue; if (on === 'wade') { if (wet < 0.12 || wet > 0.33 || !free(x, z, 1.1) || DECKS.some((d) => { const u = Math.abs((x - d.x) * Math.cos(d.turn) + (z - d.z) * Math.sin(d.turn)), v = Math.abs((z - d.z) * Math.cos(d.turn) - (x - d.x) * Math.sin(d.turn)); return u < d.long / 2 + 0.7 && v < d.half + 0.7; })) continue; add(k, x, z, roll() * 6.28, size); made++; continue; }
       if (on === 'water') { if (wet < 0.3 || !free(x, z, 0.4)) continue; add(k, x, z, roll() * 6.28, size, land.level(x, z) + 0.01); made++; continue; } if (wet > -0.1) continue; const ok = (a, b) => { const e = land.made(a, b, 1), s = land.made(a, b, 0), w = land.made(a, b, 2); return on === 'sand' ? e > 0.4 && s < 0.2 : on === 'snow' ? w > 0.6 : on === 'any' ? s < 0.2 : area('snow', a, b) > 0.5 ? s < 0.2 : e < 0.25 && s < 0.1 && w < 0.4; }, r = Math.max(0.5, solid * size + 0.45), h = land.height(x, z); if (![[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([a, b]) => ok(x + a, z + b) && Math.abs(land.height(x + a, z + b) - h) < 0.55)) continue; if (!free(x, z, solid * size + (solid > 0.25 ? 0.75 : 0.2))) continue; add(k, x, z, roll() * 6.28, size); made++; } }
+  for (let i = wild; i < all.length; i++) all[i].wild = true;
   // Plants that would hide something are taken away at the end, so that everything else stays where it was
-  for (let i = all.length - 1; i >= wild; i--) if (hiding(all[i].k, all[i].x, all[i].z, all[i].size)) all.splice(i, 1);
+  if (!bare) for (let i = all.length - 1; i >= wild; i--) if (hiding(all[i].k, all[i].x, all[i].z, all[i].size)) all.splice(i, 1);
+  // Walled gardens with no gate. Nothing grows in the way
+  if (!bare) for (const [x, z] of PENS) { for (let i = all.length - 1; i >= wild; i--) if (Math.hypot(all[i].x - x, all[i].z - z) < 3.4) all.splice(i, 1); for (const s of [-1, 1]) for (const u of [-1.02, 1.02]) { add('wall', x + u, z + s * 2.05, 0); add('wall', x + s * 2.05, z + u, Q); } }
   // Apples on every other tree, and sails on the mills
   all.filter((t) => t.k === 'tree').forEach((t, i) => { if (i % 2 === 0 || (t.x > 160 && t.x < 194)) all.push({ ...t, k: 'apples' }); });
   return all;
 }
+/** Low enough to leap in the springy boots */
+const LOW = new Set(['fence', 'wall', 'log', 'bale', 'crate', 'barrel', 'bench', 'cabbage', 'pumpkin', 'grave1', 'grave2', 'fishes', 'stump', 'rockA', 'rockB', 'bramble', 'jars', 'coralA', 'coralB', 'clam', 'chair', 'nets']);
 /** What's in the way, for the fox: [x, z, radius] or [x, z, half width, half depth, turn] */
 export function solids(all) {
-  const o = []; for (const t of all) { const c = KINDS[t.k][1]; if (!c) continue; const s = t.size ?? 1, C = Math.cos(t.turn), S = Math.sin(t.turn), spot = (x, z) => [t.x + (x * C + z * S) * s, t.z + (-x * S + z * C) * s]; if (c.r) o.push([t.x, t.z, c.r * s]); if (c.box) o.push([t.x, t.z, c.box[0] * s, c.box[1] * s, -t.turn]); for (const [x, z, a, b] of c.more ?? []) o.push([...spot(x, z), a * s, b * s, -t.turn]); for (const [x, z, r] of c.posts ?? []) o.push([...spot(x, z), r * s]); } return o;
+  const o = []; for (const t of all) { const c = KINDS[t.k][1]; if (!c) continue; const had = o.length, s = t.size ?? 1, C = Math.cos(t.turn), S = Math.sin(t.turn), spot = (x, z) => [t.x + (x * C + z * S) * s, t.z + (-x * S + z * C) * s]; if (c.r) o.push([t.x, t.z, c.r * s]); if (c.box) o.push([t.x, t.z, c.box[0] * s, c.box[1] * s, -t.turn]); for (const [x, z, a, b] of c.more ?? []) o.push([...spot(x, z), a * s, b * s, -t.turn]); for (const [x, z, r] of c.posts ?? []) o.push([...spot(x, z), r * s]); if (LOW.has(t.k)) for (let i = had; i < o.length; i++) o[i].low = true; } return o;
 }

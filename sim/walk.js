@@ -11,11 +11,13 @@ export const body = (at) => ({ x: at.x, y: at.y ?? 0, z: at.z, vx: 0, vy: 0, vz:
 export function walk(s, push, roll, feel, place) {
   const dt = SLICE; s.time += dt; let size = Math.hypot(push.x, push.z); const m = size > 1 ? 1 / size : 1, px = push.x * m, pz = push.z * m; size = Math.min(1, size);
   if (roll) s.asked = EARLY + dt; s.asked = Math.max(0, s.asked - dt); s.gap = Math.max(0, s.gap - dt);
-  if (s.asked > 0 && !s.rolling && !s.gap && !s.up) { s.asked = 0; s.rolling = 1e-9; s.way = size > 0.15 ? Math.atan2(pz, px) : s.face; s.face = s.way; s.news.push(['roll', s.x, s.y, s.z]); }
+  if (s.asked > 0 && !s.rolling && !s.gap && !s.up) { s.asked = 0; s.rolling = 1e-9; s.leap = feel.springs ? [s.x, s.z, s.y] : null; s.over = 0; s.way = size > 0.15 ? Math.atan2(pz, px) : s.face; s.face = s.way; s.news.push(['roll', s.x, s.y, s.z]); }
   if (s.rolling) {
     // Quick off the mark, easing out into a run
     const t = Math.min(1, s.rolling / feel.rollTime), v = (feel.rollLength / feel.rollTime) * (1.3 - 0.6 * t); s.vx = Math.cos(s.way) * v; s.vz = Math.sin(s.way) * v; s.rolling += dt;
-    if (s.rolling >= feel.rollTime) { s.rolling = 0; s.gap = feel.rollGap; s.vx = Math.cos(s.way) * feel.run * size; s.vz = Math.sin(s.way) * feel.run * size; s.news.push(['rolled', s.x, s.y, s.z]); }
+    if (s.rolling >= feel.rollTime && s.leap && place.stand && !place.stand(s.x, s.z, s.leap[2])) { // coming down on something: a bit further if that helps, or back where he started
+      if (s.over < 1.7) { s.over += v * dt; s.rolling = feel.rollTime; } else { if (place.wet(s.x, s.z, s.leap[2]) > 0.3) s.news.push(['splash', s.x, s.y, s.z]); [s.x, s.z, s.y] = s.leap; s.rolling = 0; s.leap = null; s.up = false; s.vx = s.vz = s.vy = 0; s.gap = 0.25; return; } }
+    else if (s.rolling >= feel.rollTime) { s.rolling = 0; s.leap = null; s.gap = feel.rollGap; s.vx = Math.cos(s.way) * feel.run * size; s.vz = Math.sin(s.way) * feel.run * size; s.news.push(['rolled', s.x, s.y, s.z]); }
   } else {
     const wx = px * feel.run, wz = pz * feel.run, dx = wx - s.vx, dz = wz - s.vz, d = Math.hypot(dx, dz), rate = (feel.run / Math.max(dt, size > 0.05 ? feel.start : feel.stop)) * dt, before = Math.hypot(s.vx, s.vz);
     if (d <= rate) { s.vx = wx; s.vz = wz; } else { s.vx += (dx / d) * rate; s.vz += (dz / d) * rate; }
@@ -24,6 +26,8 @@ export function walk(s, push, roll, feel, place) {
   const ox = s.x, oz = s.z; s.x += s.vx * dt; s.z += s.vz * dt; place.bump(s);
   // What he really managed to cover, so his legs don't run on the spot against a wall
   const went = Math.hypot(s.x - ox, s.z - oz); s.pace = went / dt; if (!s.rolling && !s.up) { const steps = Math.floor(s.ran / 0.95); s.ran += went; if (Math.floor(s.ran / 0.95) > steps) s.news.push(['step', s.x, s.y, s.z]); }
+  // In the springy boots a roll is a leap: he keeps his height over dips, streams and holes until it's done
+  if (s.rolling && s.leap) { s.y = Math.max(s.leap[2], place.floor(s.x, s.z, s.leap[2])); s.up = false; s.vy = 0; return; }
   const g = place.floor(s.x, s.z, s.y); if (s.y > g + 0.3 || s.up) { s.up = true; s.vy -= 26 * dt; s.y += s.vy * dt; if (s.y <= g) { s.news.push(['land', s.x, g, s.z, -s.vy]); s.y = g; s.vy = 0; s.up = false; } } else { s.y = g; s.vy = 0; }
 }
 /** Pushes something out of a round post */

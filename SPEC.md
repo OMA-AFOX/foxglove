@@ -196,7 +196,7 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 | Bigger acorn bag | 80 | 20 to 40 |
 | Second jar | 150 | From Corvin's night market |
 | Third jar | Quest | Bramwell's bees, quest 7 |
-| Springy boots | 200 | Runs 20% faster, rolls 50% further, bounces as he goes, and you can see the springs |
+| Springy boots | Found, on the coast | A roll becomes a leap, half as far again: over walls, fences, streams and small ledges. Runs 20% faster. You can see the springs |
 | Bell charm | 120 | Rings near a hidden teaspoon or petal |
 
 **Money is buttons:** brown is 1, blue is 5, gold is 20. You can carry 500. A careful player should find about 900 over the game, against 550 to buy everything that lasts, so nobody has to collect for the sake of it.

@@ -34,6 +34,9 @@ export function makeFox(p, out = 0) {
 /** A brass spring under each boot, for the springy boots */
 export function coils(f) { const ring = new TorusGeometry(0.088, 0.02, 7, 16).rotateX(Math.PI / 2 + 0.16), brass = new MeshStandardMaterial({ color: '#F2B632', metalness: 0.75, roughness: 0.3, emissive: '#5a3a00' }); return f.legs.map(({ knee }) => { const g = new Group(); for (let i = 0; i < 4; i++) { const m = new Mesh(ring, brass); m.position.y = -0.02 - i * 0.048; m.castShadow = true; g.add(m); } g.position.set(0.035, -0.335, 0); knee.add(g); return g; }); }
 
+/** The padded tunic: fat quilted rolls, like a sensible winter coat */
+export function padding(f) { const g = new Group(), cloth = new MeshStandardMaterial({ color: '#E2A52C', roughness: 0.85 }), seam = new MeshStandardMaterial({ color: '#8E5A16', roughness: 0.9 }); [[0.03, 0.185, 0.066], [0.125, 0.18, 0.068], [0.22, 0.172, 0.066], [0.305, 0.15, 0.058]].forEach(([y, r, w], i) => { const m = new Mesh(new TorusGeometry(r, w, 10, 26).rotateX(Math.PI / 2), cloth); m.position.y = y; m.castShadow = true; g.add(m); if (i) { const s = new Mesh(new TorusGeometry(r + w * 0.62, 0.012, 5, 26).rotateX(Math.PI / 2), seam); s.position.y = y - 0.047; g.add(s); } }); g.scale.set(1, 1, 1.12); f.chest.add(g); return g; }
+
 const set = (j, x, y, z) => j.rotation.set(x, y, z);
 /** Puts him in a pose. t is in seconds, for the parts that never keep still */
 export function pose(f, name, t) {
