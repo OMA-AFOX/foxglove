@@ -137,6 +137,7 @@ When something in SPEC.md changes, add a line here: the date, what changed and w
 - **27 December 2026.** From Arthur: dungeons open the next country, and give the item that does it. What stops you goes on the map with a hint the first time, and nothing points it out afterwards. SPEC.md section 7a has the new order. The winch handle is gone, and the drawbridge has a bell. Old games keep everything except a lowered drawbridge.
 - **27 December 2026.** Acorns never run out. The Wasp Baroness went from 72 health to 120.
 - **27 December 2026.** 12 hearts at most, not 10, because there are five dungeons now and each gives one. One of the 12 petals moved from River Bend into the Hive's nursery, where the plan had it.
+- **27 December 2026.** From Arthur's playthrough: a tree hid a post box, so plants that would stand in front of a post box, sign, chest or person are taken away (`hiding` in `world/things.js`). The springy boots couldn't be noticed, so they do more and show. The menu has a Controls page (`ui/controls.js`, shared with the Hive). There's music (`sound/score.py` makes it, and needs the tailwind repo beside this one). The nursery's cradles show notes, and the music stops in there. Nobody who can hear has checked the tunes yet except Arthur.
 
 ## Known problems
 

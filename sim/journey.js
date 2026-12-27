@@ -27,7 +27,7 @@ export function peril(me, x, z) { if (me.free || haven(x, z, 1.5)) return null; 
 export const GEAR = {
   sling: ['Acorn sling', 'Hits things a long way off. It takes whatever’s on your tail with it'],
   sling2: ['Sir Reginald’s garter', 'Wonderfully stretchy. With a sling, your acorns would hit twice as hard'], smoker: ['Bee smoker', 'Bramwell’s own. It’ll soften wax'], thorn: ['Thorn', 'A proper sword. Cuts through thorns'], peg: ['Clothes peg', 'For your nose. The hollow stops hurting'], goggles: ['Sand goggles', 'You can see in the desert'], boots: ['Kiln boots', 'You can walk on hot ground'], ember: ['Emberthorn', 'Breaks cracked rocks'],
-  springs: ['Springy boots', 'You run faster and roll further'], tunic: ['Padded tunic', 'Every hit hurts half a heart less'], whet: ['Whetstone', 'Every swing does 1 more damage'], whet2: ['Finer whetstone', 'Every swing does 2 more damage'], brush: ['Tail brush', '2 more swishes a dip, and a longer reach'], brush2: ['Better tail brush', '4 more swishes a dip, and a longer reach still'],
+  springs: ['Springy boots', 'You run a fifth faster, and roll half as far again'], tunic: ['Padded tunic', 'Every hit hurts half a heart less'], whet: ['Whetstone', 'Every swing does 1 more damage'], whet2: ['Finer whetstone', 'Every swing does 2 more damage'], brush: ['Tail brush', '2 more swishes a dip, and a longer reach'], brush2: ['Better tail brush', '4 more swishes a dip, and a longer reach still'],
   bell: ['Bell charm', 'Rings near a hidden chest, and puts chests on your map'], scarf: ['Long scarf', 'After a knock, you’re safe for longer'], top: ['Spinning top', 'Your spin charges in half the time'], sleeve: ['Thorny sleeve', 'Anything that hits you gets hurt back'], lucky: ['Lucky button', 'Half as many buttons again from every monster'], feast: ['Second breakfast', 'Hearts heal you twice as much'], feather: ['A crow’s feather', 'From the top of everything. That’s as far as the road goes, for now'],
 };
 export const PARTS = { star: ['Star iron', 3], pearl: ['Pearl', 3], glass: ['Sun glass', 3], iron: ['Ember iron', 3] };
@@ -47,7 +47,7 @@ export const coins = (me, most, champ) => Math.round((champ ? 20 : 1 + Math.floo
 /** Puts what he's earned to work. feel is how he fights and move is how he walks; base is how they were */
 export function apply(me, g, feel, move, base) {
   const has = (k) => me.gear.has(k), brush = has('brush2') ? 2 : has('brush') ? 1 : 0; g.full = hearts(me) * 2; g.hp = Math.min(g.hp, g.full); g.sword = blade(me); g.sling = has('sling'); Object.assign(g.perks, { strap: has('sling2') ? 1 : 0, claw: has('whet2') ? 2 : has('whet') ? 1 : 0, tail: brush, scarf: has('scarf') ? 0.6 : 0, sleeve: has('sleeve') ? 1 : 0, feast: has('feast') ? 1 : 0, padded: has('tunic') ? 1 : 0 });
-  feel.tail = base.feel.tail + brush * 0.25; feel.hold = base.feel.hold * (has('top') ? 0.5 : 1); move.run = base.move.run * (has('springs') ? 1.1 : 1); move.rollLength = base.move.rollLength * (has('springs') ? 1.2 : 1);
+  feel.tail = base.feel.tail + brush * 0.25; feel.hold = base.feel.hold * (has('top') ? 0.5 : 1); move.run = base.move.run * (has('springs') ? 1.2 : 1); move.rollLength = base.move.rollLength * (has('springs') ? 1.5 : 1); move.springs = has('springs');
 }
 
 /** What a chest gives. The caller says it out loud */

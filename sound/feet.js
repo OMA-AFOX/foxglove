@@ -11,7 +11,7 @@ const TUNE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 28];
 export function play([what, , , , much], where) {
   if (!ctx || muted || ctx.state !== 'running') return; const t = ctx.currentTime + 0.002, r = 0.88 + Math.random() * 0.24;
   if (what === 'step') { if (where === 'wood') { tone(t, 0.07, 0.22, 210 * r, 120); rush(t, 0.04, 0.09, 1500 * r, 700); } else if (where === 'stone') { rush(t, 0.05, 0.16, 2300 * r, 1100, 1.2); tone(t, 0.05, 0.1, 160 * r, 90); } else { rush(t, 0.085, 0.13, 1250 * r, 520); tone(t, 0.05, 0.08, 105 * r, 70); } }
-  else if (what === 'roll') { rush(t, 0.26, 0.3, 480, 1700 * r, 0.7); tone(t, 0.12, 0.12, 130, 75); } else if (what === 'rolled') rush(t, 0.08, 0.14, 800 * r, 380); else if (what === 'turn') rush(t, 0.13, 0.17, 1500, 600);
+  else if (what === 'roll') { rush(t, 0.26, 0.3, 480, 1700 * r, 0.7); tone(t, 0.12, 0.12, 130, 75); } else if (what === 'boing') { tone(t, 0.3, 0.16, 190 * r, 560 * r, 'triangle'); tone(t + 0.05, 0.2, 0.05, 420 * r, 900 * r); } else if (what === 'rolled') rush(t, 0.08, 0.14, 800 * r, 380); else if (what === 'turn') rush(t, 0.13, 0.17, 1500, 600);
   else if (what === 'land') { tone(t, 0.14, 0.35, 120, 52); rush(t, 0.12, 0.2, 900, 260); } else if (what === 'baa') { for (let i = 0; i < 5; i++) tone(t + i * 0.055, 0.06, 0.07, (390 + much * 35) * (i % 2 ? 0.93 : 1), (375 + much * 35) * (i % 2 ? 0.93 : 1), 'sawtooth'); }
   else if (what === 'sun') { const f = 392 * 2 ** (TUNE[much] / 12); tone(t, 0.42, 0.16, f); tone(t, 0.25, 0.05, f * 2.01); } else if (what === 'done') [0, 4, 7, 12].forEach((n, i) => { const f = 784 * 2 ** (n / 12); tone(t + 0.09 * i + 0.1, 0.5, 0.13, f); });
 }

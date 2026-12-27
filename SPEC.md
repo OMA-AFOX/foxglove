@@ -196,7 +196,7 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 | Bigger acorn bag | 80 | 20 to 40 |
 | Second jar | 150 | From Corvin's night market |
 | Third jar | Quest | Bramwell's bees, quest 7 |
-| Springy boots | 200 | Rolls go 25% further |
+| Springy boots | 200 | Runs 20% faster, rolls 50% further, bounces as he goes, and you can see the springs |
 | Bell charm | 120 | Rings near a hidden teaspoon or petal |
 
 **Money is buttons:** brown is 1, blue is 5, gold is 20. You can carry 500. A careful player should find about 900 over the game, against 550 to buy everything that lasts, so nobody has to collect for the sake of it.
@@ -748,7 +748,7 @@ The game picks a setting in the first few seconds and lowers it if it can't keep
 ## 16. Sound
 
 - **Music** comes from the same program as Tailwind's soundtrack (`soundtrack/` in that repo). Instruments only, with no singing.
-- Each tune has a full version and a quiet one, playing in step. Fights bring in drums. Night drops to a few instruments.
+- Each tune has a second file, only drums, that plays in step and fades up in a fight. Night has its own tune. Written in `sound/score.py`, chosen in `sound/music.js`. Also made: Glowcap Hollow, the desert and the Kettle. Still to make: the other dungeons, the Souldier and the King of Spoons.
 
 | Tune | Where | Style |
 | --- | --- | --- |

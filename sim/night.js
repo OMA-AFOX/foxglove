@@ -16,7 +16,7 @@ export const DAWN = 31.2;
 /** What he can pick between hours. Each says what it does, in the demo's own words */
 export const GIFTS = {
   thorn: ['Thorn', 'A proper sword. Every swing hurts half as much again'], ember: ['Emberthorn', 'A hotter sword. Twice what you started with'], petal: ['A new heart', 'One more heart, and all of them filled'], whet: ['Whetstone', 'Every swing does 1 more damage'], whet2: ['Finer whetstone', 'Every swing does 2 more damage'], brush: ['Tail brush', 'Your tail reaches further and holds 2 more swishes'], brush2: ['Better tail brush', 'Further still, and 4 more swishes'],
-  springs: ['Springy boots', 'You run faster and roll further'], tunic: ['Padded tunic', 'Big hits hurt half a heart less'], scarf: ['Long scarf', 'After a knock, you’re safe for longer'], top: ['Spinning top', 'Hold the sword button half as long for a spin'], sleeve: ['Thorny sleeve', 'Anything that hits you gets hurt back'], feast: ['Second breakfast', 'Hearts heal you twice as much'],
+  springs: ['Springy boots', 'You run a fifth faster, and roll half as far again'], tunic: ['Padded tunic', 'Big hits hurt half a heart less'], scarf: ['Long scarf', 'After a knock, you’re safe for longer'], top: ['Spinning top', 'Hold the sword button half as long for a spin'], sleeve: ['Thorny sleeve', 'Anything that hits you gets hurt back'], feast: ['Second breakfast', 'Hearts heal you twice as much'],
 };
 const AFTER = { ember: 'thorn', whet2: 'whet', brush2: 'brush' };
 

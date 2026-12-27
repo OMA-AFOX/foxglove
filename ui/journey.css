@@ -18,3 +18,7 @@
 #over .n.gold { color: #ffd23f; font-size: 21px; } .free:not(.on) { display: none !important; }
 @media (max-width: 760px) { #boss { top: 74px; width: 64vw; } #boss b { font-size: 20px; } #toasts { bottom: 200px; } #place small { font-size: 15px; } #bag .note, #bag .lining { font-size: 2cqw; } #bag .note b { font-size: 2.5cqw; } #bag li:nth-child(n + 3) { display: none; } #bag .label { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .toast, #held .bit, #bag > div { animation: none; } }
+/* What the buttons do, in the menus */
+#moves .how, #card .how { display: grid; grid-template-columns: auto 1fr; justify-content: start; align-items: baseline; gap: 8px 14px; margin: 4px 0 8px; text-align: left; font-size: 16px; line-height: 1.35; } .how dt { justify-self: end; } .how dd { margin: 0; } .how kbd { display: inline-block; min-width: 26px; padding: 1px 8px; border-radius: 7px; background: #3b2430; color: #fff6e3; font: inherit; font-size: 15px; font-weight: 700; text-align: center; white-space: nowrap; }
+/* A note from each cradle in the Hive's nursery */
+#over .n.one, #over .n.two, #over .n.three { font-size: 54px; } #over .n.one { color: #6fd0ff; } #over .n.two { color: #ffd23f; } #over .n.three { color: #ff8fb8; }

@@ -1,7 +1,7 @@
 // The hero: an arctic fox on two legs, with a sword, a scarf-cape and a tail that matters. Faces along +x, boots at y = 0,
 // 1.75 tall plus ears. The pieces are sculpted in models/fox.mjs. Load them first: makeFox((await load('fox')).fox).
 import { joint } from './kit.js';
-import { CanvasTexture, Float32BufferAttribute, MeshStandardMaterial } from '../vendor/three.js';
+import { CanvasTexture, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, TorusGeometry } from '../vendor/three.js';
 import { THIN, bendy, mirror, solid } from './stuff.js';
 
 /** The eyes are painted, so they stay crisp however close you get */
@@ -30,6 +30,9 @@ export function makeFox(p, out = 0) {
   const c = bendy(p.cape, 1, [0, -0.16, -0.32, -0.48], THIN); c.mesh.position.set(-0.15, 0.42, 0); chest.add(c.mesh);
   return { root, hips, chest, head, eyes, ears, arms, legs, tail: t.bones, cape: c.bones, sword, tall: 0.7 };
 }
+
+/** A brass spring under each boot, for the springy boots */
+export function coils(f) { const ring = new TorusGeometry(0.088, 0.02, 7, 16).rotateX(Math.PI / 2 + 0.16), brass = new MeshStandardMaterial({ color: '#F2B632', metalness: 0.75, roughness: 0.3, emissive: '#5a3a00' }); return f.legs.map(({ knee }) => { const g = new Group(); for (let i = 0; i < 4; i++) { const m = new Mesh(ring, brass); m.position.y = -0.02 - i * 0.048; m.castShadow = true; g.add(m); } g.position.set(0.035, -0.335, 0); knee.add(g); return g; }); }
 
 const set = (j, x, y, z) => j.rotation.set(x, y, z);
 /** Puts him in a pose. t is in seconds, for the parts that never keep still */
