@@ -15,7 +15,7 @@ export function baroness(g, f, dt, feel, { hurt, chance, bring }) {
   switch (f.st) {
     case 'arrive': case 'come': case 'see': case 'idle': case 'hurt': case 'rest': go('hang'); f.high = true; break;
     case 'hang': { // round the room, always facing him
-      f.high = true; face(to, 7); const a = Math.atan2(f.z - L.z, f.x - L.x) + dt * 0.75 * f.side, x = L.x + Math.cos(a) * L.wide * 0.4, z = L.z + 1.6 + Math.sin(a) * L.deep * 0.33, e = 1 - Math.exp(-dt * 2.6); f.x += (x - f.x) * e; f.z += (z - f.z) * e;
+      f.high = true; face(to, 7); const a = Math.atan2(f.z - L.z, f.x - L.x) + dt * 0.75 * f.side, x = L.x + Math.cos(a) * L.wide * 0.37, z = L.z + 1.4 + Math.sin(a) * L.deep * 0.25, e = 1 - Math.exp(-dt * 2.6); f.x += (x - f.x) * e; f.z += (z - f.z) * e;
       if (f.phase === 2 && !g.foes.some((q) => q.k === 'hornet' && q.st !== 'dead') && g.time - (f.callAt ?? 0) > 15) { go('call'); f.called = false; break; }
       if (f.t > S.hang * (f.phase === 3 ? 0.8 : 1) && !(g.out > 0)) { f.turn0++; if (f.phase === 3 && f.turn0 % 2) { go('throw'); f.thrown = 0; } else { go('aim'); f.way = to; tell('warn', f.x, f.y, f.z, f.k, f.id); } } break; }
     case 'aim': f.high = true; if (f.t < S.lock) { f.way = to; } face(f.way, 12); if (f.t > S.aim * feel.warn) { go('dive'); f.high = false; f.landed = false; f.gone = 0; tell('lunge', f.x, f.y, f.z, f.k); } break;

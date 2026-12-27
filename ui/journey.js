@@ -33,7 +33,7 @@ export function makeJourney({ purse, toasts, bag, boss, haze, held }) {
     },
     keys(hits) { move(hits); },
     /** The name and health of a champion he's fighting */
-    boss(g) { const f = g.foes.find((q) => q.champ && q.st !== 'dead' && q.st !== 'idle' && q.st !== 'back' && Math.hypot(q.x - g.s.x, q.z - g.s.z) < 15); if (!f) { if (bossed) { bossed = null; boss.hidden = true; } return; } if (bossed !== f.id) { bossed = f.id; boss.hidden = false; boss.firstChild.textContent = CHAMPIONS[f.champ][0]; } boss.lastChild.firstChild.style.width = `${Math.max(0, f.hp / f.most) * 100}%`; },
+    boss(g) { const f = g.foes.find((q) => q.champ && q.st !== 'dead' && q.st !== 'beaten' && q.st !== 'leave' && q.st !== 'idle' && q.st !== 'back' && Math.hypot(q.x - g.s.x, q.z - g.s.z) < 15); if (!f) { if (bossed) { bossed = null; boss.hidden = true; } return; } if (bossed !== f.id) { bossed = f.id; boss.hidden = false; boss.firstChild.textContent = CHAMPIONS[f.champ][0]; } boss.lastChild.firstChild.style.width = `${Math.max(0, f.hp / f.most) * 100}%`; },
     haze(colour, k) { haze.style.opacity = k.toFixed(2); if (colour) haze.style.setProperty('--c', colour); },
   };
 }

@@ -51,7 +51,7 @@ export function begin(place, yard, at) {
   for (let k = 0; k < W * H; k++) { const [x, z] = spot(g, k); g.dry[k] = yard.dry(x, z) && place.wet(x, z, place.land.height(x, z)) < -0.1 ? 1 : 0; } return g;
 }
 export const spot = (g, k) => [g.yard.x - g.yard.wide / 2 + ((k % g.W) + 0.5) * CELL, g.yard.z - g.yard.deep / 2 + (Math.floor(k / g.W) + 0.5) * CELL];
-const chance = (g) => (g.seed = (g.seed * 16807) % 2147483647) / 2147483647, angle = (a, b) => Math.atan2(b.z - a.z, b.x - a.x), apart = (a, b) => Math.hypot(b.x - a.x, b.z - a.z), alive = (f) => f.st !== 'dead';
+const chance = (g) => (g.seed = (g.seed * 16807) % 2147483647) / 2147483647, angle = (a, b) => Math.atan2(b.z - a.z, b.x - a.x), apart = (a, b) => Math.hypot(b.x - a.x, b.z - a.z), alive = (f) => f.st !== 'dead' && f.st !== 'beaten';
 
 /** more: { times: health, plus: extra half hearts a hit, champ: its name } makes a tougher one */
 export function bring(g, k, x, z, more) {
@@ -116,11 +116,12 @@ const each = (g, x, z, reach, fn) => { const n = Math.ceil(reach / CELL); for (l
 
 /** Gives true if it got through */
 export function strike(g, f, dmg, { x, z, end = false, through = false, feel, soft = false }) {
+  if (f.st === 'beaten') return false;
   const F = of(f), from = Math.atan2(z - f.z, x - f.x), front = Math.cos(wrap(from - f.face)) > 0.3; if (f.st === 'pile') { f.st = 'dead'; f.t = 0; g.news.push(['gone', f.x, f.y, f.z, f.k]); reward(g, f); return true; }
   const push = feel.knock * F.light * (end ? 9 : 5.5); if (((f.lid && front && !['stuck', 'stun', 'slip', 'open'].includes(f.st)) || shelled(f)) && !through) { f.vx -= Math.cos(from) * push * 0.6; f.vz -= Math.sin(from) * push * 0.6; g.news.push(['block', f.x + Math.cos(from) * 0.5, f.y + 0.7, f.z + Math.sin(from) * 0.5, f.id]); if (end && !rolls(f) && f.k !== 'baroness') { f.st = 'open'; f.t = 0; f.token = false; g.news.push(['open', f.x, f.y, f.z, f.k]); } return false; }
   if (f.st === 'slip' || f.st === 'open') dmg = Math.ceil(dmg * 1.5); f.hp -= dmg / feel.health; f.hit = g.time; g.news.push(['hit', f.x, f.y + 0.6, f.z, f.k, dmg, f.id, end]); if (!soft) { f.vx -= Math.cos(from) * push; f.vz -= Math.sin(from) * push; }
   if (f.st === 'idle' || f.st === 'see' || f.st === 'back') { f.st = 'come'; f.t = 0; f.wait = 0.3; }
-  if (f.k === 'dummy') { f.hp = f.most; return true; } if (f.hp <= 0) { f.token = false; if (f.k === 'rattler') { f.st = 'pile'; f.t = 0; f.burn = 0; g.news.push(['pile', f.x, f.y, f.z, f.k]); } else { f.st = 'dead'; f.t = 0; g.news.push(['gone', f.x, f.y, f.z, f.k]); reward(g, f); } }
+  if (f.k === 'dummy') { f.hp = f.most; return true; } if (f.hp <= 0) { f.token = false; if (f.k === 'rattler') { f.st = 'pile'; f.t = 0; f.burn = 0; g.news.push(['pile', f.x, f.y, f.z, f.k]); } else if (f.k === 'baroness') { /* she stays where she fell, as she's got something to say */ f.hp = 0; f.st = 'beaten'; f.t = 0; f.high = false; g.news.push(['beaten', f.x, f.y, f.z]); reward(g, f); for (const q of g.foes) if (q !== f && q.room === f.room && q.st !== 'dead') { q.st = 'dead'; q.t = 0; g.news.push(['gone', q.x, q.y, q.z, q.k]); } g.shots.length = 0; } else { f.st = 'dead'; f.t = 0; g.news.push(['gone', f.x, f.y, f.z, f.k]); reward(g, f); } }
   else if (!soft && !F.steady && !['stuck', 'stun', 'slip'].includes(f.st) && (f.k !== 'guard' || end || !front)) { f.st = 'hurt'; f.t = 0; f.token = false; } return true;
 }
 const reward = (g, f) => { g.news.push(['spoils', f.x, f.y, f.z, f.k, f.most, f.champ]); if (chance(g) < (f.most >= 10 ? 0.6 : 0.3) && g.hp < g.full) g.hearts.push({ x: f.x, z: f.z, y: f.y, t: 0 }); };
@@ -160,7 +161,7 @@ function world(g, dt, feel) {
   const w = g.wave; if (w && !g.out) { if (w.rest > 0) { if ((w.rest -= dt) <= 0) { for (const k of WAVES[w.n]) bring(g, k); w.on = true; g.news.push(['wave', s.x, s.y, s.z, w.n]); } } else if (w.on && !g.foes.some(alive)) { w.on = false; if (++w.n >= WAVES.length) { g.wave = null; g.won = g.time - w.start; g.news.push(['won', s.x, s.y, s.z, g.won]); } else { w.rest = 2; g.news.push(['cleared', s.x, s.y, s.z, w.n]); } } }
 }
 function foe(g, f, dt, feel, tokens) {
-  const F = of(f), s = g.s; f.t += dt; if (f.st === 'dead') return; const ox = f.x, oz = f.z, d = apart(f, s), to = angle(f, s), k = F.fly ? -1 : cell(g, f.x, f.z), glue = k >= 0 && g.honey[k] > 0; let go = 0, way = to; const face = (a, rate = F.turn) => { const q = wrap(a - f.face), m = rate * dt; f.face = wrap(f.face + Math.max(-m, Math.min(m, q))); };
+  const F = of(f), s = g.s; f.t += dt; if (f.st === 'dead' || f.st === 'beaten') return; const ox = f.x, oz = f.z, d = apart(f, s), to = angle(f, s), k = F.fly ? -1 : cell(g, f.x, f.z), glue = k >= 0 && g.honey[k] > 0; let go = 0, way = to; const face = (a, rate = F.turn) => { const q = wrap(a - f.face), m = rate * dt; f.face = wrap(f.face + Math.max(-m, Math.min(m, q))); };
   if (f.burn > 0) { f.burn -= dt; f.hot = (f.hot ?? 0) + dt; if ((f.tick -= dt) <= 0) { f.tick = 0.5; strike(g, f, f.k === 'snowman' ? 3 : 1, { x: s.x, z: s.z, through: true, soft: true, feel }); } if (f.lid && f.hot > 1) { f.lid = false; g.news.push(['lid', f.x, f.y, f.z, f.id]); } if (k >= 0) light(g, k); for (const q of g.foes) if (q !== f && q.k === 'jackdaw' && alive(q) && !(q.burn > 0) && apart(f, q) < 0.8) coat(g, q, 'fire', feel); if (f.burn <= 0 && f.st === 'panic') { f.st = 'come'; f.t = 0; } if (!alive(f) || f.st === 'pile') return; } else if (k >= 0 && g.fire[k] > 0 && f.st !== 'pile' && f.k !== 'dummy') coat(g, f, 'fire', feel);
   if (f.k === 'dummy') { f.vx = f.vz = 0; return; } if (F.brain) { F.brain(g, f, dt, feel, { hurt, chance, bring }); return; }
   if (k >= 0 && under(f) && (g.wet[k] > 0 || glue)) { f.st = 'open'; f.t = 0; f.token = false; g.news.push(['dig', f.x, f.y, f.z, f.id]); }

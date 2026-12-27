@@ -9,7 +9,8 @@ const DEEP = -6, FALL = -2.3, RAFT = { holds: 0.75, sinks: 0.45, back: 2.4 }, WI
 export const fresh = () => ({ keys: 0, royal: false, doors: new Set(), done: new Set(), chests: new Set(), bells: new Set(), seen: new Set(), pots: new Set(), rest: 'front', won: false });
 export const store = (h) => Object.fromEntries(Object.entries(h).map(([k, v]) => [k, v instanceof Set ? [...v] : v]));
 export const restore = (o) => { const h = fresh(); for (const k in h) if (o?.[k] !== undefined) h[k] = h[k] instanceof Set ? new Set(o[k]) : o[k]; return h; };
-/** What's in each chest. The hour isn't one, but he picks it up the same way */
+/** What's in each chest. The heart and the hour aren't chests, but he picks them up the same way. The heart comes first, and the hour comes down once he's got it */
+export const LOOSE = ['heart', 'hour'];
 export const HOLDS = { key1: ['key'], key2: ['key'], ledge: ['buttons', 50], sling: ['sling'], royal: ['royal'], petal: ['petal'] };
 
 export function makeHive(me, feel, move, base, h = fresh()) {
@@ -18,11 +19,11 @@ export function makeHive(me, feel, move, base, h = fresh()) {
   const bars = M.PASSAGES.map((p) => ({ ...p, solid: [], down: false })).flatMap((p) => (p.id === 'out' ? [] : [p.a, p.b].map((k) => { const R = M.ROOMS[k], w = R.x < p.x - 1 ? R.x + R.w / 2 + 0.2 : R.x > p.x + 1 ? R.x - R.w / 2 - 0.2 : p.x, v = R.x === p.x || Math.abs(R.x - p.x) < 1 ? (R.z < p.z ? R.z + R.d / 2 + 0.2 : R.z - R.d / 2 - 0.2) : p.z; const s = p.up ? [p.x, v, M.HALF + 0.2, 0.22, 0] : [w, p.z, 0.22, M.HALF + 0.2, 0]; s.off = true; return { room: k, x: s[0], z: s[1], up: p.up, solid: s, down: 0 }; })));
   const swarm = { x: M.ROOMS.smoke.x + 4, z: M.ROOMS.smoke.z - M.ROOMS.smoke.d / 2 + 0.9, calm: h.doors.has('swarm') }; swarm.x = door.key2.x;
   const stack = { x: M.STACK[0], z: M.STACK[1], gone: h.doors.has('stack'), solid: [...M.STACK, 0] }, boxes = {};
-  for (const [k, [x, z]] of Object.entries(M.CHESTS)) boxes[k] = { k, x, z, open: h.chests.has(k), here: ['ledge', 'key2', 'royal'].includes(k) || h.chests.has(k), solid: [x, z, 0.5, 0.36, 0] }; if (h.done.has('barracks')) boxes.sling.here = true; if (h.done.has('tune')) boxes.petal.here = true; if (h.done.has('candles')) boxes.key1.here = true; if (h.won && !h.chests.has('hour')) boxes.hour.here = true;
+  for (const [k, [x, z]] of Object.entries(M.CHESTS)) boxes[k] = { k, x, z, open: h.chests.has(k), here: ['ledge', 'key2', 'royal'].includes(k) || h.chests.has(k), solid: [x, z, 0.5, 0.36, 0] }; if (h.done.has('barracks')) boxes.sling.here = true; if (h.done.has('tune')) boxes.petal.here = true; if (h.done.has('candles')) boxes.key1.here = true; if (h.won && !h.chests.has('hour')) { if (h.chests.has('heart')) boxes.hour.here = true; else boxes.heart.here = true; }
   // ---- Where he can stand
   const raft = (x, z) => rafts.find((q) => q.y > -0.35 && Math.hypot(q.x - x, q.z - z) < q.r), hole = (x, z) => M.pit(x, z) < 0 && !raft(x, z);
   const land = { height: (x, z) => (M.hall(x, z) > 0.05 ? 4 : M.pit(x, z) < 0 ? DEEP : 0), level: () => -99, made: () => 0 };
-  const solids = M.SOLID.map((q) => [...q]), all = () => [...solids, ...doors.filter((d) => !d.open).map((d) => d.solid), ...bars.filter((b) => !b.solid.off).map((b) => b.solid), ...(stack.gone ? [] : [stack.solid]), ...Object.values(boxes).filter((b) => b.here && b.k !== 'hour').map((b) => b.solid), ...pots.filter((p) => !h.pots.has(p.i) && !p.gone).map((p) => p.solid)]; let list = all(); const sync = () => { list = all(); };
+  const solids = M.SOLID.map((q) => [...q]), all = () => [...solids, ...doors.filter((d) => !d.open).map((d) => d.solid), ...bars.filter((b) => !b.solid.off).map((b) => b.solid), ...(stack.gone ? [] : [stack.solid]), ...Object.values(boxes).filter((b) => b.here && !LOOSE.includes(b.k)).map((b) => b.solid), ...pots.filter((p) => !h.pots.has(p.i) && !p.gone).map((p) => p.solid)]; let list = all(); const sync = () => { list = all(); };
   const box = (s, [x, z, a, b], w) => { const u = s.x - x, v = s.z - z, cu = Math.max(-a, Math.min(a, u)), cv = Math.max(-b, Math.min(b, v)); if (cu === u && cv === v) { if (a - Math.abs(u) < b - Math.abs(v)) s.x = x + Math.sign(u || 1) * (a + w); else s.z = z + Math.sign(v || 1) * (b + w); } else { const eu = u - cu, ev = v - cv, d = Math.hypot(eu, ev); if (d < w) { s.x = x + cu + (eu / d) * w; s.z = z + cv + (ev / d) * w; } } };
   const push = (s, f, w) => { for (let i = 0; i < 4; i++) { const e = f(s.x, s.z) + w; if (e <= 1e-4) break; const gx = f(s.x + 0.01, s.z) - f(s.x - 0.01, s.z), gz = f(s.x, s.z + 0.01) - f(s.x, s.z - 0.01), l = Math.hypot(gx, gz) || 1; s.x -= (gx / l) * e; s.z -= (gz / l) * e; } };
   const place = {
@@ -40,15 +41,15 @@ export function makeHive(me, feel, move, base, h = fresh()) {
   const xs = Object.values(M.ROOMS).flatMap((r) => [r.x - r.w / 2, r.x + r.w / 2]), zs = Object.values(M.ROOMS).flatMap((r) => [r.z - r.d / 2, r.z + r.d / 2]), x0 = Math.floor(Math.min(...xs)) - 2, x1 = Math.ceil(Math.max(...xs)) + 2, z0 = Math.floor(Math.min(...zs)) - 2, z1 = Math.ceil(Math.max(...zs)) + 6;
   const [sx, sz] = M.RESTS[h.rest] ?? M.RESTS.front; let g = begin(place, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, wide: x1 - x0, deep: z1 - z0, dry: () => false, springs: M.SPRINGS, fence: true }, { x: sx, z: sz, face: -Math.PI / 2 }); g.tuned = feel; g.camps = [];
   g.bare = new Uint8Array(g.W * g.H); for (let k = 0; k < g.bare.length; k++) { const [x, z] = spot(g, k); g.bare[k] = M.hall(x, z) > -0.15 || M.pit(x, z) < 0.2 ? 1 : 0; }
-  const news = (what, x, z, ...rest) => g.news.push([what, x, 0, z, ...rest]), here = () => g.foes.filter((f) => f.st !== 'dead'), fit = () => apply(me, g, feel, move, base); if (h.chests.has('hour')) me.dungeons.add('hive'); fit(); g.hp = g.full;
+  const news = (what, x, z, ...rest) => g.news.push([what, x, 0, z, ...rest]), here = () => g.foes.filter((f) => f.st !== 'dead' && f.st !== 'beaten'), fit = () => apply(me, g, feel, move, base); if (h.chests.has('hour') || h.chests.has('heart')) me.dungeons.add('hive'); fit(); g.hp = g.full;
   const L = M.ROOMS.throne; g.lair = { x: L.x, z: L.z, wide: L.w * 0.8, deep: L.d * 0.8, edge: (x, z) => M.inRoom('throne', x, z), smoke: (x, z) => lairs.some((q) => q.lit > 0 && Math.hypot(q.x - x, q.z - z) < 3.4) };
 
   // ---- Doors and rooms
   const unlock = (id, how) => { const d = door[id]; if (d.open) return; d.open = true; h.doors.add(id); sync(); news('door', d.x, d.z, id, how); };
-  const appear = (k) => { const b = boxes[k]; if (b.here) return; b.here = true; b.t = 0; sync(); for (const s of [g.s]) if (k !== 'hour' && Math.hypot(s.x - b.x, s.z - b.z) < 1.2) s.z += 1.2; news('appear', b.x, b.z, k); };
+  const appear = (k) => { const b = boxes[k]; if (b.here) return; b.here = true; b.t = 0; sync(); for (const s of [g.s]) if (!LOOSE.includes(k) && Math.hypot(s.x - b.x, s.z - b.z) < 1.2) s.z += 1.2; news('appear', b.x, b.z, k); };
   const lock = (k, on) => { let any = false; for (const b of bars) if (b.room === k && b.solid.off === on) { b.solid.off = !on; any = true; } if (any) { sync(); const R = M.ROOMS[k]; news(on ? 'bars' : 'free', R.x, R.z, k); } };
   let room = null, wave = null, clear = 0; const state = { tune: [], idle: 2.5, playing: -1, beat: 0 };
-  const beaten = (k) => { h.done.add(k); lock(k, false); wave = null; if (k === 'barracks') appear('sling'); if (k === 'throne') { h.won = true; appear('hour'); } if (M.GUARDS[k]?.shut || k === 'throne') h.rest = k === 'stair' ? 'stair' : h.rest; news('cleared', M.ROOMS[k].x, M.ROOMS[k].z, k); };
+  const beaten = (k) => { h.done.add(k); lock(k, false); wave = null; if (k === 'barracks') appear('sling'); if (k === 'throne') { h.won = true; appear('heart'); } if (M.GUARDS[k]?.shut || k === 'throne') h.rest = k === 'stair' ? 'stair' : h.rest; news('cleared', M.ROOMS[k].x, M.ROOMS[k].z, k); };
   const fill = (k) => {
     const G = M.GUARDS[k], R = M.ROOMS[k]; if (k === 'throne') { if (!h.won) { const f = bring(g, 'baroness', R.x, R.z - 4, { times: 1 }); f.champ = 'baroness'; f.room = k; f.high = true; lock(k, true); wave = k; news('lady', R.x, R.z); } return; } if (!G || h.done.has(k)) return; for (const [i, [w, x, z]] of G.who.entries()) { const f = bring(g, w, R.x + x, R.z + z, G.brothers ? { times: 1.45 } : undefined); f.room = k; if (G.brothers) { f.champ = i ? 'roland' : 'roly'; } } wave = k; if (G.shut) lock(k, true);
   };
@@ -69,13 +70,14 @@ export function makeHive(me, feel, move, base, h = fresh()) {
 
   /** Whatever he could press the button for */
   function near() {
-    const s = g.s, by = (x, z, r) => Math.hypot(x - s.x, z - s.z) < r; for (const b of Object.values(boxes)) if (b.here && !b.open && by(b.x, b.z, b.k === 'hour' ? 1.5 : 1.25)) return { kind: b.k === 'hour' ? 'hour' : 'chest', id: b.k, x: b.x, z: b.z, words: b.k === 'hour' ? 'Take the hour' : 'Open' };
+    const s = g.s, by = (x, z, r) => Math.hypot(x - s.x, z - s.z) < r; for (const b of Object.values(boxes)) if (b.here && !b.open && !b.wait && by(b.x, b.z, b.k === 'hour' ? 1.5 : 1.25)) return { kind: LOOSE.includes(b.k) ? b.k : 'chest', id: b.k, x: b.x, z: b.z, words: { hour: 'Take the hour', heart: 'Take the heart' }[b.k] ?? 'Open' };
+    if (h.chests.has('hour') && by(...M.CHESTS.hour, 1.6)) return { kind: 'leave', x: M.CHESTS.hour[0], z: M.CHESTS.hour[1], words: 'Go outside' };
     for (const d of doors) if (!d.open && ['key', 'royal'].includes(d.door) && by(d.x, d.z, 2.3)) { if (d.id === 'key2' && !swarm.calm) continue; return { kind: 'lock', id: d.id, x: d.x, z: d.z, words: (d.door === 'royal' ? h.royal : h.keys) ? 'Unlock' : 'Try the door' }; }
     if (!boxes.petal.here) for (const c of cradles) if (by(c.x, c.z, 1.65)) return { kind: 'cradle', id: c.i, x: c.x, z: c.z, words: 'Rock the cradle' }; if (by(M.EXIT.x, M.EXIT.z, 1.7)) return { kind: 'leave', x: M.EXIT.x, z: M.EXIT.z, words: 'Go outside' }; return null;
   }
   /** Does it. Gives back what the page has to say, if anything */
   function act() {
-    const n = near(); if (!n) return null; if (n.kind === 'chest' || n.kind === 'hour') { const b = boxes[n.id]; b.open = true; b.opened = time; h.chests.add(n.id); if (n.kind === 'hour') { me.dungeons.add('hive'); fit(); g.hp = g.full; return n; } const [k, many = 1] = HOLDS[n.id]; if (k === 'key') h.keys++; else if (k === 'royal') h.royal = true; else if (k === 'sling') { me.gear.add('sling'); fit(); } else if (k === 'petal') { me.petals++; fit(); g.hp = Math.min(g.full, g.hp + 2); } else if (k === 'buttons') me.buttons += many; news('chest', b.x, b.z, n.id); return { ...n, gives: [k, many] }; }
+    const n = near(); if (!n) return null; if (n.kind === 'chest' || LOOSE.includes(n.kind)) { const b = boxes[n.id]; b.open = true; b.opened = time; h.chests.add(n.id); if (n.kind === 'hour') return n; if (n.kind === 'heart') { me.dungeons.add('hive'); fit(); g.hp = g.full; appear('hour'); return n; } const [k, many = 1] = HOLDS[n.id]; if (k === 'key') h.keys++; else if (k === 'royal') h.royal = true; else if (k === 'sling') { me.gear.add('sling'); fit(); } else if (k === 'petal') { me.petals++; fit(); g.hp = Math.min(g.full, g.hp + 2); } else if (k === 'buttons') me.buttons += many; news('chest', b.x, b.z, n.id); return { ...n, gives: [k, many] }; }
     if (n.kind === 'lock') { const d = door[n.id]; if (d.door === 'royal' ? !h.royal : !h.keys) { news('locked', d.x, d.z, d.door); return { ...n, shut: true, door: d.door }; } if (d.door === 'key') h.keys--; unlock(d.id, d.door); return { ...n, shut: false }; }
     if (n.kind === 'cradle') { const c = cradles[n.id]; c.rock = 1; news('note', c.x, c.z, c.i); state.playing = -1; state.idle = 9; state.tune.push(c.i); const ok = state.tune.every((v, i) => v === M.TUNE[i]); if (!ok) { state.tune = []; state.idle = 1.6; news('wrong', c.x, c.z); } else if (state.tune.length === M.TUNE.length) { h.done.add('tune'); state.sung = 0.7; } } return n;
   }

@@ -6,3 +6,6 @@
 #dip { position: fixed; left: 0; top: 0; margin: 0; padding: 5px 12px; border-radius: 99px; background: #fff6e3; font-size: 15px; font-weight: 700; white-space: nowrap; pointer-events: none; } #dip b { display: inline-block; min-width: 22px; margin-right: 6px; padding: 0 6px; border-radius: 6px; background: #3b2430; color: #fff6e3; text-align: center; }
 @media (max-width: 760px) { #hearts svg { width: 27px; height: 25px; } }
 @media (prefers-reduced-motion: reduce) { #hearts.low svg { animation: none; } }
+/* A new heart arriving */
+#hearts svg.new { animation: grown 1.5s both; } @keyframes grown { 0% { transform: scale(2.1); filter: brightness(2.2) drop-shadow(0 0 14px #ffe27a); } 35% { transform: scale(0.82); } 55% { transform: scale(1.22); } 75% { transform: scale(0.96); filter: drop-shadow(0 0 8px #ffe27a); } 100% { transform: scale(1); filter: none; } }
+.flying { position: fixed; left: 0; top: 0; width: 68px; height: 62px; pointer-events: none; z-index: 5; filter: drop-shadow(0 0 16px #ffe27a); }

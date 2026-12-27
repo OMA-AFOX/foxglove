@@ -54,6 +54,7 @@ export function finish(p, stop) {
     ['the petal', () => H.boxes.petal.open, () => p.take('petal')],
     ['the royal door', () => D('royal').open, () => p.go(D('royal').x, D('royal').z, 1.9) && p.press()],
     ['the Baroness', () => h.won, () => lady(p)],
+    ['the new heart', () => H.boxes.heart.open, () => p.take('heart')],
     ['the hour', () => H.boxes.hour.open, () => p.take('hour')],
   ];
   for (const [name, done, act] of steps) { for (let i = 0; i < 9 && !done(); i++) { if (g.out > 0) p.wait(1.9); act(); if (g.out > 0) p.wait(1.9); } assert.ok(done(), `stuck at ${name}, in ${H.room}, after ${p.log.t.toFixed(0)}s. ${p.log.marks.slice(-4).join(', ')} at ${(g.s.x - M.OX).toFixed(1)},${(g.s.z - M.OZ).toFixed(1)}`); p.log.marks.push(`[${name} ${p.log.t.toFixed(0)}]`); if (stop === name) return; }

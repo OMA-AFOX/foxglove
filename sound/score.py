@@ -93,6 +93,14 @@ TUNES = {
    B=('F6*3 E6 D6*2 A5*2 | Bb5*3 C6 D6*4 | E6*3 D6 C6*2 G5*2 | A5*3 Bb5 C6*4 | D6*3 C6 Bb5*2 F5*2 | G5*3 A5 Bb5*4 | A5 C#6 E6 C#6 A5 C#6 E6 G6 | E6*2 G6*2 C#6*2 A5*2', ['Dm', 'Bb', 'C', 'F', 'Bb', 'Gm', 'A7', 'A7'])),
   loop=['A', O('A', lead='fiddle', **{'with': 'trumpet', 'with_octave': 0}), O('B', lead='strings', vol=1.5, answer='trumpet'), O('A', lead='organ', octave=0), O('B', lead='trumpet', octave=-1, **{'with': 'fiddle'})]),
 }
+B = dict(comp='brass', low='bass', room=2.4, pad=0.14, comp_vol=0.12, bass_vol=0.5, strum=0.01, crash=False, **walk((0, 0, 4), (4, 0, 4), stabs=[(0, 2), (4, 2)]))
+# Short pieces for things he's won. All but the first two are the main theme
+JINGLES = {
+ 'item': dict(B, bpm=176, steps=8, beat_steps=2, lead='trumpet', last='G', drums=dict(main=dict(snare='o.o.x.xx')), tunes=dict(A=('D5 G5 B5 D6 C6 E6 F#6 D6', ['G D'])), form=[O('A', **{'with': 'bells'})]),
+ 'win': dict(B, bpm=152, steps=8, beat_steps=2, lead='trumpet', last='D', drums=dict(main=dict(boom='x...x...', snare='x.xxx.xx')), tunes=dict(A=('A5 A5 A5 D6*3 C#6 D6 | E6*2 D6 E6 F#6*2 E6*2', ['D', 'G A'])), form=[O('A', **{'with': 'fiddle'})]),
+ 'heart': dict(B, bpm=126, steps=8, beat_steps=2, lead='bells', comp='pluck', last='G', drums=dict(main=dict(boom='o.......')), tunes=dict(A=('G5*2 D6*2 C#6 D6 E6*2 | F#6*2 E6*2 D6*2 A5*2', ['G', 'D'])), form=[O('A', **{'with': 'strings'}, vol=1.5)]),
+ 'hour': dict(B, bpm=112, steps=8, beat_steps=2, lead='trumpet', last='G', drums=dict(main=dict(boom='x...o...', bell='....o...')), tunes=dict(A=('G5*2 D6*2 C#6 D6 E6*2 | F#6*2 D6*2 B5*3 r | C6*2 B5 A5 F#5*2 A5*2 | B5*2 C6 D6 E6*2 F#6*2', ['G', 'Bm', 'Am D7', 'G D'])), form=[O('A', **{'with': 'strings'})]),
+}
 def check(n, T):  # a long note a semitone above a note of its chord sounds wrong
     for k, (tune, chords) in T['tunes'].items():
         for b, q, m, ln in M.parse(tune, T['steps']):
@@ -101,8 +109,9 @@ def check(n, T):  # a long note a semitone above a note of its chord sounds wron
 def write(lengths):
     open(here + '/music/tunes.js', 'w').write('// How long each tune is, in seconds. Written by ../score.py\nexport const LENGTHS = ' + json.dumps(lengths, indent=1) + ';\n')
 if __name__ == '__main__':
-    names = sys.argv[1:] or list(TUNES); path = here + '/music/tunes.js'; lengths = json.loads(re.search(r'\{.*\}', open(path).read(), re.S)[0]) if os.path.exists(path) else {}
+    names = sys.argv[1:] or [*TUNES, *JINGLES]; path = here + '/music/tunes.js'; lengths = json.loads(re.search(r'\{.*\}', open(path).read(), re.S)[0]) if os.path.exists(path) else {}
     for n in names:
+        if n in JINGLES: mix, long = M.perform(JINGLES[n], False); check(n, JINGLES[n]); M.save(f'{here}/music/jingle-{n}.mp3', mix, '112k'); print(n, round(long, 1), 'then rings', len(mix) / SR, 'peak', round(float(np.abs(mix).max()), 2)); continue
         T = {'crash': False, **TUNES[n]}; check(n, T); mix, long = M.perform(T, True); M.save(f'{here}/music/{n}.mp3', mix, '96k'); lengths[n] = round(long, 4)
         if n != 'champion':
             fight = FIGHT8 if T['steps'] == 8 else FIGHT6; D = {**T, 'comp_vol': 0, 'bass_vol': 0, 'pad': None, 'arp': None, 'crash': False, 'fill': None, 'room': 1, 'drums': dict(main=fight), 'loop': [(x if isinstance(x, str) else x[0], {'lead': None}) for x in T['loop']]}
