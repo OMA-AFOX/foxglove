@@ -41,7 +41,17 @@
         <label class="tick free"><input id="immortal" type="checkbox" /> Can’t be beaten</label>
         <label>Time of day <select id="when"><option value="">Leave it</option><option value="7">Morning</option><option value="12.5">Midday</option><option value="17.6">Late afternoon</option><option value="22">Night</option></select></label>
         <label>Picture <select id="crisp"><option value="auto">Automatic</option><option value="sharp">Always sharp</option><option value="fast">Always fast</option></select></label>
-        <button id="quiet" type="button">Sound on</button><button id="again" type="button">Start a new game</button><a href="../fight/">Fighting test</a><button id="resume" type="button">Back to the valley</button>
+        <button id="keep" type="button">Your save</button><button id="quiet" type="button">Sound on</button><button id="again" type="button">Start a new game</button><a href="../fight/">Fighting test</a><button id="resume" type="button">Back to the valley</button>
+      </div>
+    </section>
+    <section id="saves" aria-label="Your save" hidden>
+      <div>
+        <h2>Your save</h2><p id="mine"></p>
+        <button id="now" type="button">Save now</button><p id="said" role="status"></p><p id="how"></p>
+        <h3>Take it somewhere else</h3>
+        <button id="file" type="button">Save to a file</button><button id="open" type="button">Open a save file</button><button id="link" type="button">Copy a save link</button><input id="pick" type="file" accept=".json,application/json" hidden />
+        <div id="last" hidden><h3>The game before this one</h3><span></span><button type="button">Swap to it</button></div>
+        <button class="shut" type="button">Close</button>
       </div>
     </section>
     <script type="module" src="./page.js"></script>

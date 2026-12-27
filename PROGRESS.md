@@ -73,6 +73,13 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - **The sling** works everywhere: `fling()` in `sim/fight.js`. Hold to aim, let go to fire. `g.targets` is what it leans towards and `g.onShot` is what gets hit.
 - Fixed along the way: after being knocked out once, he couldn't pick up hearts any more.
 
+## Saving (27 December 2026)
+
+Arthur liked how Tailwind does it, so Foxglove works the same way. `sim/save.js` keeps the game in the browser, as a file, or as a link with the whole game squeezed into it. The buttons are in the valley's menu under Your save, and the Hive's menu can save a file too.
+
+- One difference: Tailwind adds two saves together. Here a save has buttons to spend, so opening one **replaces** the game in play, and the game you had is put to one side and can be swapped back. Starting a new game does the same.
+- `tidy()` only lets through what it knows. **Anything new that's saved has to be added there**, or it's lost when the save moves. A test sends a whole game through a file and a link.
+
 ## How fighting works
 
 - `sim/fight.js` is all the rules, with no drawing. It runs on top of `sim/walk.js`. `sim/yard.js` is the test's corner of the valley, by the Stone Bridge.
