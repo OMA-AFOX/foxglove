@@ -129,6 +129,7 @@ When something in SPEC.md changes, add a line here: the date, what changed and w
 
 - **27 December 2026.** From Arthur: dungeons open the next country, and give the item that does it. What stops you goes on the map with a hint the first time, and nothing points it out afterwards. SPEC.md section 7a has the new order. The winch handle is gone, and the drawbridge has a bell. Old games keep everything except a lowered drawbridge.
 - **27 December 2026.** Acorns never run out. The Wasp Baroness went from 72 health to 120.
+- **27 December 2026.** 12 hearts at most, not 10, because there are five dungeons now and each gives one. One of the 12 petals moved from River Bend into the Hive's nursery, where the plan had it.
 
 ## Known problems
 

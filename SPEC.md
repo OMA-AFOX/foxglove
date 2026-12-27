@@ -114,7 +114,7 @@ He's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
 | Glide (needs the Kite Tail) | Falls at 1.2 units a second, moves at 6 |
 | Steps and ledges | Walks up 0.5. Hops off ledges by himself. No jump button |
 | Health | Starts at 4 hearts. Damage is counted in **half hearts**, so that's 8 |
-| Most health | 10 hearts: 4 to start, 3 from bosses, 3 from petals (4 petals each) |
+| Most health | 12 hearts: 4 to start, 5 from the dungeons (one each), 3 from petals (4 petals each) |
 | After being hit | Can't be hurt for 0.9 s |
 | At zero | Wakes at the last bed or campfire with everything kept and 3 hearts. Nothing is lost |
 
@@ -238,7 +238,7 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 - **52 chests**, placed by `world/hide.mjs`, hold the 12 petals, the 12 pieces the smiths want, the upgrades, the charms and buttons. Seeing a new place is worth 3 buttons.
 - **9 champions**, each sitting on a locked chest: Sir Reginald Peck, Big Sheila, the Bin Lid Baron, Nipper Harris, the Dowager Morel, Colonel Conker, Slightly Long Derek, Auntie Cinders and Abominable Norman.
 - Monsters get tougher by country, in health and in how hard they hit. In the desert and beyond, one more can attack at once and they give less warning.
-- Hearts: 4 to start, 3 from petals, 3 from bosses.
+- Hearts: 4 to start, one for beating each of the five dungeons, 3 from petals. 12 at most.
 - **The satchel** is a real bag with a place for everything, and gaps in the shape of what's missing.
 - When the dungeons are built, their tools join this ladder. They don't replace it.
 

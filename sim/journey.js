@@ -37,10 +37,11 @@ export const RESIDENTS = { roly: ['Roly', 'roller'], roland: ['Roland', 'roller'
 
 /** He gets stronger only by what he finds, makes or buys, and by heart petals */
 const SWORDS = ['wooden', 'thorn', 'ember', 'sunthorn'];
-export const fresh = () => ({ petals: 0, buttons: 0, cider: 0, parts: { star: 0, pearl: 0, glass: 0, iron: 0 }, gear: new Set(), opened: new Set(), broken: new Set(), beaten: new Set(), bridge: false, free: false, found: {} });
-export const store = (me) => ({ ...me, gear: [...me.gear], opened: [...me.opened], broken: [...me.broken], beaten: [...me.beaten] });
+export const fresh = () => ({ petals: 0, buttons: 0, cider: 0, parts: { star: 0, pearl: 0, glass: 0, iron: 0 }, gear: new Set(), opened: new Set(), broken: new Set(), beaten: new Set(), dungeons: new Set(), bridge: false, free: false, found: {} });
+export const store = (me) => ({ ...me, gear: [...me.gear], opened: [...me.opened], broken: [...me.broken], beaten: [...me.beaten], dungeons: [...me.dungeons] });
 export const restore = (o) => { const me = fresh(); for (const k of Object.keys(me)) if (o?.[k] !== undefined) me[k] = me[k] instanceof Set ? new Set(o[k]) : typeof me[k] === 'object' ? { ...me[k], ...o[k] } : o[k]; for (const c of CHESTS) if (me.opened.has(c.id) && GEAR[c.gives[0]]) { const k = c.gives[0]; me.gear.add(k); if (GEAR[`${k}2`] && CHESTS.filter((q) => q.gives[0] === k && me.opened.has(q.id)).length > 1) me.gear.add(`${k}2`); } /* chests can change what they hold, so nobody misses out */ if (me.gear.delete('winch') || (me.bridge && !me.gear.has('sling'))) me.bridge = false; /* the drawbridge used to have a handle. Now it has a bell, which wants a sling */ return me; };
-export const hearts = (me) => Math.min(10, 4 + Math.floor(me.petals / 4));
+/** 4 to start, one for each of the five dungeons, and one for every four of the 12 petals */
+export const PETALS = 12, hearts = (me) => Math.min(12, 4 + Math.floor(Math.min(PETALS, me.petals) / 4) + me.dungeons.size);
 export const blade = (me) => (me.gear.has('ember') ? 'ember' : me.gear.has('thorn') ? 'thorn' : 'wooden');
 export const coins = (me, most, champ) => Math.round((champ ? 20 : 1 + Math.floor(most / 7)) * (me.gear.has('lucky') ? 1.5 : 1));
 /** Puts what he's earned to work. feel is how he fights and move is how he walks; base is how they were */

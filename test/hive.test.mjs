@@ -77,7 +77,7 @@ export function lady(p, secs = 260) {
 }
 
 if (!process.env.QUIET) test('the Hive can be finished from start to end, and nobody needs luck', { timeout: 600000 }, () => {
-  const out = []; for (const seed of [91, 7, 4242]) { const p = player({ seed }); finish(p); out.push(`${seed}: ${(p.log.t / 60).toFixed(1)} min, lost ${p.log.lost} halves, down ${p.log.downs}`); if (process.env.TELL) console.log(out.at(-1), JSON.stringify(p.log.rooms), p.log.marks.join(' | ')); assert.ok(p.H.h.won && p.H.h.chests.has('hour')); }
+  const out = []; for (const seed of [91, 7, 4242]) { const p = player({ seed }); finish(p); out.push(`${seed}: ${(p.log.t / 60).toFixed(1)} min, lost ${p.log.lost} halves, down ${p.log.downs}`); if (process.env.TELL) console.log(out.at(-1), JSON.stringify(p.log.rooms), p.log.marks.join(' | ')); assert.ok(p.H.h.won && p.H.h.chests.has('hour')); assert.equal(J.hearts(p.me), 5); assert.equal(p.g.full, 10); assert.equal(p.g.hp, 10); }
 });
 
 test('he can stop anywhere and carry on from there', { timeout: 600000 }, () => {

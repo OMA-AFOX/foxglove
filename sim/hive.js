@@ -40,7 +40,7 @@ export function makeHive(me, feel, move, base, h = fresh()) {
   const xs = Object.values(M.ROOMS).flatMap((r) => [r.x - r.w / 2, r.x + r.w / 2]), zs = Object.values(M.ROOMS).flatMap((r) => [r.z - r.d / 2, r.z + r.d / 2]), x0 = Math.floor(Math.min(...xs)) - 2, x1 = Math.ceil(Math.max(...xs)) + 2, z0 = Math.floor(Math.min(...zs)) - 2, z1 = Math.ceil(Math.max(...zs)) + 6;
   const [sx, sz] = M.RESTS[h.rest] ?? M.RESTS.front; let g = begin(place, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, wide: x1 - x0, deep: z1 - z0, dry: () => false, springs: M.SPRINGS, fence: true }, { x: sx, z: sz, face: -Math.PI / 2 }); g.tuned = feel; g.camps = [];
   g.bare = new Uint8Array(g.W * g.H); for (let k = 0; k < g.bare.length; k++) { const [x, z] = spot(g, k); g.bare[k] = M.hall(x, z) > -0.15 || M.pit(x, z) < 0.2 ? 1 : 0; }
-  const news = (what, x, z, ...rest) => g.news.push([what, x, 0, z, ...rest]), here = () => g.foes.filter((f) => f.st !== 'dead'), fit = () => apply(me, g, feel, move, base); fit(); g.hp = g.full;
+  const news = (what, x, z, ...rest) => g.news.push([what, x, 0, z, ...rest]), here = () => g.foes.filter((f) => f.st !== 'dead'), fit = () => apply(me, g, feel, move, base); if (h.chests.has('hour')) me.dungeons.add('hive'); fit(); g.hp = g.full;
   const L = M.ROOMS.throne; g.lair = { x: L.x, z: L.z, wide: L.w * 0.8, deep: L.d * 0.8, edge: (x, z) => M.inRoom('throne', x, z), smoke: (x, z) => lairs.some((q) => q.lit > 0 && Math.hypot(q.x - x, q.z - z) < 3.4) };
 
   // ---- Doors and rooms
@@ -75,7 +75,7 @@ export function makeHive(me, feel, move, base, h = fresh()) {
   }
   /** Does it. Gives back what the page has to say, if anything */
   function act() {
-    const n = near(); if (!n) return null; if (n.kind === 'chest' || n.kind === 'hour') { const b = boxes[n.id]; b.open = true; b.opened = time; h.chests.add(n.id); if (n.kind === 'hour') return n; const [k, many = 1] = HOLDS[n.id]; if (k === 'key') h.keys++; else if (k === 'royal') h.royal = true; else if (k === 'sling') { me.gear.add('sling'); fit(); } else if (k === 'petal') { me.petals++; fit(); g.hp = Math.min(g.full, g.hp + 2); } else if (k === 'buttons') me.buttons += many; news('chest', b.x, b.z, n.id); return { ...n, gives: [k, many] }; }
+    const n = near(); if (!n) return null; if (n.kind === 'chest' || n.kind === 'hour') { const b = boxes[n.id]; b.open = true; b.opened = time; h.chests.add(n.id); if (n.kind === 'hour') { me.dungeons.add('hive'); fit(); g.hp = g.full; return n; } const [k, many = 1] = HOLDS[n.id]; if (k === 'key') h.keys++; else if (k === 'royal') h.royal = true; else if (k === 'sling') { me.gear.add('sling'); fit(); } else if (k === 'petal') { me.petals++; fit(); g.hp = Math.min(g.full, g.hp + 2); } else if (k === 'buttons') me.buttons += many; news('chest', b.x, b.z, n.id); return { ...n, gives: [k, many] }; }
     if (n.kind === 'lock') { const d = door[n.id]; if (d.door === 'royal' ? !h.royal : !h.keys) { news('locked', d.x, d.z, d.door); return { ...n, shut: true, door: d.door }; } if (d.door === 'key') h.keys--; unlock(d.id, d.door); return { ...n, shut: false }; }
     if (n.kind === 'cradle') { const c = cradles[n.id]; c.rock = 1; news('note', c.x, c.z, c.i); state.playing = -1; state.idle = 5; state.tune.push(c.i); const ok = state.tune.every((v, i) => v === M.TUNE[i]); if (!ok) { state.tune = []; state.idle = 1.6; news('wrong', c.x, c.z); } else if (state.tune.length === M.TUNE.length) { h.done.add('tune'); state.sung = 0.7; } } return n;
   }
