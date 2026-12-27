@@ -207,10 +207,24 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 
 **No levels.** There were some for an evening, and Arthur preferred it the Zelda way: he gets stronger only by what he finds, makes or buys, and by heart petals (24 December 2026). The numbers are in `sim/journey.js`, and `test/journey.test.mjs` walks the whole valley to prove that nothing can be reached before the thing that opens it.
 
+**Changed again on 27 December 2026.** Dungeons are what open new countries now, and each one hands over the item that does it (Arthur: "very zelda and feels right"). The order:
+
+| Beat this | Get this | Which opens |
+| --- | --- | --- |
+| The Great Hive | Acorn sling | The drawbridge: ring the bell across the gap. The coast |
+| The Sunken Temple | Something for blown sand | The desert |
+| The Hourglass | Something for hot ground | The Kettle |
+| The Kettle | Something for cracked rock | The Mountain Gate |
+| The Windworks | Kite Tail | Cloudnest |
+
+- The green valley, the orchards and the thorny east are open from the start. Everything the smiths make is still worth having, for a better sword and better odds, but none of it is the only way through. **Until a dungeon is built, the older way past its country (in the table below) stays, so nobody gets stuck.** Only the coast has changed over so far.
+- Sir Reginald Peck used to have the winch handle. He has his garter now, which makes acorns hit twice as hard.
+- **What stops him explains itself.** The first time he meets something he can't pass, it goes on the map with a few words about what might be wanted. When he gets the thing, nothing lights up and nothing points at it: Arthur wants the player to work that out. `STOPS`, `find()` and `stops()` in `sim/journey.js`.
+
 | Country | What you'd want first | What's in the way | What gets you past |
 | --- | --- | --- | --- |
 | The green valley, the orchards, the thorny east | The wooden sword | Tougher monsters as you go east | |
-| The coast | Thorn, 5 hearts | The drawbridge is up | A winch handle, from Sir Reginald Peck on Windmill Hill |
+| The coast | Thorn, 5 hearts | The drawbridge is up, and its bell is on the far side | The acorn sling, from the Great Hive |
 | Glowcap Hollow | Thorn, 5 hearts | The smell hurts | A clothes peg, 35 buttons from Saffron |
 | Russet Wood | Thorn, 5 hearts | Tougher monsters | |
 | The desert | Thorn, 6 hearts | Blown sand hurts | Sand goggles, for 3 pearls from the coast. Professor Nettle |
@@ -271,7 +285,7 @@ The river runs from Silver Falls (E3) south through River Bend (E4), under Stone
 
 | Gate | Where | Opened by |
 | --- | --- | --- |
-| Hive door | G4 | Bramwell's smoker (quest step 3) |
+| Hive door | G4 | Bramwell's smoker, or anything else hot |
 | Beach road | C5, west side. A drawbridge with a bell across the gap | The acorn sling |
 | Mountain Gate | D3. Barred from the inside | The Diving Cap: swim under Silver Falls (E3) and open it from behind |
 | Cloudnest | E1. Warm air rising off the Summit | The Kite Tail and all five Golden Hours |
@@ -406,6 +420,8 @@ In the plans, `───` is open, `═══` needs a small key, `╫` needs so
 **Is about:** honey and fire. Wax melts, smoke calms, honey holds.
 **12 rooms, 2 small keys, 1 boss key.**
 
+**Built on 27 December 2026**, at `hive/`. Three things changed on the way: 2 Jackdaws guard the far side of the Drip Gallery (there are no Slugs yet), the hub has one floor and its bells hang over two honey pits, and a wall of honey jars stands in front of key 2 until the Rollerbeetle is tricked into it. Acorns never run out, because running out in a room that needs them is no fun.
+
 ```
                               [12 BOSS]
                                   ║ boss key
@@ -528,7 +544,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 
 | Boss | Health | Your sword by then | Full combos needed | Target time |
 | --- | --- | --- | --- | --- |
-| The Wasp Baroness | 72 | Wooden, 7 a combo | 11 | 2–3 min |
+| The Wasp Baroness | 120 | Wooden, 7 a combo | 17 | 2–3 min |
 | Old Barnacle | 120 | Thorn, 11 a combo | 11 | 3 min |
 | The Clockwork Cockerel | 132 | Thorn, 11 a combo | 12 | 3–4 min |
 | The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
@@ -536,8 +552,10 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 
 **The Wasp Baroness.** Enormous, wearing a stolen crown of wax.
 1. She dives along a line you can see. Honey the floor and she sticks for 3.5 s.
-2. *Below 48:* she dries the honey with her wings and calls 3 Hornets. Light a smoker to calm them, then use the wax: melted wax on the floor sets around her feet.
-3. *Below 24:* she drops the ceiling a slab at a time. Hit a falling slab back at her with a clean tail.
+2. *Below 80:* she dries the honey with her wings and calls 3 Hornets. Light a smoker, and get her to dive through the smoke.
+3. *Below 40:* she throws slabs of wax. Hit one back at her with the sword or a clean tail.
+
+She shakes herself free at each third, so no single chance can finish her. (Her health went up from 72 when a computer player got through it in half a minute.)
 
 **Old Barnacle.** A hermit crab the size of a house, wearing the temple's bell.
 1. The bell can't be hurt. When he slams, it rings, and he's dizzy if you make it ring twice: one sling shot in time with him.

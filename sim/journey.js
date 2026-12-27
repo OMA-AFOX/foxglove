@@ -25,24 +25,27 @@ export function peril(me, x, z) { if (me.free || haven(x, z, 1.5)) return null; 
 
 /** Things that change where he can go, and little extras found in chests */
 export const GEAR = {
-  winch: ['Winch handle', 'Lowers the drawbridge to the coast'], thorn: ['Thorn', 'A proper sword. Cuts through thorns'], peg: ['Clothes peg', 'For your nose. The hollow stops hurting'], goggles: ['Sand goggles', 'You can see in the desert'], boots: ['Kiln boots', 'You can walk on hot ground'], ember: ['Emberthorn', 'Breaks cracked rocks'],
+  sling: ['Acorn sling', 'Hits things a long way off. It takes whatever’s on your tail with it'],
+  sling2: ['Sir Reginald’s garter', 'Wonderfully stretchy. With a sling, your acorns would hit twice as hard'], smoker: ['Bee smoker', 'Bramwell’s own. It’ll soften wax'], thorn: ['Thorn', 'A proper sword. Cuts through thorns'], peg: ['Clothes peg', 'For your nose. The hollow stops hurting'], goggles: ['Sand goggles', 'You can see in the desert'], boots: ['Kiln boots', 'You can walk on hot ground'], ember: ['Emberthorn', 'Breaks cracked rocks'],
   springs: ['Springy boots', 'You run faster and roll further'], tunic: ['Padded tunic', 'Every hit hurts half a heart less'], whet: ['Whetstone', 'Every swing does 1 more damage'], whet2: ['Finer whetstone', 'Every swing does 2 more damage'], brush: ['Tail brush', '2 more swishes a dip, and a longer reach'], brush2: ['Better tail brush', '4 more swishes a dip, and a longer reach still'],
   bell: ['Bell charm', 'Rings near a hidden chest, and puts chests on your map'], scarf: ['Long scarf', 'After a knock, you’re safe for longer'], top: ['Spinning top', 'Your spin charges in half the time'], sleeve: ['Thorny sleeve', 'Anything that hits you gets hurt back'], lucky: ['Lucky button', 'Half as many buttons again from every monster'], feast: ['Second breakfast', 'Hearts heal you twice as much'], feather: ['A crow’s feather', 'From the top of everything. That’s as far as the road goes, for now'],
 };
 export const PARTS = { star: ['Star iron', 3], pearl: ['Pearl', 3], glass: ['Sun glass', 3], iron: ['Ember iron', 3] };
 export const CHAMPIONS = { reginald: ['Sir Reginald Peck', 'jackdaw', 9], sheila: ['Big Sheila', 'hornet', 11], baron: ['The Bin Lid Baron', 'guard', 4.5], nipper: ['Nipper Harris', 'potcrab', 6], dowager: ['The Dowager Morel', 'sporeling', 6], colonel: ['Colonel Conker', 'conker', 5], derek: ['Slightly Long Derek', 'adder', 4], auntie: ['Auntie Cinders', 'cinder', 3.6], norman: ['Abominable Norman', 'snowman', 4] };
+/** The ones inside the Hive, who don't count towards the nine */
+export const RESIDENTS = { roly: ['Roly', 'roller'], roland: ['Roland', 'roller'], baroness: ['The Wasp Baroness', 'baroness'] };
 
 /** He gets stronger only by what he finds, makes or buys, and by heart petals */
 const SWORDS = ['wooden', 'thorn', 'ember', 'sunthorn'];
-export const fresh = () => ({ petals: 0, buttons: 0, cider: 0, parts: { star: 0, pearl: 0, glass: 0, iron: 0 }, gear: new Set(), opened: new Set(), broken: new Set(), beaten: new Set(), bridge: false, free: false });
+export const fresh = () => ({ petals: 0, buttons: 0, cider: 0, parts: { star: 0, pearl: 0, glass: 0, iron: 0 }, gear: new Set(), opened: new Set(), broken: new Set(), beaten: new Set(), bridge: false, free: false, found: {} });
 export const store = (me) => ({ ...me, gear: [...me.gear], opened: [...me.opened], broken: [...me.broken], beaten: [...me.beaten] });
-export const restore = (o) => { const me = fresh(); for (const k of Object.keys(me)) if (o?.[k] !== undefined) me[k] = me[k] instanceof Set ? new Set(o[k]) : typeof me[k] === 'object' ? { ...me[k], ...o[k] } : o[k]; for (const c of CHESTS) if (me.opened.has(c.id) && GEAR[c.gives[0]]) { const k = c.gives[0]; me.gear.add(k); if (GEAR[`${k}2`] && CHESTS.filter((q) => q.gives[0] === k && me.opened.has(q.id)).length > 1) me.gear.add(`${k}2`); } /* chests can change what they hold, so nobody misses out */ return me; };
+export const restore = (o) => { const me = fresh(); for (const k of Object.keys(me)) if (o?.[k] !== undefined) me[k] = me[k] instanceof Set ? new Set(o[k]) : typeof me[k] === 'object' ? { ...me[k], ...o[k] } : o[k]; for (const c of CHESTS) if (me.opened.has(c.id) && GEAR[c.gives[0]]) { const k = c.gives[0]; me.gear.add(k); if (GEAR[`${k}2`] && CHESTS.filter((q) => q.gives[0] === k && me.opened.has(q.id)).length > 1) me.gear.add(`${k}2`); } /* chests can change what they hold, so nobody misses out */ if (me.gear.delete('winch') || (me.bridge && !me.gear.has('sling'))) me.bridge = false; /* the drawbridge used to have a handle. Now it has a bell, which wants a sling */ return me; };
 export const hearts = (me) => Math.min(10, 4 + Math.floor(me.petals / 4));
 export const blade = (me) => (me.gear.has('ember') ? 'ember' : me.gear.has('thorn') ? 'thorn' : 'wooden');
 export const coins = (me, most, champ) => Math.round((champ ? 20 : 1 + Math.floor(most / 7)) * (me.gear.has('lucky') ? 1.5 : 1));
 /** Puts what he's earned to work. feel is how he fights and move is how he walks; base is how they were */
 export function apply(me, g, feel, move, base) {
-  const has = (k) => me.gear.has(k), brush = has('brush2') ? 2 : has('brush') ? 1 : 0; g.full = hearts(me) * 2; g.hp = Math.min(g.hp, g.full); g.sword = blade(me); Object.assign(g.perks, { claw: has('whet2') ? 2 : has('whet') ? 1 : 0, tail: brush, scarf: has('scarf') ? 0.6 : 0, sleeve: has('sleeve') ? 1 : 0, feast: has('feast') ? 1 : 0, padded: has('tunic') ? 1 : 0 });
+  const has = (k) => me.gear.has(k), brush = has('brush2') ? 2 : has('brush') ? 1 : 0; g.full = hearts(me) * 2; g.hp = Math.min(g.hp, g.full); g.sword = blade(me); g.sling = has('sling'); Object.assign(g.perks, { strap: has('sling2') ? 1 : 0, claw: has('whet2') ? 2 : has('whet') ? 1 : 0, tail: brush, scarf: has('scarf') ? 0.6 : 0, sleeve: has('sleeve') ? 1 : 0, feast: has('feast') ? 1 : 0, padded: has('tunic') ? 1 : 0 });
   feel.tail = base.feel.tail + brush * 0.25; feel.hold = base.feel.hold * (has('top') ? 0.5 : 1); move.run = base.move.run * (has('springs') ? 1.1 : 1); move.rollLength = base.move.rollLength * (has('springs') ? 1.2 : 1);
 }
 
@@ -59,11 +62,20 @@ export function trade(me, who) { if (!canTrade(me, who)) return false; const [ge
 export function next(me, part) {
   const has = (k) => me.gear.has(k), o = [], bits = (k, where) => `${PARTS[k][0]}: ${me.parts[k]} of ${PARTS[k][1]}. ${where}`; if (part < 1) return ['Climb to the Great Sundial, north of the village.'];
   if (!has('thorn')) o.push(me.parts.star < 3 ? bits('star', 'In the orchards, at the Great Hive and at the Crow Camp') : `Take the star iron to Tansy in the Old Town${me.buttons < 40 ? `, with 40 buttons. You’ve got ${me.buttons}` : ''}.`);
-  if (!me.bridge) o.push(has('winch') ? 'Use the winch handle at the drawbridge, west of the Sheep Pasture.' : 'The drawbridge has lost its handle. Sir Reginald Peck has it, up on Windmill Hill.');
+  if (part < 2) o.unshift(has('sling') ? 'Somebody’s still sitting on the first Golden Hour, in the Great Hive.' : has('smoker') || me.broken.has('hive') ? 'The Great Hive is up the track from Bramwell’s.' : 'Find Bramwell the beekeeper, east of the orchards.'); else if (!me.bridge) o.unshift('You’ve a sling now. What was it you couldn’t reach?');
   if (me.bridge && !has('goggles')) o.push(me.parts.pearl < 3 ? bits('pearl', 'All along the coast') : 'Take the pearls to Professor Nettle on the Far Sandbar.');
   if (!has('peg')) o.push('Glowcap Hollow stinks. Saffron sells clothes pegs.'); if (has('goggles') && !has('boots')) o.push(me.parts.glass < 3 ? bits('glass', 'Out in the desert') : `Take the sun glass to Semolina in Sandwich, with 60 buttons.`);
   if (has('boots') && !has('ember')) o.push(me.parts.iron < 3 ? bits('iron', 'All round the Kettle') : 'Take the ember iron to Clinker in Little Scorching, with 100 buttons.'); if (has('ember') && ![...me.opened].includes('feather')) o.push(me.broken.has('gate') ? 'Carry fire up the mountain, and melt the ice on the way to the top.' : 'Break the rockfall at the Mountain Gate.'); return o;
 }
+
+/** What stops him, and where it goes on the map the first time it does: [name, what's needed, in as many words as it deserves] */
+export const STOPS = {
+  bridge: ['Drawbridge', 'There’s a bell on the far side'], hive: ['The Great Hive', 'The door’s full of wax'], swamp: ['Glowcap Hollow', 'Wants something for your nose'], desert: ['The desert', 'Wants something for your eyes'], ash: ['The Kettle', 'Too hot for these boots'], gate: ['Mountain Gate', 'Cracked rock. Too tough for your sword'], ice1: ['Ice', 'Wants a flame'], ice2: ['Ice', 'Wants a flame'], ice3: ['Ice', 'Wants a flame'], ice4: ['Ice', 'Wants a flame'],
+};
+/** Gives true the first time */
+export function find(me, k, x, z) { if (!STOPS[k] || me.found[k] || me.free) return false; me.found[k] = [Math.round(x), Math.round(z)]; return true; }
+/** Everything he's found that still stops him. Nothing's said when one of them stops being a problem: that's for him to work out */
+export const stops = (me) => Object.entries(me.found).filter(([k]) => STOPS[k] && !(k === 'bridge' ? me.bridge : k === 'hive' ? me.broken.has('hive') : PERILS[k] ? me.gear.has(PERILS[k].gear) : me.broken.has(k))).map(([k, [x, z]]) => ({ k, x, z, name: STOPS[k][0], hint: STOPS[k][1] }));
 
 /** Everything in the way that can be got rid of, as solid things. Gives back ways to hit it */
 export function barriers(me, place, news) {
@@ -72,9 +84,10 @@ export function barriers(me, place, news) {
   const sync = () => { for (const b of list) { b.gone = me.free || me.broken.has(b.of); b.solid.off = b.gone || b.melted; } }; sync();
   const drop = (b) => { if (b.gone || b.melted) return; b.melted = true; b.solid.off = true; news(['smash', b.x, b.y, b.z, b.kind]); const rest = list.filter((q) => q.of === b.of && !q.gone && !q.melted); if (rest.length <= Math.floor(list.filter((q) => q.of === b.of).length / 2)) { for (const q of rest) { q.melted = true; q.solid.off = true; news(['smash', q.x, q.y, q.z, q.kind]); } me.broken.add(b.of); } };
   const hit = (s, reach, wide, fn) => { let any = false; for (const b of list) { if (b.gone || b.melted) continue; const d = Math.hypot(b.x - s.x, b.z - s.z); if (d - b.r > reach) continue; const a = Math.atan2(b.z - s.z, b.x - s.x) - s.face; if (d - b.r > 0.3 && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) > wide) continue; fn(b); any = true; } return any; };
-  let tell = 0; const clang = (b, why) => { news(['clang', b.x, b.y, b.z]); if (tell <= 0) { tell = 4; news(['stuckAt', b.x, b.y + 1, b.z, why]); } };
+  let tell = 0; const clang = (b, why) => { news(['clang', b.x, b.y, b.z]); if (tell <= 0) { tell = 4; news(['stuckAt', b.x, b.y + 1, b.z, why, b.of]); } };
   return { list, sync, /** a blade lands */ swing(s, a, spin, reach) { const tier = { wooden: 0, thorn: 1, ember: 2, sunthorn: 3 }[blade(me)]; hit(s, reach, spin ? 4 : 0.9, (b) => { if (b.kind === 'thorns') { if (tier >= 1) drop(b); else clang(b, 'Too tough for a wooden sword. They’d burn, though'); } else if (b.kind === 'crack') { if (tier >= 2) drop(b); else clang(b, 'It’s cracked, but you need a much better sword'); } else clang(b, 'Solid ice. It needs a flame'); }); },
     /** the tail goes past, wearing something */ swish(s, coat, reach) { if (coat !== 'fire') return; hit(s, reach, 1.22, (b) => { if (b.kind !== 'crack') b.hot = Math.max(b.hot, 0.15); }); },
+    /** an acorn that's on fire sets light to what it hits */ shot(q) { if (q.coat !== 'fire') return false; for (const b of list) if (!b.gone && !b.melted && b.kind !== 'crack' && Math.hypot(b.x - q.x, b.z - q.z) < b.r + 0.5) { b.hot = Math.max(b.hot, 0.15); return true; } return false; },
     tick(dt) { tell -= dt; for (const b of list) if (b.hot > 0 && !b.melted) { if ((b.hot -= dt) <= 0) { drop(b); for (const q of list) if (!q.melted && !q.gone && q.of === b.of && Math.hypot(q.x - b.x, q.z - b.z) < 2.4) q.hot = Math.max(q.hot, 0.28); } } } };
 }
 export { square };

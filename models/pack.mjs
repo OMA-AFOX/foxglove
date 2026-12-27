@@ -5,7 +5,7 @@ import { MeshoptEncoder as E, MeshoptSimplifier as S } from 'meshoptimizer';
 await E.ready; await S.ready;
 
 /** The furthest anything may move, in metres. Whatever's seen close up gets less */
-const SLACK = { town: 0.006, lands: 0.006, wild: 0.005, loot: 0.004, folk: 0.003, play: 0.0022, fight: 0.003, props: 0.0014 }, FINE = 0.0008, NORMAL = 0.03, COLOUR = 0.04, STEPS = 16383;
+const SLACK = { town: 0.006, lands: 0.006, wild: 0.005, loot: 0.004, hive: 0.004, folk: 0.003, play: 0.0022, fight: 0.003, props: 0.0014 }, FINE = 0.0008, NORMAL = 0.03, COLOUR = 0.04, STEPS = 16383;
 export function pack(name, pieces) {
   const head = {}, chunks = []; let at = 0, before = 0, after = 0; const add = (a) => { const b = Buffer.from(a), pad = Buffer.alloc((4 - (b.length % 4)) % 4), start = at; chunks.push(b, pad); at += b.length + pad.length; return [start, b.length]; };
   for (const [piece, m] of Object.entries(pieces)) {

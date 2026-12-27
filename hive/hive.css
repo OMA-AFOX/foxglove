@@ -1,0 +1,7 @@
+/* Only what the Hive needs on top of the valley's own styles */
+body { background: #2a1206; } #wait { background: #7a3f0c; }
+#found { display: flex; align-items: center; min-height: 0; } #found .bit { width: 40px; margin: -4px -8px -4px 0; filter: drop-shadow(0 2px 2px #0008); } #found:empty { display: none; }
+#map canvas { width: min(92vw, calc((100vh - 120px) * 1.12)); cursor: default; }
+[data-card] #hint, [data-card] #sling, [data-card] #boss { visibility: hidden; } #fade { background: #2a1206; } #keys, #purse { text-shadow: 0 0 6px #3a1604, 0 1px 3px #3a1604; }
+/* She flies about at the top of the picture, so her name goes at the bottom */
+#boss { top: auto; bottom: 18px; } #toasts { bottom: 92px; }

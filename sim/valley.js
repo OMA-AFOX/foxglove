@@ -18,8 +18,12 @@ export function makePlace(land, solids = []) {
     floor: (x, z, y) => Math.max(deck(x, z, y) ?? -9, land.height(x, z)),
     wet: (x, z, y) => (deck(x, z, y) === undefined ? land.level(x, z) - land.height(x, z) : 0),
     surface(x, z, y) { if (deck(x, z, y) !== undefined) return 'wood'; if (land.level(x, z) - land.height(x, z) > 0.03) return 'water'; return land.made(x, z, 2) > 0.5 ? 'snow' : land.made(x, z, 0) > 0.4 ? 'stone' : land.made(x, z, 1) > 0.5 ? 'sand' : 'grass'; },
-    bump(s) {
+    /** Only the solid things, not the lie of the land. For acorns, which don't mind a river */
+    knock(s) {
       for (const p of cells.get(key(Math.floor(s.x / 4), Math.floor(s.z / 4))) ?? []) { if (p.off) continue; if (p.length === 3) { out(s, p[0], p[1], p[2] + WIDE); continue; } const [x, z, a, b, turn] = p, c = Math.cos(turn), n = Math.sin(turn), dx = s.x - x, dz = s.z - z, u = dx * c + dz * n, v = -dx * n + dz * c, cu = Math.max(-a, Math.min(a, u)), cv = Math.max(-b, Math.min(b, v)); let pu = u, pv = v; if (cu === u && cv === v) { if (a - Math.abs(u) < b - Math.abs(v)) pu = Math.sign(u || 1) * (a + WIDE); else pv = Math.sign(v || 1) * (b + WIDE); } else { const eu = u - cu, ev = v - cv, d = Math.hypot(eu, ev); if (d >= WIDE) continue; pu = cu + (eu / d) * WIDE; pv = cv + (ev / d) * WIDE; } s.x = x + pu * c - pv * n; s.z = z + pu * n + pv * c; }
+    },
+    bump(s) {
+      place.knock(s);
       // He can scramble up a bank to get out of the water
       const climb = land.level(s.x, s.z) > s.y - 1.4 && deck(s.x, s.z, s.y) === undefined && !s.up ? 3 : CLIMB; for (let round = 0; round < 2; round++) { const here = shut(s.x, s.z, s.y, climb); if (here > 0) break; let px = 0, pz = 0; for (const [a, b] of AROUND) { const e = shut(s.x + a * WIDE, s.z + b * WIDE, s.y, climb); if (e > 0) { const d = WIDE * (1 - here / (here - e)); if (Math.abs(a * d) > Math.abs(px)) px = a * d; if (Math.abs(b * d) > Math.abs(pz)) pz = b * d; } } if (!px && !pz) break; s.x -= px; s.z -= pz; }
       // Never leave him somewhere he shouldn't be

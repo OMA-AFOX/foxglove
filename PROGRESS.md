@@ -4,7 +4,8 @@
 1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Arthur chose **Nimbler**, now `PLAN` in `sim/feel.js` and used everywhere.
 2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): 69 squares, 22 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
 3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Arthur likes it at **Nimbler** as it stands, with damage numbers shown by default (24 December 2026).
-4. **Dungeons, bosses and where enemies stand,** once fighting feels good.
+4. **The Great Hive:** built on 27 December 2026, at [`hive/`](https://afox.im/experiments/foxglove/hive/), reached through its door in the valley. All 12 rooms, the acorn sling, the Roll Brothers, the Wasp Baroness and the first Golden Hour. **Waiting for Arthur to play it start to finish.**
+5. **Next, agreed with Arthur on 27 December 2026:** he plays the Hive and says what he'd change. Then finish **the first hour** as one piece (the opening, the valley, the Hive and what it opens) for him to play. After that the rest gets built without him, and he plays the finished game once.
 
 This replaces the order in SPEC.md section 19.
 
@@ -61,6 +62,17 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - The menu has "Open everything and just look round", which brings back the old free roaming, with story and sword choices.
 - A game is kept in `foxglove-journey`. The earlier preview's save isn't used, apart from sound and picture settings.
 
+## The Great Hive (27 December 2026)
+
+- `world/hive.js` is the floor plan in numbers: rooms, passages, holes, springs, who's home. `sim/hive.js` is every rule, with no drawing: doors, keys, candles, draughts, belts, crusts that sag, smokers, wheels, bells, cradles, saving. `sim/baroness.js` is the boss. It all runs on `sim/fight.js`.
+- `test/hive.test.mjs` has a computer player that finishes the whole dungeon using only the buttons a person has, from three different rolls of the dice, and again from seven saved places. It takes it about three and a half minutes. It needs no luck and never gets knocked out with a wooden sword and four hearts, so a person should be all right.
+- `view/comb.js` builds the walls and floors from the plan. `view/hive.js` draws everything else. `models/hive.mjs` is the sculptures. `ui/plan.js` is the map in there.
+- `makeValley` takes `indoors` now, which swaps the ground and the light for somebody else's. Use the same for the other dungeons. `view.view.lean` tips the camera towards a boss.
+- It shares the valley's saved game (`foxglove-journey`), under `hive`. It's a separate page, so going through the door loads it.
+- `hive/?still` gives you `__hive.go(seconds, { at: [x, z], hits: ['tail'] })`.
+- **The sling** works everywhere: `fling()` in `sim/fight.js`. Hold to aim, let go to fire. `g.targets` is what it leans towards and `g.onShot` is what gets hit.
+- Fixed along the way: after being knocked out once, he couldn't pick up hearts any more.
+
 ## How fighting works
 
 - `sim/fight.js` is all the rules, with no drawing. It runs on top of `sim/walk.js`. `sim/yard.js` is the test's corner of the valley, by the Stone Bridge.
@@ -72,7 +84,6 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - Speed: 10 to 13 ms a frame on Arthur's M2 MacBook.
 - Music. There are footsteps, birds, sea, wind and voices so far.
 - Inside the buildings. Doors don't open yet.
-- The Great Hive's wax door needs a closed version.
 - Side quests, teaspoons and petals, shop, rain, the night market.
 - Scenes for the end of each act (after the dungeons exist).
 
@@ -96,7 +107,7 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - [ ] **3** First enemies
 - [ ] **4** Village, people, shop, saving, map
 - [ ] **5** The rest of Act 1's land, day and night
-- [ ] **6** The Great Hive and the Wasp Baroness
+- [x] **6** The Great Hive and the Wasp Baroness
 - [ ] **7** Act 1's quests, music and polish. Arthur plays it
 - [ ] **8** Act 2: the beach and the Sunken Temple
 - [ ] **9** Act 3: the mountain and the Windworks
@@ -115,6 +126,9 @@ When something in SPEC.md changes, add a line here: the date, what changed and w
 - **24 December 2026.** From Arthur: the fox is now an arctic fox with a braver face, the Souldier has no face, and the graphics take a big step up. Models are now sculpted as smooth surfaces and baked to files (see `models/`), with proper materials, soft light and a shallow-focus camera. The opening of the story now gives an arctic fox a reason to care about daylight (a proposal).
 - **24 December 2026.** The Souldier's bone cross and white ribs are gone, after Arthur questioned them. Worn iron plates instead. His hands are dark iron gauntlets now, not glowing white.
 - **24 December 2026.** New title picture and thumbnail, after Arthur found the old ones uninspired: the Crow King steals the sun, and the fox isn't having it.
+
+- **27 December 2026.** From Arthur: dungeons open the next country, and give the item that does it. What stops you goes on the map with a hint the first time, and nothing points it out afterwards. SPEC.md section 7a has the new order. The winch handle is gone, and the drawbridge has a bell. Old games keep everything except a lowered drawbridge.
+- **27 December 2026.** Acorns never run out. The Wasp Baroness went from 72 health to 120.
 
 ## Known problems
 

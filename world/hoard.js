@@ -2,7 +2,7 @@
 export const CHESTS = [
   {id: 'first', square: 'D7', x: 105.8, z: 196.53, gives: ['buttons', 15]},
   {id: 'meadow', square: 'D4', x: 100.52, z: 125.57, gives: ['buttons', 20]},
-  {id: 'mill', square: 'C4', x: 71.04, z: 126.49, gives: ['winch'], champ: 'reginald'},
+  {id: 'mill', square: 'C4', x: 71.04, z: 126.49, gives: ['sling2'], champ: 'reginald'},
   {id: 'bend', square: 'E4', x: 137.59, z: 107.82, gives: ['petal']},
   {id: 'dial', square: 'D5', x: 97.75, z: 139.57, gives: ['petal']},
   {id: 'farm', square: 'C6', x: 92.08, z: 189.74, gives: ['buttons', 20]},

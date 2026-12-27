@@ -1,5 +1,5 @@
-// Chests, what's in the way of them, and the drawbridge's winch. Ground level is y = 0.
-import { abs, at, ball, box, bumpy, carve, clamp, cos, drum, egg, hypot, limb, max, meet, melt, min, noise, part, ring, sin, tube, turn } from './clay.mjs';
+// Chests, what's in the way of them, and the drawbridge's bell. Ground level is y = 0.
+import { abs, at, ball, box, bumpy, carve, clamp, cos, drum, egg, hypot, limb, max, meet, melt, min, noise, part, ring, sin, tube, turn, turned } from './clay.mjs';
 import { b, planks, span } from './town.mjs';
 
 const GOLD = '#E8B23A', OAK = (x, y, z) => ['#8E5230', '#5E3320', clamp(0.4 + noise(x * 6, y * 9, z * 6) * 0.5)];
@@ -16,5 +16,9 @@ export const PIECES = {
   thorns: [[part('wood', (x, y, z) => ['#4A2140', '#7A3A5C', clamp(0.2 + y * 0.6 + noise(x * 4, y * 4, z * 4) * 0.3)], melt(0.03, ...stems)), part('bone', (x, y) => ['#D9A0B8', '#FFE9EE', clamp(y)], melt(0.004, ...spikes)), part('leaf', '#5B2F63', melt(0.004, ...Array.from({ length: 12 }, (_, i) => at(turn(egg(0.12, 0.03, 0.08), 0.5 * sin(i), i, 0.4), cos(i * 2.4) * 0.55, 0.45 + 0.6 * abs(sin(i * 1.7)), sin(i * 2.4) * 0.55))))], 0.04, span(1.15, -0.1, 1.45), { ao: 0.3 }],
   crack: [[part('stone', (x, y, z, g) => (seams(x, y, z) < 0.045 ? '#2B2430' : ['#8A7E86', '#C9BDB4', clamp(0.35 + g[1] * 0.35 + noise(x * 2, y * 2, z * 2) * 0.35)]), carve(chunk(0, 0.78, 0.85), 0.02, (x, y, z) => (seams(x, y, z) - 0.03) * 0.5))], 0.05, span(1.3, -0.1, 2.0), { ao: 0.35 }],
   ice: [[part('eye', (x, y, z) => ['#6FB6EA', '#EAFBFF', clamp(0.25 + y * 0.45 + noise(x * 2, y * 2, z * 2) * 0.3)], chunk(1.3, 0.74, 0.95)), part('plain', '#FBFDFF', bumpy(at(egg(0.95, 0.16, 0.85), 0, 0.02, 0), (x, y, z) => 0.04 * noise(x * 4, y * 4, z * 4)))], 0.052, span(1.3, -0.12, 2.25), { ao: 0.25 }],
-  winch: [[part('wood', OAK, planks(melt(0.01, b(-0.45, 0.45, 0, 0.09, 0.5, 0.3, 0.03), b(0.45, 0.45, 0, 0.09, 0.5, 0.3, 0.03), b(0, 0.05, 0, 0.7, 0.07, 0.42, 0.02)), 5)), part('cloth', '#D9B56A', bumpy(at(turn(drum(0.24, 0.36, 0.03), 0, 0, 1.5708), 0, 0.72, 0), (x) => 0.02 * sin(x * 60))), part('steel', '#7A8088', melt(0.01, at(turn(ring(0.22, 0.035), 0, 0, 1.5708), 0.62, 0.72, 0), limb([-0.7, 0.72, 0], [0.7, 0.72, 0], 0.04)))], 0.032, span(0.95, -0.05, 1.15, 0.55), { ao: 0.25 }],
+  // The bell across the gap, hung from a post so that anybody can see it and nobody can reach it
+  bellpost: [[part('wood', OAK, planks(melt(0.03, b(0, 1.35, 0, 0.13, 1.4, 0.13, 0.03), b(0.42, 2.62, 0, 0.62, 0.1, 0.1, 0.03), limb([0.05, 1.95, 0], [0.55, 2.55, 0], 0.07)), 5, 'y')), part('stone', '#A79C98', bumpy(at(ball(0.42), 0, -0.05, 0), (x, y, z) => 0.05 * noise(x * 4, y * 4, z * 4)))], 0.034, [[-0.5, -0.1, -0.5], [1.12, 2.86, 0.5]], { ao: 0.25 }],
+  bigbell: [[part('gold', (x, y) => ['#C07A12', '#FFD766', clamp(0.9 + y * 0.8)], carve(turned([-0.95, 0.52, 0.52], [-0.82, 0.43, 0.43], [-0.5, 0.32, 0.32], [-0.2, 0.26, 0.26], [-0.06, 0.12, 0.12]), 0.02, turned([-1.1, 0.46, 0.46], [-0.8, 0.36, 0.36], [-0.4, 0.22, 0.22], [-0.24, 0.1, 0.1]))), part('steel', '#5B4A50', melt(0.01, at(ring(0.075, 0.03), 0, 0.0, 0), limb([0, -0.3, 0], [0, -0.96, 0], 0.03), at(ball(0.11), 0, -1.0, 0))), part('cloth', '#C8402F', at(ring(0.33, 0.035, 1.6), 0, -0.52, 0))], 0.034, [[-0.6, -1.15, -0.6], [0.6, 0.16, 0.6]], { ao: 0.2 }],
+  // The wax in the Great Hive's front door
+  plug: [[part('plain', (x, y, z) => ['#F2C25A', '#FFE9B0', clamp(0.4 + noise(x * 2.4, y * 2.4, z * 2.4) * 0.5)], melt(0.08, egg(0.74, 1.12, 0.42), ...[-0.45, -0.2, 0.08, 0.34].map((x, i) => limb([x, 0.55 - abs(x), 0.3], [x, -0.25 - 0.3 * (i % 2), 0.4], 0.1, 0.08))))], 0.05, [[-0.85, -1.2, -0.5], [0.85, 1.25, 0.6]], { ao: 0.2 }],
 };

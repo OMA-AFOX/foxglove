@@ -1,0 +1,2 @@
+// What colour each room's floor and walls are, for the picture and for the map.
+export const TINTS = { front: ['#F4D59E', '#E69729'], pantry: ['#EFC595', '#CF7629'], candle: ['#AFA0CA', '#5F4C94'], hub: ['#F2D89F', '#E59720'], drip: ['#EBBB7C', '#CE7317'], sort: ['#D6DCA8', '#8A9A34'], smoke: ['#DAC2B3', '#A77053'], barracks: ['#E8B18F', '#BF5D2C'], combs: ['#F1DDA8', '#DEA227'], stair: ['#EEC2B6', '#C5675A'], nursery: ['#C6E0CC', '#5B9E86'], throne: ['#D6BADC', '#84479C'] };
