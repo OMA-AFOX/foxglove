@@ -1,6 +1,7 @@
 // Everything that stands in the valley. furnish(land) gives a list of { k, x, y, z, turn, size, lean }, the same every time.
 import { CHESTS, PENS } from './hoard.js';
 import { PEOPLE, POSTS, SIGNS } from './people.js';
+import { BRAZIER, FAIR, FOLD, GALLERY, HIDES, WALLS } from '../sim/errands.js';
 import { CLEAR, DECKS, DEEP, STONES, WIDE, area } from './plan.js';
 
 /** Where each model lives, and how solid it is: r for round things, box for square ones (half width, half depth) */
@@ -104,6 +105,8 @@ export function furnish(land, bare = false) {
   if (!bare) for (let i = all.length - 1; i >= wild; i--) if (hiding(all[i].k, all[i].x, all[i].z, all[i].size)) all.splice(i, 1);
   // Walled gardens with no gate. Nothing grows in the way
   if (!bare) for (const [x, z] of PENS) { for (let i = all.length - 1; i >= wild; i--) if (Math.hypot(all[i].x - x, all[i].z - z) < 3.4) all.splice(i, 1); for (const s of [-1, 1]) for (const u of [-1.02, 1.02]) { add('wall', x + u, z + s * 2.05, 0); add('wall', x + s * 2.05, z + u, Q); } }
+  // Room for the errands: the sheepfold, the fire by the footbridge, the fair and the hiding places
+  if (!bare) { const keep = [[FOLD.x, FOLD.z, 3.4], [FOLD.x, FOLD.z + 3, 2.8], [...BRAZIER, 1.6], [GALLERY.x, GALLERY.z - 2.5, 4.6], [GALLERY.x, GALLERY.z + 2, 4.6], [GALLERY.x, GALLERY.z + 6, 4], ...FAIR.stalls.map(([x, z]) => [x, z, 2]), ...FAIR.bunting.map(([x, z]) => [x, z, 1.6]), ...HIDES.flat().map(([x, z]) => [x, z, 1])]; for (let i = all.length - 1; i >= wild; i--) if (all[i].wild && keep.some(([x, z, r]) => Math.hypot(all[i].x - x, all[i].z - z) < r + (TALL[all[i].k]?.[1] ?? 0.2) * all[i].size * 0.6)) all.splice(i, 1); for (const [x, z, t] of WALLS) add('wall', x, z, t ? Q : 0); add('fire', ...BRAZIER); for (const u of [-1.5, -0.5, 0.5, 1.5]) add('fence', GALLERY.x + u - 0.5, GALLERY.z - 1.5); /* the counter */ }
   // Apples on every other tree, and sails on the mills
   all.filter((t) => t.k === 'tree').forEach((t, i) => { if (i % 2 === 0 || (t.x > 160 && t.x < 194)) all.push({ ...t, k: 'apples' }); });
   return all;

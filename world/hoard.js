@@ -15,7 +15,7 @@ export const CHESTS = [
   {id: 'gate4', square: 'F4', x: 162.66, z: 112.14, gives: ['buttons', 40]},
   {id: 'camp', square: 'H5', x: 226.44, z: 130.49, gives: ['star'], champ: 'baron'},
   {id: 'maze', square: 'H4', x: 254.44, z: 102.25, gives: ['scarf']},
-  {id: 'grave', square: 'H6', x: 230.08, z: 161.86, gives: ['petal']},
+  {id: 'grave', square: 'H6', x: 230.08, z: 161.86, gives: ['buttons', 60]},
   {id: 'storm', square: 'H3', x: 226.9, z: 67.63, gives: ['buttons', 60]},
   {id: 'pools', square: 'B6', x: 57.78, z: 186.57, gives: ['pearl']},
   {id: 'lagoon', square: 'A5', x: 10.69, z: 139.94, gives: ['pearl']},
@@ -52,7 +52,7 @@ export const CHESTS = [
   {id: 'feather', square: 'E1', x: 148.17, z: 6.37, gives: ['feather']},
   {id: 'light', square: 'E7', x: 152.26, z: 198.92, gives: ['petal']},
   {id: 'yard', square: 'C6', x: 85.44, z: 161.59, gives: ['feast']},
-  {id: 'bees', square: 'G5', x: 221.75, z: 139.6, gives: ['petal']},
+  {id: 'bees', square: 'G5', x: 221.75, z: 139.6, gives: ['buttons', 90]},
   {id: 'garden', square: 'D4', x: 118.43, z: 102.36, gives: ['buttons', 80]},
 ];
 /** of is what each one belongs to: a chest it rings, or a way through */

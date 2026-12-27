@@ -4,8 +4,8 @@
 1. **Movement test:** built, at [`feel/`](https://afox.im/experiments/foxglove/feel/) (not linked from anywhere). Arthur chose **Nimbler**, now `PLAN` in `sim/feel.js` and used everywhere.
 2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): 69 squares, 22 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
 3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Arthur likes it at **Nimbler** as it stands, with damage numbers shown by default (24 December 2026).
-4. **The Great Hive:** built on 27 December 2026, at [`hive/`](https://afox.im/experiments/foxglove/hive/), reached through its door in the valley. All 12 rooms, the acorn sling, the Roll Brothers, the Wasp Baroness and the first Golden Hour. **Waiting for Arthur to play it start to finish.**
-5. **Next, agreed with Arthur on 27 December 2026:** he plays the Hive and says what he'd change. Then finish **the first hour** as one piece (the opening, the valley, the Hive and what it opens) for him to play. After that the rest gets built without him, and he plays the finished game once.
+4. **The Great Hive:** built on 27 December 2026 and enjoyed by Arthur (15 minutes from a new game), at [`hive/`](https://afox.im/experiments/foxglove/hive/), reached through its door in the valley. All 12 rooms, the acorn sling, the Roll Brothers, the Wasp Baroness and the first Golden Hour.
+5. **The first hour** is ready for Arthur to play from a new game (27 December 2026): the opening, the errands below, the Hive, the Honey Fair, the drawbridge and the coast with the springy boots. After that the rest gets built without him, and he plays the finished game once.
 
 This replaces the order in SPEC.md section 19.
 
@@ -72,6 +72,14 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - `hive/?still` gives you `__hive.go(seconds, { at: [x, z], hits: ['tail'] })`.
 - **The sling** works everywhere: `fling()` in `sim/fight.js`. Hold to aim, let go to fire. `g.targets` is what it leans towards and `g.onShot` is what gets hit.
 - Fixed along the way: after being knocked out once, he couldn't pick up hearts any more.
+
+## The errands (27 December 2026)
+
+- `sim/errands.js` is the rules and `valley/errands.js` shows them: Pip and Fig's hide and seek (four places along the road to the Hive, 100 buttons and a kite), Dray's sheep (a petal), Morwenna's lamp (a petal, and a lighthouse beam at night), and the Honey Fair when he's first back in the village with an hour (the bell charm, stalls that stay, and Wick's shooting gallery: 20 acorns, 14 ducks for the prize).
+- How far each has got is `mine.errands`. The satchel's note has the clues.
+- Old Pike hands over the wooden sword at the start.
+- `prize()` in `valley/page.js` is the way to give him anything: he holds it up, with its music.
+- Acorns fly over anything low.
 
 ## Saving (27 December 2026)
 

@@ -28,3 +28,4 @@ section { position: fixed; inset: 0; z-index: 3; display: grid; place-content: c
 /* Controls */
 #moves > div { width: min(560px, calc(100vw - 32px)); } #moves .shut { background: #3b2430; color: #fff6e3; } #moves .shut:hover { background: #57364a; } #buttons, #keep { background: #ffe08a; }
 [data-panel] #keys { opacity: 0 !important; }
+#score { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); padding: 6px 20px; border-radius: 999px; background: #fff6e3; color: #3b2430; font-size: 26px; font-weight: 800; pointer-events: none; }
