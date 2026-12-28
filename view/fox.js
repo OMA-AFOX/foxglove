@@ -1,7 +1,7 @@
 // The hero: an arctic fox on two legs, with a sword, a scarf-cape and a tail that matters. Faces along +x, boots at y = 0,
 // 1.75 tall plus ears. The pieces are sculpted in models/fox.mjs. Load them first: makeFox((await load('fox')).fox).
 import { joint } from './kit.js';
-import { CanvasTexture, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, TorusGeometry } from '../vendor/three.js';
+import { BoxGeometry, CanvasTexture, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, TorusGeometry } from '../vendor/three.js';
 import { THIN, bendy, mirror, solid } from './stuff.js';
 
 /** The eyes are painted, so they stay crisp however close you get */
@@ -33,6 +33,11 @@ export function makeFox(p, out = 0) {
 
 /** A brass spring under each boot, for the springy boots */
 export function coils(f) { const ring = new TorusGeometry(0.088, 0.02, 7, 16).rotateX(Math.PI / 2 + 0.16), brass = new MeshStandardMaterial({ color: '#F2B632', metalness: 0.75, roughness: 0.3, emissive: '#5a3a00' }); return f.legs.map(({ knee }) => { const g = new Group(); for (let i = 0; i < 4; i++) { const m = new Mesh(ring, brass); m.position.y = -0.02 - i * 0.048; m.castShadow = true; g.add(m); } g.position.set(0.035, -0.335, 0); knee.add(g); return g; }); }
+
+/** The diver's goggles, pushed up on his forehead */
+export function goggles(f) { const g = new Group(), brass = new MeshStandardMaterial({ color: '#D99A2B', metalness: 0.6, roughness: 0.35 }), glass = new MeshStandardMaterial({ color: '#6FD6E8', roughness: 0.06, emissive: '#0E4F5C' }), strap = new MeshStandardMaterial({ color: '#6A3A20', roughness: 0.8 }); for (const s of [1, -1]) { const rim = new Mesh(new TorusGeometry(0.075, 0.024, 8, 22), brass), pane = new Mesh(new CylinderGeometry(0.07, 0.07, 0.024, 20).rotateX(Math.PI / 2), glass), eye = new Group(); eye.add(rim, pane); eye.position.set(0.19, 0.2, 0.09 * s); eye.rotation.set(0, Math.PI / 2 - 0.42 * s, 0); eye.rotation.order = 'YXZ'; eye.rotation.x = -0.75; rim.castShadow = true; g.add(eye); } const bridge = new Mesh(new BoxGeometry(0.03, 0.03, 0.05), brass); bridge.position.set(0.215, 0.205, 0); const band = new Mesh(new TorusGeometry(0.232, 0.021, 6, 36).rotateX(Math.PI / 2), strap); band.position.set(-0.012, 0.165, 0); band.rotation.z = 0.16; band.scale.set(0.98, 1, 1.02); g.add(bridge, band); f.head.add(g); return g; }
+/** The kiln boots: great thick things, with soles like doorsteps */
+export function kilns(f) { const red = new MeshStandardMaterial({ color: '#B23A22', roughness: 0.55 }), sole = new MeshStandardMaterial({ color: '#2B2024', roughness: 0.9 }), brass = new MeshStandardMaterial({ color: '#E3A62E', metalness: 0.6, roughness: 0.35 }); return f.legs.map(({ knee }) => { const g = new Group(), put = (geo, m, x, y, z) => { const o = new Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; }; put(new CylinderGeometry(0.118, 0.104, 0.2, 16), red, 0, -0.17, 0); put(new TorusGeometry(0.114, 0.03, 8, 20).rotateX(Math.PI / 2), brass, 0, -0.075, 0); put(new BoxGeometry(0.27, 0.075, 0.2), sole, 0.045, -0.318, 0); const toe = put(new CylinderGeometry(0.1, 0.108, 0.1, 16), red, 0.09, -0.245, 0); toe.scale.set(1.05, 1, 0.95); put(new BoxGeometry(0.06, 0.05, 0.19), brass, 0.165, -0.27, 0); knee.add(g); return g; }); }
 
 /** The padded tunic: fat quilted rolls, like a sensible winter coat */
 export function padding(f) { const g = new Group(), cloth = new MeshStandardMaterial({ color: '#E2A52C', roughness: 0.85 }), seam = new MeshStandardMaterial({ color: '#8E5A16', roughness: 0.9 }); [[0.03, 0.185, 0.066], [0.125, 0.18, 0.068], [0.22, 0.172, 0.066], [0.305, 0.15, 0.058]].forEach(([y, r, w], i) => { const m = new Mesh(new TorusGeometry(r, w, 10, 26).rotateX(Math.PI / 2), cloth); m.position.y = y; m.castShadow = true; g.add(m); if (i) { const s = new Mesh(new TorusGeometry(r + w * 0.62, 0.012, 5, 26).rotateX(Math.PI / 2), seam); s.position.y = y - 0.047; g.add(s); } }); g.scale.set(1, 1, 1.12); f.chest.add(g); return g; }

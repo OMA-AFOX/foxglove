@@ -49,6 +49,18 @@ TUNES = {
    A=('r E5 A5 C#6*3 B5*2 | A5*4 F#5*4 | r D5 F#5 A5*3 B5*2 | E5*6 r*2 | r E5 A5 C#6*3 E6*2 | D6*3 C#6 B5*4 | A5*2 B5 C#6 B5*2 G#5*2 | A5*6 r*2', ['A', 'F#m7', 'D', 'A', 'A', 'Bm7', 'D E7', 'A']),
    B=('F#6*3 E6 D6*2 A5*2 | E6*6 r*2 | D6*3 C#6 B5*2 F#5*2 | C#6*6 r*2 | F#6*3 E6 D6*2 A5*2 | E6*3 C#6 A5*4 | B5*2 C#6*2 D6*2 B5*2 | G#5*4 E5*4', ['D', 'A', 'Bm', 'F#m', 'D', 'A', 'Bm7', 'E7'])),
   loop=['A', O('B', lead='flute', octave=-1), O('A', lead='vibes', answer='steel')]),
+ # Under the lagoon: the main theme, slowly, from a long way down
+ 'deep': dict(bpm=68, steps=8, beat_steps=2, lead='vibes', comp='box', last='E', low='bass', room=4.2, pad=0.13, comp_vol=0.09, bass_vol=0.32, **walk((0, 0, 7), stabs=[(1, 1), (3, 1), (5, 1), (7, 1)]),
+  drums=dict(main=dict(block='......o.', boom='o.......')), tunes=dict(
+   A=('E5*2 B5*2 A#5 B5 C#6*2 | B5*6 r*2 | G#5*2 F#5*2 E5*2 C#5*2 | F#5*6 r*2 | E5*2 B5*2 A#5 B5 D#6*2 | C#6*4 G#5*4 | A5*2 G#5*2 F#5*2 B4*2 | E5*6 r*2', ['E', 'C#m', 'A', 'F#', 'E', 'C#m', 'A B', 'E']),
+   B=('C#6*3 B5 G#5*4 | A5*3 G#5 E5*4 | F#5*2 A5*2 C#6*2 B5*2 | G#5*6 r*2 | C#6*3 D#6 E6*4 | D#6*2 B5*2 F#5*4 | A5*2 C#6*2 B5*2 A5*2 | B5*4 r*4', ['C#m', 'A', 'F#m', 'G#m', 'C#m', 'B', 'A', 'B'])),
+  loop=['A', O('B', lead='flute', octave=-1, answer='bells'), O('A', lead='whistle', octave=-1, answer='vibes')]),
+ # The Hourglass: everything wound up, and slightly late
+ 'ticking': dict(bpm=120, steps=8, beat_steps=2, lead='clarinet', comp='pizz', last='Bm', room=1.7, comp_vol=0.17, bass_vol=0.44, **walk((0, 0, 1), (4, 2, 1), (7, 'to', 1), stabs=[(2, 1), (6, 1)]),
+  drums=dict(main=dict(block='x...o...', shaker='..o...o.')), tunes=dict(
+   A=('B5 r F#5 B5 C#6 r D6 r | C#6 B5 A#5 B5 F#5*2 r*2 | G5 r B5 r E6 r D6 r | C#6*2 A#5*2 F#5*2 r*2 | B5 r F#5 B5 C#6 r D6 r | E6 D6 C#6 D6 B5*2 r*2 | G5 B5 E6 D6 C#6 A#5 F#5 A#5 | B5*2 r*2 F#5 B5 r*2', ['Bm', 'Bm', 'Em', 'F#7', 'Bm', 'G', 'Em F#7', 'Bm']),
+   B=('D6*3 C#6 A5*2 F#5*2 | E6*3 D6 C#6*4 | G6*2 F#6*2 E6*2 B5*2 | F#6*6 r*2 | D6*3 C#6 A5*2 F#5*2 | B5*2 D6*2 G6*4 | F#6 E6 D6 C#6 E6 D6 C#6 B5 | A#5*4 C#6*2 F#6*2', ['D', 'A', 'Em', 'Bm', 'D', 'G', 'Em', 'F#7'])),
+  loop=['A', O('A', lead='marimba', answer='pizz'), O('B', lead='fiddle', octave=-1), O('A', **{'with': 'box'}), O('B', lead='whistle', octave=-1, answer='bells')]),
  # The mountain
  'highwind': dict(bpm=76, steps=8, beat_steps=2, lead='whistle', comp='vibes', last='Dm', low='bass', room=3.6, pad=0.12, comp_vol=0.08, bass_vol=0.34, **walk((0, 0, 7), stabs=[(2, 2), (6, 2)]),
   drums=dict(main=dict(boom='o.....o.')), tunes=dict(

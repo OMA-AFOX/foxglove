@@ -7,7 +7,7 @@ import { time } from './world.js';
 
 const hash = (n) => { const s = Math.sin(n * 91.7) * 4375.5; return s - Math.floor(s); }, NOTES = ['#4FC3F7', '#FFD23F', '#FF6E86'], calm = (dt, slow) => 1 - Math.exp(-dt / slow);
 /** A heart to hold up, rounder and bigger than the ones enemies drop */
-function bigHeart() {
+export function bigHeart() {
   const N = 64, R = 20, p = [], ix = []; for (let j = 0; j <= R; j++) for (let i = 0; i <= N; i++) { const u = (i / N) * 6.2832, v = (j / R - 0.5) * 3.1416, c = Math.max(0, Math.cos(v)) ** 0.8, x = 16 * Math.sin(u) ** 3, y = 13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u); p.push(x * 0.031 * c, (y + 2) * 0.031 * c, Math.sin(v) * 0.24); } for (let j = 0; j < R; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + N + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
   const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3)); g.setIndex(ix); g.computeVertexNormals(); return g;
 }

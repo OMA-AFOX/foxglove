@@ -1,5 +1,5 @@
 // The fox in motion: standing, running, rolling, landing and leaning into turns, all blended. Reads the game, never changes it.
-import { coils, padding, pose } from './fox.js';
+import { coils, goggles, kilns, padding, pose } from './fox.js';
 
 const to = (j, x, y, z, w) => { const r = j.rotation; r.x += (x - r.x) * w; r.y += (y - r.y) * w; r.z += (z - r.z) * w; }, calm = (now, want, dt, slow) => now + (want - now) * (1 - Math.exp(-dt / slow)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -18,14 +18,14 @@ function draw(f, k, w) { const [right, left] = f.arms; to(left.shoulder, 0, 0, 1
 function charge(f, s, t) { const w = ease(0.12, 0.28, s.charge), [right] = f.arms, q = s.ready ? Math.sin(t * 60) * 0.03 : 0; f.hips.position.y -= 0.07 * w; to(right.shoulder, -0.15 + q, -1.9, 1.35, w); to(right.elbow, 0, 0, 0.25, w); f.sword.rotation.x += -f.sword.rotation.x * w; f.sword.rotation.z += (-2.95 - f.sword.rotation.z) * w; to(f.chest, 0, -0.55, -0.08, w); to(f.head, 0, 0.5, 0.08, w); }
 
 export function mover(f) {
-  let going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0, lift = 0, coat = null, springs = null, hop = 9;
+  let going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0, lift = 0, coat = null, springs = null, specs = null, kiln = null, hop = 9;
   /** s is where he is now: x, y, z, face, pace, ran, rolling, up. feel is how he's set up to move */
   return {
     land(hard) { squash = Math.min(1, 0.35 + hard * 0.09); },
     show(s, feel, t, dt) {
       const [right, left] = f.arms, [rl, ll] = f.legs, quick = Math.min(1.25, s.pace / 5.2); facing ??= s.face; const swing = wrap(s.face - facing) / Math.max(dt, 1e-3); facing = s.face;
       going = calm(going, s.up ? 0.75 : Math.min(1, s.pace / 2.2), dt, 0.045); bank = calm(bank, Math.max(-1, Math.min(1, swing / 9)) * Math.min(1, s.pace / 4), dt, 0.06); squash = calm(squash, 0, dt, 0.075); wind = calm(wind, Math.min(1, s.pace / 5), dt, 0.16);
-      pose(f, 'stand', t); f.root.position.set(s.x, s.y, s.z); if (feel.padded) coat ??= padding(f); if (coat) coat.visible = !!feel.padded; f.tail[0].scale.setScalar(feel.fluffy ? 1.38 : 1); f.cape[0].scale.set(1, feel.scarf ? 1.5 : 1, feel.scarf ? 1.12 : 1); if (feel.springs) springs ??= coils(f); if (springs) springs.forEach((c) => { c.visible = !!feel.springs; }); f.root.rotation.set(0, -s.face, 0);
+      pose(f, 'stand', t); f.root.position.set(s.x, s.y, s.z); if (feel.padded) coat ??= padding(f); if (coat) coat.visible = !!feel.padded; f.tail[0].scale.setScalar(feel.fluffy ? 1.38 : 1); f.cape[0].scale.set(1, feel.scarf ? 1.5 : 1, feel.scarf ? 1.12 : 1); if (feel.springs) springs ??= coils(f); if (springs) springs.forEach((c) => { c.visible = !!feel.springs; }); if (feel.goggles) specs ??= goggles(f); if (specs) specs.visible = !!feel.goggles; if (feel.kiln) kiln ??= kilns(f); if (kiln) kiln.forEach((c) => { c.visible = !!feel.kiln; }); f.root.rotation.set(0, -s.face, 0);
       const w = going, p = (s.ran / 1.9) * 6.283, a = Math.sin(p), b = -a, up = Math.cos(p), air = s.up ? 1 : 0, reach = 0.72 + 0.3 * quick;
       f.hips.position.y += (f.tall - 0.075 + 0.1 * a * a - f.hips.position.y) * w; to(f.hips, bank * 0.3, 0.16 * a, -0.2 * quick, w); to(f.chest, bank * 0.08, -0.34 * a, -0.1, w); to(f.head, -bank * 0.16, 0.18 * a, 0.24 * quick, w);
       // Each knee folds as its leg comes forward

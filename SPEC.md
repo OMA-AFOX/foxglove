@@ -212,8 +212,8 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 | Beat this | Get this | Which opens |
 | --- | --- | --- |
 | The Great Hive | Acorn sling | The drawbridge: ring the bell across the gap. The coast |
-| The Sunken Temple | Something for blown sand | The desert |
-| The Hourglass | Something for hot ground | The Kettle |
+| The Sunken Temple | Diver’s goggles | The desert |
+| The Hourglass | Kiln boots | The Kettle |
 | The Kettle | Something for cracked rock | The Mountain Gate |
 | The Windworks | Kite Tail | Cloudnest |
 
@@ -227,12 +227,13 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 | The coast | Thorn, 5 hearts | The drawbridge is up, and its bell is on the far side | The acorn sling, from the Great Hive |
 | Glowcap Hollow | Thorn, 5 hearts | The smell hurts | A clothes peg, 35 buttons from Saffron |
 | Russet Wood | Thorn, 5 hearts | Tougher monsters | |
-| The desert | Thorn, 6 hearts | Blown sand hurts | Sand goggles, for 3 pearls from the coast. Professor Nettle |
-| The Kettle | Thorn, 6 hearts | Hot ground hurts | Kiln boots, for 3 sun glass from the desert and 60 buttons. Semolina |
+| The desert | Thorn, 6 hearts | Blown sand hurts | Diver’s goggles, from the Sunken Temple |
+| The Kettle | Thorn, 6 hearts | Hot ground hurts | Kiln boots, from the Hourglass |
 | The mountain | Emberthorn, 6 hearts | A rockfall at the Mountain Gate | Emberthorn, for 3 ember iron from the Kettle and 100 buttons. Clinker |
 | The snowfields | Emberthorn, 6 hearts | Walls of ice | Fire, carried up on the tail |
 
 - **Three sorts of barrier.** Thorns burn, or fall to the sword Thorn (3 star iron and 40 buttons, from Tansy). Cracked rock needs Emberthorn. Ice only melts. They also ring some of the chests.
+- **Swaps you can do without** (27 December 2026, now that the goggles and boots are in dungeons): 3 pearls to Professor Nettle for the **pearl bubble**, which takes one knock for you and comes back after 20 seconds. 3 sun glass and 60 buttons to Semolina for the **sun glass hilt**: with full hearts, the third swing throws a slice of light for 4 damage.
 - **Upgrades:** two whetstones (1 more damage a swing each), two tail brushes (2 more swishes and more reach each), springy boots, and a padded tunic (every hit hurts half a heart less, 160 buttons from Saffron).
 - **Charms:** Bell, Long scarf, Spinning top, Thorny sleeve, Lucky button and Second breakfast.
 - **52 chests**, placed by `world/hide.mjs`, hold the 12 petals, the 12 pieces the smiths want, the upgrades, the charms and buttons. Seeing a new place is worth 3 buttons.
@@ -451,41 +452,45 @@ In the plans, `───` is open, `═══` needs a small key, `╫` needs so
 
 ### Dungeon 2: the Sunken Temple (A6)
 
-**Looks like:** white marble and turquoise water, with beams of sun moving across the floor. Fish swim through the windows.
-**Is about:** one big hall and a water level you change. Water, and static with care.
-**13 rooms, 2 small keys, 1 boss key.**
+*Built on 27 December 2026. This is what's there, and it replaces the 13-room plan.* The plan in numbers is `world/temple.js`, and its rules are `sim/temple.js`.
 
-```
-                 [11 boss key]══[10 key 2]
-                            key 2  ╫ water HIGH
-   [7 ★]──[6]          [4 valve: LOW]
-     │      │                ║ key 1
-     │     [5]──╫──[2 HALL]──[3 key 1]
-     │      water LOW  │ ║ boss key (on the hall floor)
-   [8]──[9 valve: HIGH]│[12 BOSS]
-     │         ╫ back to the hall floor
- [13 petal]          [1 IN]
-```
+**Looks like:** white marble, blue mosaic and turquoise water, with light moving over everything. Otters built it.
+**Is about:** water that's in or out, and static, with care.
+**10 rooms, 1 small key, 1 boss key, 1 petal.** About as long as the Hive.
 
-| Room | What's in it | What it teaches |
-| --- | --- | --- |
-| 1 Bell Porch | The tide comes and goes. An empty frame where a bell should hang | Something's missing |
-| 2 Hall of Columns | The hub, on three floors. Water starts at the MIDDLE. Ladders on every side, so you can always get out | The whole dungeon at a glance |
-| 3 Crab Court | 4 Potcrabs and 9 pots. **Key 1** | Smashing pots to starve them of hiding places |
-| 4 East Valve | Two wheels and a jammed chain. **Water goes LOW** | Changing the hall |
-| 5 Drowned Garden | Dried-up lilies. Water makes them bloom into steps | Growing a path |
-| 6 Eel Pit | **Lady Voltaire,** an electric eel, 45 health. Get her to bite a metal column | Static travels through water |
-| 7 Shrine | **★ Diving Cap** | |
-| 8 Undercroft | Swimming, air bells, strong currents. 3 Puffjellies | Diving |
-| 9 West Valve | Turn three shells to match the tune outside. **Water goes HIGH** | Listening |
-| 10 Sunbeam Hall | Turn mirrors to walk a sunbeam to the door. **Key 2** | Light as a tool |
-| 11 Shell Choir | Shells that sing when shocked. Repeat the tune with the sling. **Boss key** | A shot carrying static |
-| 12 The Great Basin | **Old Barnacle** | |
-| 13 Drowned Library | Dry books in an air bubble. **Petal 7** | |
+| Room | What's in it |
+| --- | --- |
+| Bell Porch, Hall of Columns | The hub. The way west is under water, and the far side is across lilies |
+| Crab Court | 3 Potcrabs. **Small key** |
+| Lamp Room | A jellyfish in a bowl gives your tail static. Two copper posts, lit together, lift the cage off a wheel. **Lets the water out** |
+| Drowned Library | Only when the water's out. **Petal** |
+| Drowned Garden | A second wheel lets the water in, and the lilies come up level with the floor |
+| Eel Pit | **Lady Voltaire,** 120 health. Hard and full of static until she bites a copper column. **★ Diver's goggles** |
+| Hall of Falls | Through spray you can't see in without the goggles. Falls put your static out, and stop for breath. A bolt opens the way back to the hub |
+| Undercroft | Three posts in 13 seconds, over drifting lilies. **Boss key** |
+| Great Basin | **Old Barnacle** |
 
-Once both valves are open, a shell in the hall changes the water to any of the three levels.
+### Dungeon 3: the Hourglass (K4)
 
-### Dungeon 3: the Windworks (D1)
+*Built on 27 December 2026.* `world/hourglass.js` and `sim/hourglass.js`.
+
+**Looks like:** sandstone, painted friezes, brass clockwork and cats. The map of it is the shape of an hourglass.
+**Is about:** stopping time, sand that fills some holes and empties others, and mirrors.
+**9 rooms, 1 small key, 1 boss key, 1 petal.**
+
+| Room | What's in it |
+| --- | --- |
+| Late Entrance, Great Glass | The hub. A lever turns the great glass over, and with it which holes are full of sand |
+| Hall of Minutes | Blades that never stop, and a little glass: hit it and everything stops but you for 5.5 seconds. **Small key** |
+| Lost Property | Once the glass has been turned. **Petal** |
+| Sun Room | Turn three mirrors to put the sun in the door's eye |
+| The long corridor | Five blades and one little glass |
+| Guard Room | **Little Hand** (60) and **Big Hand** (84). One moves on the tick, the other on the tock. **★ Kiln boots** |
+| Hot Plate | A floor like a frying pan. A bolt opens the way back to the hub |
+| Long Wait | Three shutters that are only open together for a moment. The sun has to get through for nearly two seconds. **Boss key** |
+| Court of the Late King | **The Late King** |
+
+### Dungeon 5: the Windworks (D1)
 
 **Looks like:** brass, canvas and pale wood, huge turning cogs, and clouds going past the windows.
 **Is about:** power and wind. Static starts machines, honey holds you still, and gusts carry you.
@@ -545,7 +550,8 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 | Boss | Health | Your sword by then | Full combos needed | Target time |
 | --- | --- | --- | --- | --- |
 | The Wasp Baroness | 120 | Wooden, 7 a combo | 17 | 2–3 min |
-| Old Barnacle | 120 | Thorn, 11 a combo | 11 | 3 min |
+| Old Barnacle | 250 | Thorn, 11 a combo | 23 | 3 min |
+| The Late King | 190 | Thorn, 11 a combo | 17 | 3 min |
 | The Clockwork Cockerel | 132 | Thorn, 11 a combo | 12 | 3–4 min |
 | The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
 | **The Souldier** (hidden) | 420 | Sunthorn, 18 a combo | 24 | 8–10 min |
@@ -557,10 +563,15 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 
 She shakes herself free at each third, so no single chance can finish her. (Her health went up from 72 when a computer player got through it in half a minute.)
 
-**Old Barnacle.** A hermit crab the size of a house, wearing the temple's bell.
-1. The bell can't be hurt. When he slams, it rings, and he's dizzy if you make it ring twice: one sling shot in time with him.
-2. *Below 80:* the arena floods to your knees. He charges. Mud banks flip him. Static would hurt him badly, and you too, unless you're on a column.
-3. *Below 40:* the bell cracks. He throws pieces and hides under water. Dive and pull him out by a leg.
+**Old Barnacle.** A hermit crab the size of a house, wearing the temple's bell. The sword bounces off unless he's dizzy (`sim/depths.js`).
+1. He snips twice, heaves the bell up and slams it, and a ring goes out along the floor to roll through. While it's still ringing, ring it again with the sword or an acorn, and he's dizzy for 4.4 s.
+2. *Below two-thirds:* he lets the sea in to your knees and charges. Static in the water would hurt you too, so stand on a dry stone next to a jellyfish and sling a spark at him.
+3. *Below a third:* he tucks himself in and goes round the room like a top. Three hits on the bell stop him.
+
+**The Late King.** A mummified cat, late in both senses (`sim/late.js`).
+1. Hit him and he turns the clock back and steps out of the way. Hit one of the four little glasses, and with time stopped he can't: 3.7 s, and then that glass wants a rest. A clock's hand sweeps the room, to roll through.
+2. *Below two-thirds:* two hands, turning against each other, and he tips the sand out of half the floor.
+3. *Below a third:* faster, and he comes at you himself.
 
 **The Clockwork Cockerel.** The mill's weathervane, wound up far too tight.
 1. He turns with the wind and breathes fire the way he faces. Shock the fan switches to turn him round, and hit the key in his back.
@@ -812,7 +823,7 @@ Plain files with no build step, like the other experiments, so it's published by
 
 ### The bigger valley: stronger enemies and two more dungeons
 
-*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. The Hourglass and the Kettle still need rooms and bosses designing to the same detail as section 11.*
+*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. The Hourglass is built. The Kettle still needs its rooms and boss designing to the same detail as section 11.*
 
 | Order | Country | Dungeon | Theme | Ordinary enemies' health | Sword by then |
 | --- | --- | --- | --- | --- | --- |

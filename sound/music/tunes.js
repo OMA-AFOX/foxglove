@@ -11,5 +11,7 @@ export const LENGTHS = {
  "dunes": 73.8462,
  "kettle": 71.1111,
  "honey": 77.1429,
- "champion": 57.1429
+ "champion": 57.1429,
+ "deep": 84.7059,
+ "ticking": 80.0
 };

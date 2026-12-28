@@ -5,7 +5,9 @@
 2. **The whole valley above ground,** to explore, with its people and story scenes but no fighting. First version is at [`valley/`](https://afox.im/experiments/foxglove/valley/) (not linked from anywhere): 69 squares, 22 people with lines for each part of the story, the arrival and the theft of the Golden Hours, day and night, map, post boxes, signs, campfires, animals, saving. It uses whatever settings are saved in the movement test. See "What's left in the valley" below.
 3. **Combat test:** first version is at [`fight/`](https://afox.im/experiments/foxglove/fight/) (not linked from anywhere): three-swing combo, spin, roll, four tail coats, Jackdaws, Rook Guards, Rattlers, five waves. Arthur likes it at **Nimbler** as it stands, with damage numbers shown by default (24 December 2026).
 4. **The Great Hive:** built on 27 December 2026 and enjoyed by Arthur (15 minutes from a new game), at [`hive/`](https://afox.im/experiments/foxglove/hive/), reached through its door in the valley. All 12 rooms, the acorn sling, the Roll Brothers, the Wasp Baroness and the first Golden Hour.
-5. **The first hour** is ready for Arthur to play from a new game (27 December 2026): the opening, the errands below, the Hive, the Honey Fair, the drawbridge and the coast with the springy boots. After that the rest gets built without him, and he plays the finished game once.
+5. **The first hour** (27 December 2026): the opening, the errands, the Hive, the Honey Fair, the drawbridge and the coast with the springy boots.
+6. **The Sunken Temple and the Hourglass** are built (27 December 2026), at `temple/` and `hourglass/`, through their doors in the valley. Arthur asked for these before playing again, so that he can come to it fresh and play the first three dungeons in one go. **Waiting for what he thinks.**
+7. **Next:** the Kettle (J2), which wants its rooms and boss designing in SPEC.md first and gives something for cracked rock, then the Windworks, then Cloudnest.
 
 This replaces the order in SPEC.md section 19.
 
@@ -26,7 +28,6 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 - **Lagoon** (A4 to B6): white sand, coral, palms, boardwalks. **Swamp** (F7, G6, G7): glowing mushrooms. **Autumn** (F3, G3, G4). **Blossom** (F4, F5, G5). **Snow**: the whole top shelf.
 - `AREAS` in `world/plan.js` says where each one is, as ovals. The land bake, planting (`native` in `world/things.js`), ground and water colours (`view/ground.js`) and light and weather (`view/mood.js`) all follow it. `models/lands.mjs` has the sculptures.
 - Any water inside `ash` that isn't the sea is lava. It blocks him for now. It should hurt once fighting comes to the valley.
-- Not decided: whether the desert and volcano get dungeons of their own. The Hourglass and the Kettle were placed as the obvious doors.
 
 ## How the valley works
 
@@ -163,3 +164,12 @@ None yet.
 
 - `demo/` is One Night on the Bridge: seven hours of visitors, a choice of three presents after each, then morning. It's what people can play while the title page says Under construction. Rules in `sim/night.js`, tested in `test/night.test.mjs` by a computer player at three levels of skill. It shares its fighting, land and models with the valley, so those tests have to pass before anything ships.
 - The Experiments page's picture is a 3D cover made in Blender: see `design/cover3d/NOTES.md`. The drawn one before it is `design/cover.html`. The name is always spelt with a real letter l.
+
+## Building another dungeon (27 December 2026)
+
+The Hive has its own files. Everything since shares these:
+- `world/rooms.js` lays out rooms, passages, holes and dips from a short plan: see `world/temple.js`. `sim/dungeon.js` is doors, keys, chests, pots, holes, who's at home, starting again and saving. Each dungeon passes it a plan and a `rules` function with only its own tricks (`sim/temple.js`, `sim/hourglass.js`).
+- `dungeon/play.js` is the page: hud, scenes, the ending in the Hive's pattern. Each dungeon's `page.js` is mostly what it says. `?new` starts from the beginning and `?boss` just outside the last door, and neither touches the save. `?still` gives `__d` for pictures.
+- `view/stone.js` is floors and walls, `view/comb.js` builds them from the plan, `view/dungeon.js` draws what they share, and `view/depths.js` is how the creatures are put together.
+- To add one: a line in `OWN` in `sim/save.js`, `INSIDE` in `sim/journey.js`, `DOORS` in `valley/page.js` and `ALL` in `models/bake.mjs`, plus a tune in `sound/score.py`.
+- Computer players: `test/walker.mjs` walks and fights, `test/temple.test.mjs` and `test/hourglass.test.mjs` know the way, `test/gates.test.mjs` checks nothing opens early and he can't get stuck, and `test/three.test.mjs` plays all three dungeons on one save. `TELL=1` prints how it went.

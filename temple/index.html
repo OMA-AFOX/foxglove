@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Foxglove: The Sunken Temple</title>
+    <meta name="description" content="Foxglove’s second dungeon. The tide’s in, and somebody’s wearing the bell." />
+    <meta name="theme-color" content="#0b5c6c" />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <link rel="stylesheet" href="../valley/valley.css" />
+    <link rel="stylesheet" href="../ui/fray.css" />
+    <link rel="stylesheet" href="../ui/journey.css" />
+    <link rel="stylesheet" href="../demo/demo.css" />
+    <link rel="stylesheet" href="../dungeon/dungeon.css" />
+  </head>
+  <body class="temple">
+    <canvas id="stage" tabindex="-1" role="img" aria-label="The inside of the Sunken Temple seen from above: white marble halls and turquoise pools, with a white fox holding a sword."></canvas>
+    <div id="haze"></div>
+    <div id="wait"><p>Holding your breath…</p><i><b></b></i></div>
+    <h1 id="place" aria-live="polite"></h1>
+    <div id="corner"><button id="satchel" type="button">Satchel</button><button id="mapped" type="button">Map</button><button id="opts" type="button">Menu</button></div>
+    <div id="top"><div id="hearts" role="img" aria-label="Health"></div><div id="purse" role="img"><span><i class="bit" style="background-position: 33.333% 50%"></i><em></em></span><button id="cider" type="button" aria-label="Drink some cider" hidden><i class="bit" style="background-position: 0 50%"></i><em></em></button></div><div id="found" aria-live="polite"></div><div id="coat" hidden><i></i><b></b><span></span></div></div>
+    <div id="over"></div>
+    <p id="dip" hidden></p>
+    <p id="keys"></p>
+    <div id="hint" hidden></div>
+    <div id="boss" hidden><b></b><i><u></u></i></div>
+    <div id="held" hidden></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="talk" role="dialog" aria-live="polite" hidden><strong></strong><p></p><div></div><i></i></div>
+    <div id="stick" hidden><i></i></div>
+    <button id="act" type="button">Roll</button><button id="tail" type="button">Tail</button><button id="sword" type="button">Sword</button><button id="sling" type="button" hidden>Sling</button>
+    <div id="fade" class="on"></div>
+    <section id="map" aria-label="Map" hidden><canvas></canvas><footer><span></span><button type="button">Close</button></footer></section>
+    <section id="bag" aria-label="Satchel" hidden><div></div><button class="shut" type="button">Close</button></section>
+    <section id="card" role="dialog" aria-modal="true" aria-labelledby="head" hidden></section>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>

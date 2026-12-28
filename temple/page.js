@@ -1,0 +1,25 @@
+// The Sunken Temple: what it looks like and what it says. dungeon/play.js does the rest.
+import { Color, MeshStandardMaterial } from '../vendor/three.js';
+import { play } from '../dungeon/play.js';
+import { makeTemple } from '../sim/temple.js';
+import * as M from '../world/temple.js';
+
+const COPPER = 'Copper. It’d carry a spark, if you had one on you';
+play({
+  id: 'temple', name: 'The Sunken Temple', M, make: makeTemple, view: async () => (await import('../view/temple.js')).drawTemple, tints: M.TINTS, tune: 'deep', out: [16, 180.9, 1.57], part: 3, prize: 'goggles', kit: ['sling', 'thorn'], after: ['hive'],
+  trial: { royal: true, doors: ['key1', 'copper', 'short'], done: ['crab', 'posts', 'eel', 'copper', 'choir', 'falls', 'under', 'lamp', 'garden', 'library'], chests: ['key1', 'ledge', 'petal', 'goggles', 'royal'], rest: 'falls' },
+  stone: ['marble', [0.14, 0.2, 0.21], { value: new Color(0.12, 0.24, 0.24) }], walls: { deep: 2.6, dark: [0.02, 0.07, 0.09], lake: () => new MeshStandardMaterial({ color: '#0B3A4A', roughness: 0.8 }) },
+  light: { back: '#04161c', bright: 0.46, sky: { top: '#D8F4FF', side: '#CFE8EA', floor: '#3E8C96', window: 4 }, sun: { colour: '#FFF6E2', power: 2.5, from: [-0.5, 1.15, 0.42] } }, zoom: { hall: 1.12, eel: 1.35, under: 1.12, falls: 1.05, lamp: 1.02, garden: 1.08 }, air: (H) => ({ stream: H.room === 'falls' ? 0.8 : 0.25 }),
+  lines: { porch: 'Mind your boots. It’s all boots, from here', hall: 'The tide’s in. It’s been in for years', crab: 'Do not sit on the pots', lamp: 'They’re not lamps. They’re volunteers', library: 'Every book in here is a bit wavy', garden: 'Somebody’s let it go. Under', eel: 'Very sorry about the noise', falls: 'It never quite stops. It does pause', under: 'Three posts, and a lot of not falling in', basin: 'That’s where the bell went' },
+  keyWords: 'It’ll open one door in here, and then break. It’s mostly rust', royalWords: ['The royal key', 'Shaped like a bell. It dings if you’re not careful'], hour: ['The Second Golden Hour', 'It’s been under a crab. It smells of it'], over: ['The bell’s been given back', 'You can hear it from here. Everybody can'], again: ['Dry yourself off', 'The crab didn’t see', 'It’s only water', 'Think dry thoughts'],
+  BOSS: {
+    k: 'barnacle', name: 'Old Barnacle', voice: 0.55, tall: 3.8, trick: ['rung', 'shorted', 'dinged'], meet: ['Who’s there? Speak up. I’m in a bell.', 'It’s a lovely bell. I hit it, and it says my name.', 'My name’s BONG.', 'You’ll be after the shiny thing underneath. Everybody is. Well, you can’t.'], last: ['Ohh. My ears. I didn’t know I had any.', 'Have it. It’s the bell I like, not the ticking.', 'I’ll go and see about a teapot.'],
+    hints: [['It’s still ringing after he slams it', 'What if somebody else rang it too?'], ['He’s standing in water', 'You needn’t be. And there are jellyfish by the stones'], ['He’s only going round and round', 'It’d slow him down if something kept hitting the bell']],
+    async go(f, glide, { view, play: sound }) { const x = f.x, z = f.z; await glide(0.7, (e) => { f.x = x + Math.sin(e * 40) * 0.05; }); await glide(1.5, (e) => { f.x = x - Math.cos(f.face) * e * e * 9; f.z = z - 7 * e * e; if (Math.random() < 0.5) view.puff(f.x, 0.1, f.z, 1, { push: 2, size: 1.1 }); }); sound(['splashed']); },
+  },
+  happened(n, { H, once, look, say, play: sound }) {
+    const [what, x, , z, more] = n; if (what === 'stuckAt') { if (more === 'caged') { once('caged', 'It’s caged', 'Two copper posts, and wires going up the wall', 'bad'); sound(['clang']); } else { once('copper', 'Ding', COPPER, ''); sound(['ding', x, 0, z, 1]); } return true; }
+    if (what === 'toodeep') { once('deep', 'Far too deep', 'It’d be a nice walk if somebody let the water out', ''); return true; } if (what === 'blinded') { once('blind', 'You can’t see a thing', 'The spray goes straight in your eyes', 'bad'); sound(['splashed']); } else if (what === 'soaked') once('soaked', 'That’s put it out', 'It stops for breath now and then', 'bad'); else if (what === 'fizzled') once('fizzled', 'It’s gone out again', 'They don’t hold it for long', ''); else if (what === 'circuit') say('That’s done it', { posts: 'The cage is going up', copper: 'Something heavy’s moving', choir: 'All three at once. Something’s turned up in the middle' }[more], 'gold'); else if (what === 'drain' || what === 'fill2') { say(what === 'drain' ? 'The water’s going out' : 'The water’s coming in', what === 'drain' ? 'You could walk along the bottom now' : 'And the lilies are coming up with it', ''); const p = M.PITS.find(([a, b]) => M.roomAt(a, b) === H.room) ?? null, d = M.DIPS.map((q) => q.p).filter((q) => q.a === H.room || q.b === H.room)[0], to = d && what === 'drain' ? [d.x, d.z] : p ?? (d && [d.x, d.z]); if (to) look(to[0], to[1], 2.3); }
+    if (what === 'bite') once('bite', 'She’s bitten the column', 'She can’t let go', 'gold'); if (what === 'block' && H.room === 'eel') once('shock', 'She’s full of static', 'Your sword’s made of metal. Think about it', 'bad'); if (what === 'phase' && more === 2) say('He’s let the sea in', 'There are dry stones', ''); return false;
+  },
+});
