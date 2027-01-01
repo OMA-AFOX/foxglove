@@ -56,7 +56,7 @@ export function makeDungeon({ id, M, hidden = {}, rules, small = false }, me, fe
     for (const b of Object.values(boxes)) if (b.here && !b.open && !b.wait && D.by(b.x, b.z, b.k === 'hour' ? 1.5 : 1.25)) return { kind: LOOSE.includes(b.k) ? b.k : 'chest', id: b.k, x: b.x, z: b.z, words: { hour: 'Take the hour', heart: 'Take the heart' }[b.k] ?? 'Open' };
     if (small && h.chests.has('prize') && !M.house && D.by(...M.CHESTS.prize, 1.7)) return { kind: 'leave', x: M.CHESTS.prize[0], z: M.CHESTS.prize[1], words: 'Go outside' }; if (h.chests.has('hour') && D.by(...M.CHESTS.hour, 1.6)) return { kind: 'leave', x: M.CHESTS.hour[0], z: M.CHESTS.hour[1], words: 'Go outside' };
     for (const d of doors) if (!d.open && ['key', 'royal', 'bolt'].includes(d.door) && D.by(d.x, d.z, 2.3)) return { kind: 'lock', id: d.id, x: d.x, z: d.z, words: d.door === 'bolt' ? (g.s.z < d.z ? 'Draw the bolt' : 'Try the door') : (d.door === 'royal' ? h.royal : h.keys) ? 'Unlock' : 'Try the door' };
-    const n = R.near?.(); if (n) return n; if (D.by(M.EXIT.x, M.EXIT.z, 1.7)) return { kind: 'leave', x: M.EXIT.x, z: M.EXIT.z, words: 'Go outside' }; return null;
+    const n = R.near?.(); if (n) return n; if (D.by(M.EXIT.x, M.EXIT.z, 2.2)) return { kind: 'leave', x: M.EXIT.x, z: M.EXIT.z, words: 'Go outside' }; return null;
   }
   /** Does it. Gives back what the page has to say, if anything */
   function act() {
