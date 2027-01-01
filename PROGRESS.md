@@ -17,31 +17,31 @@ This replaces the order in SPEC.md section 19.
 He played from the start to the top of the mountain: "overall great work", and with the rest finished it'd be "a genuinely fun 3h-4h little game". Tick things off here as they're done.
 
 **Broken**
-- [ ] Fell off the path near the top of the mountain and was stuck behind the ice for good, even after a refresh. Also got stuck during a roll, and in the volcano. He wants an automatic rewind when he can't get anywhere, **not** a "return to the village" button: making your own way back is part of it
-- [ ] Sunken Temple, royal key room: a jelly can end up in the water where it can't be hit, so the chest never comes
-- [ ] The count says 69 of 70 chests, and he thinks he has them all
+- [x] Fell off the path near the top of the mountain and was stuck behind the ice for good, even after a refresh. Also got stuck during a roll, and in the volcano. He wants an automatic rewind when he can't get anywhere, **not** a "return to the village" button: making your own way back is part of it **Done:** `sim/unstuck.js`. Corvin lifts him out after five seconds in a hole with no way out, or when he pushes every way and goes nowhere. In dungeons he goes back a few steps.
+- [x] Sunken Temple, royal key room: a jelly can end up in the water where it can't be hit, so the chest never comes **Done:** flying things never fall in, and anything else that does is put back.
+- [x] The count says 69 of 70 chests, and he thinks he has them all **Done:** the map says how many are in each place. The missing one was most likely in a dungeon.
 - [ ] Satchel: a long to-do list is cut off at the bottom. Water glitch at the bottom of the Reed Beds. Bridge glitch at the Hot Springs. Semolina half hidden by scenery. Two post boxes very close together in the village
 
 **Too strong, too soon**
 - [ ] Three sizes of reward: buttons (low), heart petals (middle), things that change him (high). High ones come later and are earned in little dungeons: a puzzle, or waves of monsters. Some little dungeons can end in less. Not in open fields, and not near the village
 - [ ] Extras stack up too much (bubble, sleeve, three ciders). Weaken some. Likes: three parts for a good item, a sword for each country, going back to break things seen earlier
-- [ ] The bubble shouldn't be round him all the time. Show it when it's hit
-- [ ] Springy boots jump over half the puzzles in the dungeons
-- [ ] Lady Voltaire is too easy: the same post works over and over. The Hall of Minutes can be passed by hugging the wall
+- [x] The bubble shouldn't be round him all the time. Show it when it's hit **Done:** only when it pops and comes back. 45 seconds now, not 20.
+- [x] Springy boots jump over half the puzzles in the dungeons **Done:** a roll is an ordinary roll under a roof.
+- [x] Lady Voltaire is too easy: the same post works over and over. The Hall of Minutes can be passed by hugging the wall **Done:** each column sticks her once, then it is flat. After each bite she goes to the middle and sends out a ring. The blades reach the walls.
 
 **The land**
 - [ ] Ridges, walls, up and down. You should see a place and wonder how to get there. At the moment it's explored tile by tile
 - [ ] Use the tail's powers out in the world, and day and night in a few puzzles
 - [ ] Some houses to go into, clearly marked, with something worth having inside
 - [ ] More interesting things to spend buttons on
-- [ ] Post boxes should bring up the map to choose from, not a list
-- [ ] Chests shouldn't all appear on the map. It turns exploring into a chore
+- [x] Post boxes should bring up the map to choose from, not a list **Done:** and Old Town's box moved to Glowcap Hollow.
+- [x] Chests shouldn't all appear on the map. It turns exploring into a chore **Done:** the bell still rings near one.
 - [ ] Pip and Fig: three games in all, each harder, with a good prize at the end
 
 **Words and polish**
-- [ ] Bosses talk in riddles: he couldn't follow Old Barnacle or the Late King. Clear first, funny second
-- [ ] Rooms having a name and a second line is odd
-- [ ] Tail swish going all the way round looks like a sword spin but does no harm
+- [x] Bosses talk in riddles: he couldn't follow Old Barnacle or the Late King. Clear first, funny second **Done:** 
+- [x] Rooms having a name and a second line is odd **Done:** names are only on the map in there now.
+- [x] Tail swish going all the way round looks like a sword spin but does no harm **Done:** he turns his back and swats.
 - [ ] Breaking rocks should feel better. Music perhaps changes too often. Golden Hours should show in the satchel
 
 **Keep:** Old Barnacle, the Late King, Little Hand and Big Hand, the sheep, the shooting gallery, post boxes, Corvin, ice that wants a fiery tail.

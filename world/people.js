@@ -45,7 +45,7 @@ export const PLACES = { D7: 'The Harbour', D6: 'Foxglove Village', E6: 'Old Town
 /** The red post boxes: where you come out */
 /** The notice by the drawbridge */
 SIGNS.push([70.8, 144, 'PLEASE RING BELL FOR BRIDGE\nThe bell is on the other side. We know']);
-export const POSTS = [['Foxglove Village', 118.4, 174.2], ['Old Town', 137.4, 185.2], ['The Beekeeper’s', 210.2, 146.2], ['Glass Beach', 45.8, 143.6], ['Mountain Gate', 107.6, 73], ['Hot Springs', 172.6, 57], ['Sandwich', 293.4, 166.4], ['Little Scorching', 277.4, 81]];
+export const POSTS = [['Foxglove Village', 118.4, 174.2], ['Glowcap Hollow', 206.6, 187.2], ['The Beekeeper’s', 210.2, 146.2], ['Glass Beach', 45.8, 143.6], ['Mountain Gate', 107.6, 73], ['Hot Springs', 172.6, 57], ['Sandwich', 293.4, 166.4], ['Little Scorching', 277.4, 81]];
 export const SCENES = {
   arrive: [['pike', 'Steady. That’s a jetty, not a dance floor.'], ['pike', 'You’ll be here for the Honey Fair, then. Come far?'], ['fox', '(You point north. You keep pointing.)'], ['pike', 'Blimey. And no sun up there all winter?'], ['pike', 'Well, we’ve got plenty. Four in the afternoon and look at...'], ['pike', 'Hm. That’s low, for four.'], ['pike', 'Go and see Marigold at the inn. Straight up the road.']],
   sword: [['pike', 'Hang on. You’ll want something to wave about.'], ['pike', 'It’s wood. But then so’s the boat, and that’s lovely.']],

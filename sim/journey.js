@@ -47,7 +47,7 @@ export const coins = (me, most, champ) => Math.round((champ ? 20 : 1 + Math.floo
 /** Puts what he's earned to work. feel is how he fights and move is how he walks; base is how they were */
 export function apply(me, g, feel, move, base) {
   const has = (k) => me.gear.has(k), brush = has('brush') ? 2 : 0; g.full = hearts(me) * 2; g.hp = Math.min(g.hp, g.full); g.sword = blade(me); g.sling = has('sling'); Object.assign(g.perks, { strap: has('sling2') ? 1 : 0, claw: has('whet2') ? 2 : has('whet') ? 1 : 0, tail: brush, scarf: has('scarf') ? 0.6 : 0, feast: has('feast') ? 1 : 0, sleeve: has('sleeve') ? 1 : 0, bubble: has('bubble') ? 1 : 0, beam: has('slice') ? 1 : 0, padded: has('tunic') ? 1 : 0 });
-  feel.tail = base.feel.tail + brush * 0.35; feel.hold = base.feel.hold * (has('top') ? 0.5 : 1); move.run = base.move.run * (has('springs') ? 1.2 : 1); move.rollLength = base.move.rollLength * (has('springs') ? 1.5 : 1); move.springs = has('springs'); move.fluffy = has('brush'); move.padded = has('tunic'); move.scarf = has('scarf'); move.goggles = has('goggles'); move.kiln = has('boots');
+  feel.tail = base.feel.tail + brush * 0.35; feel.hold = base.feel.hold * (has('top') ? 0.5 : 1); move.run = base.move.run * (has('springs') ? 1.2 : 1); move.rollLength = base.move.rollLength * (has('springs') ? 1.5 : 1); move.springs = move.coils = has('springs'); move.fluffy = has('brush'); move.padded = has('tunic'); move.scarf = has('scarf'); move.goggles = has('goggles'); move.kiln = has('boots');
 }
 
 /** What a chest gives. The caller says it out loud */
@@ -56,6 +56,10 @@ export function open(me, chest) { me.opened.add(chest.id); const [k, n = 1] = ch
 /** For the count on the map: every treasure chest there is, in the valley and in the dungeons. opened is each dungeon's own list of what's been opened, { hive: [...] } */
 export const INSIDE = { hive: ['key1', 'key2', 'ledge', 'sling', 'royal', 'petal'], temple: ['key1', 'ledge', 'petal', 'goggles', 'royal'], hourglass: ['key1', 'ledge', 'petal', 'boots', 'royal'] };
 export const tally = (me, opened = {}) => { const all = Object.entries(INSIDE); return [CHESTS.filter((c) => me.opened.has(c.id)).length + all.reduce((n, [d, list]) => n + list.filter((k) => opened[d]?.includes(k)).length, 0), CHESTS.length + all.reduce((n, [, list]) => n + list.length, 0)]; };
+
+/** The same count, place by place, for whoever's one short: [[name, found, all]] */
+export const PLACED = { hive: 'the Great Hive', temple: 'the Sunken Temple', hourglass: 'the Hourglass' };
+export const tallies = (me, opened = {}) => [['the valley', CHESTS.filter((c) => me.opened.has(c.id)).length, CHESTS.length], ...Object.entries(INSIDE).map(([d, list]) => [PLACED[d], list.filter((k) => opened[d]?.includes(k)).length, list.length])];
 
 /** What people make or sell: [who, what he gets, buttons, part] */
 export const DEALS = { tansy: ['thorn', 40, 'star'], nettle: ['bubble', 0, 'pearl'], semolina: ['slice', 60, 'glass'], clinker: ['ember', 100, 'iron'] };
@@ -88,12 +92,12 @@ export function barriers(me, place, news) {
   const list = BLOCKS.flatMap((b, i) => { const p = [b.x, b.z, b.r]; p.block = i; const y = place.land.height(b.x, b.z); return [{ ...b, i, y, solid: p, hot: 0 }]; }); const cells = place.cells, key = (i, j) => i * 1000 + j;
   for (const b of list) for (let i = Math.floor((b.x - b.r - 1) / 4); i <= Math.floor((b.x + b.r + 1) / 4); i++) for (let j = Math.floor((b.z - b.r - 1) / 4); j <= Math.floor((b.z + b.r + 1) / 4); j++) { const k = key(i, j); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(b.solid); }
   const sync = () => { for (const b of list) { b.gone = me.free || me.broken.has(b.of); b.solid.off = b.gone || b.melted; } }; sync();
-  const drop = (b) => { if (b.gone || b.melted) return; b.melted = true; b.solid.off = true; news(['smash', b.x, b.y, b.z, b.kind]); const rest = list.filter((q) => q.of === b.of && !q.gone && !q.melted); if (rest.length <= Math.floor(list.filter((q) => q.of === b.of).length / 2)) { for (const q of rest) { q.melted = true; q.solid.off = true; news(['smash', q.x, q.y, q.z, q.kind]); } me.broken.add(b.of); } };
+  const drop = (b) => { if (b.gone || b.melted) return; b.melted = true; b.solid.off = true; news(['smash', b.x, b.y, b.z, b.kind]); const rest = list.filter((q) => q.of === b.of && !q.gone && !q.melted); if (rest.length <= Math.floor(list.filter((q) => q.of === b.of).length / 2)) { /* the rest go one after another, nearest first */ rest.sort((p, q) => Math.hypot(p.x - b.x, p.z - b.z) - Math.hypot(q.x - b.x, q.z - b.z)).forEach((q, i) => { q.solid.off = true; q.melted = true; q.late = 0.12 + i * 0.085; }); me.broken.add(b.of); } };
   const hit = (s, reach, wide, fn) => { let any = false; for (const b of list) { if (b.gone || b.melted) continue; const d = Math.hypot(b.x - s.x, b.z - s.z); if (d - b.r > reach) continue; const a = Math.atan2(b.z - s.z, b.x - s.x) - s.face; if (d - b.r > 0.3 && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) > wide) continue; fn(b); any = true; } return any; };
   let tell = 0; const clang = (b, why) => { news(['clang', b.x, b.y, b.z]); if (tell <= 0) { tell = 4; news(['stuckAt', b.x, b.y + 1, b.z, why, b.of]); } };
   return { list, sync, /** a blade lands */ swing(s, a, spin, reach) { const tier = { wooden: 0, thorn: 1, ember: 2, sunthorn: 3 }[blade(me)]; hit(s, reach, spin ? 4 : 0.9, (b) => { if (b.kind === 'thorns') { if (tier >= 1) drop(b); else clang(b, 'Too tough for a wooden sword. They’d burn, though'); } else if (b.kind === 'crack') { if (tier >= 2) drop(b); else clang(b, 'It’s cracked, but you need a much better sword'); } else clang(b, 'Solid ice. It needs a flame'); }); },
     /** the tail goes past, wearing something */ swish(s, coat, reach) { if (coat !== 'fire') return; hit(s, reach, 1.22, (b) => { if (b.kind !== 'crack') b.hot = Math.max(b.hot, 0.15); }); },
     /** an acorn that's on fire sets light to what it hits */ shot(q) { if (q.coat !== 'fire') return false; for (const b of list) if (!b.gone && !b.melted && b.kind !== 'crack' && Math.hypot(b.x - q.x, b.z - q.z) < b.r + 0.5) { b.hot = Math.max(b.hot, 0.15); return true; } return false; },
-    tick(dt) { tell -= dt; for (const b of list) if (b.hot > 0 && !b.melted) { if ((b.hot -= dt) <= 0) { drop(b); for (const q of list) if (!q.melted && !q.gone && q.of === b.of && Math.hypot(q.x - b.x, q.z - b.z) < 2.4) q.hot = Math.max(q.hot, 0.28); } } } };
+    tick(dt) { tell -= dt; for (const b of list) if (b.late > 0 && (b.late -= dt) <= 0) news(['smash', b.x, b.y, b.z, b.kind, true]); for (const b of list) if (b.hot > 0 && !b.melted) { if ((b.hot -= dt) <= 0) { drop(b); for (const q of list) if (!q.melted && !q.gone && q.of === b.of && Math.hypot(q.x - b.x, q.z - b.z) < 2.4) q.hot = Math.max(q.hot, 0.28); } } } };
 }
 export { square };

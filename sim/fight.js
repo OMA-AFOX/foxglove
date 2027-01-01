@@ -20,7 +20,7 @@ export const SLIDERS = {
 /** Damage for the three swings and the spin */
 export const SWORDS = { wooden: [2, 2, 3, 4], thorn: [3, 3, 5, 7], ember: [4, 4, 6, 9], sunthorn: [5, 5, 8, 12] };
 /** Seconds for the pearl bubble to come back */
-export const BUBBLE = 20;
+export const BUBBLE = 45;
 const TIMES = [0.28, 0.28, 0.42], LANDS = 0.1, ARC = 0.96, FULL = 8;
 export const COATS = { fire: { swishes: 6, lasts: 25 }, water: { swishes: 6, lasts: 60 }, honey: { swishes: 5, lasts: 1e9 }, spark: { swishes: 4, lasts: 40 } };
 export const FOES = {
@@ -196,5 +196,5 @@ function foe(g, f, dt, feel, tokens) {
     case 'panic': way = to + 3.14 + Math.sin(g.time * 5 + f.id * 2) * 1.3; go = 1.5; face(way, 14); break;
     case 'pile': if (f.t > 4) { f.st = 'come'; f.t = 0; f.hp = f.most; f.wait = 0.8; g.news.push(['rise', f.x, f.y, f.z]); } f.vx *= 0.9; f.vz *= 0.9; break;
   }
-  const v = go * F.speed * feel.pace * (glue ? 0.4 : 1); f.x += Math.cos(way) * v * dt + f.vx * dt; f.z += Math.sin(way) * v * dt + f.vz * dt; const q = Math.exp(-7 * dt); f.vx *= q; f.vz *= q; f.up = false; g.place.bump(f); if (!inside(g, f.x, f.z, 0.6)) { f.x = Math.max(g.yard.x - g.yard.wide / 2 + 0.6, Math.min(g.yard.x + g.yard.wide / 2 - 0.6, f.x)); f.z = Math.max(g.yard.z - g.yard.deep / 2 + 0.6, Math.min(g.yard.z + g.yard.deep / 2 - 0.6, f.z)); } f.y = g.place.floor(f.x, f.z, f.y); const went = Math.hypot(f.x - ox, f.z - oz); f.pace = went / dt; f.ran += go ? went : 0;
+  const v = go * F.speed * feel.pace * (glue ? 0.4 : 1); f.x += Math.cos(way) * v * dt + f.vx * dt; f.z += Math.sin(way) * v * dt + f.vz * dt; const q = Math.exp(-7 * dt); f.vx *= q; f.vz *= q; f.up = false; g.place.bump(f); if (!inside(g, f.x, f.z, 0.6)) { f.x = Math.max(g.yard.x - g.yard.wide / 2 + 0.6, Math.min(g.yard.x + g.yard.wide / 2 - 0.6, f.x)); f.z = Math.max(g.yard.z - g.yard.deep / 2 + 0.6, Math.min(g.yard.z + g.yard.deep / 2 - 0.6, f.z)); } f.y = g.place.floor(f.x, f.z, f.y); if (f.y < -2) { /* nothing with a health bar gets to hide down a hole */ if (F.fly) f.y = 0; else { [f.x, f.z] = f.sure ?? f.home ?? [f.x, f.z]; f.y = 0; f.vx = f.vz = 0; } } else if (!F.fly || !f.room) f.sure = [f.x, f.z]; const went = Math.hypot(f.x - ox, f.z - oz); f.pace = went / dt; f.ran += go ? went : 0;
 }

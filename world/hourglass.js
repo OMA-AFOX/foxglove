@@ -14,7 +14,7 @@ export const GLASS = { x: at('glass', 0, -0.6)[0], z: at('glass', 0, -0.6)[1], r
 export const STILLS = [['minutes', -6, 3.4], ['sun', 0, -6.4], ['hands', 0, 0], ['archive', 0.6, 3.6], ['court', -11, -6.4], ['court', 11, -6.4], ['court', -9.4, 8.6], ['court', 9.4, 8.6]].map(([k, x, z]) => Object.assign(at(k, x, z), { room: k })), STILL = 5.5, REST = 1.6;
 const neck = PASSAGES.find((p) => p.id === 'eye');
 /** Blades on long arms, sweeping across: [x, z, how far in x, in z, seconds there and back, how late] */
-export const BLADES = [[...at('minutes', -1.4, 0), 0, 5.6, 1.7, 0], [...at('minutes', 1.6, 0), 0, 5.6, 1.7, 0.6], [...at('minutes', 4.6, 0), 0, 5.6, 1.7, 1.2], ...[6, 10.5, 15, 19.5, 24].map((d, i) => [neck.x, neck.to - d, 1.5, 0, 1.15, i * 0.42])];
+export const BLADES = [[...at('minutes', -1.4, 0), 0, 6.5, 1.85, 0], [...at('minutes', 1.6, 0), 0, 6.5, 1.85, 0.62], [...at('minutes', 4.6, 0), 0, 6.5, 1.85, 1.24], ...[6, 10.5, 15, 19.5, 24].map((d, i) => [neck.x, neck.to - d, 1.5, 0, 1.15, i * 0.42])];
 /** Where the sun comes in, and the mirrors that send it on. way is 0 for / and 1 for \ to begin with */
 export const BEAMS = [
   { id: 'eye', room: 'sun', from: at('sun', -10.6, 5), go: [1, 0], to: [...at('sun', -3.6, -8.2)], mirrors: [[-7.4, 5, 1], [-7.4, -2.6, 1], [-3.6, -2.6, 1], [-3.6, 5, 0]].map(([x, z, way]) => ({ x: at('sun', x, z)[0], z: at('sun', x, z)[1], way })), shutters: [], needs: 0.7 },
