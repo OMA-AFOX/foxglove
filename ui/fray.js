@@ -1,6 +1,6 @@
 // Everything drawn over a fight: hearts, the coat he's wearing, enemies' health, numbers and exclamation marks.
 import { dip } from '../sim/fight.js';
-const HEART = 'M17 29C7 21 2 16 2 10a7.5 7.5 0 0 1 15-2.5A7.5 7.5 0 0 1 32 10c0 6-5 11-15 19Z', NAME = { fire: 'Fire', water: 'Water', honey: 'Honey', spark: 'Static' }, COLOUR = { fire: '#ff6a1a', water: '#3aa5f0', honey: '#f5a615', spark: '#ffe94d' }, TALL = { guard: 2.05, snowman: 2.1, adder: 1.75, cinder: 1.5, hornet: 1.75 };
+const HEART = 'M17 29C7 21 2 16 2 10a7.5 7.5 0 0 1 15-2.5A7.5 7.5 0 0 1 32 10c0 6-5 11-15 19Z', NAME = { fire: 'Fire', water: 'Water', honey: 'Honey', spark: 'Static', soul: 'Soul' }, COLOUR = { fire: '#ff6a1a', water: '#3aa5f0', honey: '#f5a615', spark: '#ffe94d', soul: '#d04af0' }, TALL = { guard: 2.05, snowman: 2.1, adder: 1.75, cinder: 1.5, hornet: 1.75 };
 /** project turns a point in the world into one on the screen. canDip decides if a hint about the tail is worth showing */
 export function makeFray({ hearts, coat, over, hint, project, input, numbers = () => true, canDip = () => true, low = false }) {
   const bars = new Map(), pops = []; let hp, tag, most, grown = -1e9;

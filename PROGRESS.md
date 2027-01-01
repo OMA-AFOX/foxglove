@@ -10,7 +10,9 @@
 7. **The list is done** (1 January 2027). Waiting for what he thinks of it.
 8. **The Kettle** is built (1 January 2027), at `kettle/`, through a hatch in the crater wall. SPEC.md has its rooms. Emberthorn moved there from Clinker, whose ember iron now makes Hot Heels. Games saved before this swap the one for the other.
 9. **The Windworks** is built (1 January 2027), at `windworks/`, through its front door. All five hours turn the sword into Sunthorn at the Great Sundial.
-10. **Next:** the ending. Arthur agreed the ending on 1 January 2027 and it's in SPOILERS.md.
+10. **The castle, the Crow King, the ending and the credits** are built (1 January 2027), at `cloudnest/`, by jumping off the top of the mountain with the kite and Sunthorn. He can carry on playing after the credits.
+11. **The Souldier** is built (1 January 2027), at `shore/`. Where he is, is in SPOILERS.md. **Arthur hasn't been told where, so don't tell him unless he asks.**
+12. **Next:** Arthur plays it from start to finish. Then phones, balance and whatever he says.
 
 This replaces the order in SPEC.md section 19.
 
@@ -173,8 +175,8 @@ Arthur liked how Tailwind does it, so Foxglove works the same way. `sim/save.js`
 - [ ] **7** Act 1's quests, music and polish. Arthur plays it
 - [ ] **8** Act 2: the beach and the Sunken Temple
 - [ ] **9** Act 3: the mountain and the Windworks
-- [ ] **10** Cloudnest, the Crow King and the ending
-- [ ] **11** The Souldier
+- [x] **10** Cloudnest, the Crow King and the ending
+- [x] **11** The Souldier
 - [ ] **12** Everything left, balance, phones, trailer
 
 ## Changes to the plan

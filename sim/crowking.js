@@ -1,0 +1,30 @@
+// The Crow King. First he dives, and always gets his beak stuck on the third go. Then he puts all five hours on and throws them, and one
+// that's hit back comes off. Then there's no plan left, and each thing he's ever seen on that tail works on him once.
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), face = (f, to, rate, dt) => { const q = wrap(to - f.face), m = rate * dt; f.face = wrap(f.face + Math.max(-m, Math.min(m, q))); };
+export const KING = { dives: 3, stuck: 3.1, dive: 15, hours: 3, dazed: 5, caught: 4, listen: 6, share: 0.073 }, PARTS = [0.68, 0.365], COATS4 = ['fire', 'water', 'honey', 'spark'];
+/** f.hours is how many he's wearing. f.tried is which coats he's wise to. g.night is how dark it's got */
+export function crowking(g, f, dt, feel, { hurt, chance, bring }) {
+  const s = g.s, L = g.lair, S = KING, d = Math.hypot(s.x - f.x, s.z - f.z), to = Math.atan2(s.z - f.z, s.x - f.x), ox = f.x, oz = f.z, go = (st) => { f.st = st; f.t = 0; }, tell = (...n) => g.news.push(n), KNOWN = ['hover', 'aim', 'dive', 'stuck', 'feathers', 'throw', 'dazed', 'caught', 'listen', 'phase', 'shrug', 'slam']; f.wide = 0.6; f.over = true; f.phase ??= 1; f.n ??= 0; f.dived ??= 0; f.hours ??= 0; f.tried ??= []; const coat = f.coated, hit = f.knocked, back = f.houred; f.coated = null; f.knocked = f.houred = false; if (!KNOWN.includes(f.st)) go('hover');
+  const SOFT = ['stuck', 'dazed', 'caught', 'listen'], want = f.hp <= f.most * PARTS[1] ? 3 : f.hp <= f.most * PARTS[0] ? 2 : 1; if (want > f.phase) { f.phase = want; go('phase'); f.n = 0; f.dived = 0; g.shots.length = 0; f.hours = want === 2 ? 5 : 0; f.hard = true; g.night = want === 2 ? 1 : 0; f.since = g.time; tell('phase', f.x, f.y, f.z, want, f.k); if (want === 2) for (const k of [-1, 1]) { const r = bring(g, 'rattler', L.x + k * 9, L.z + 5); r.room = f.room; } }
+  if (g.out > 0) { if (!['hover', 'phase'].includes(f.st)) go('hover'); f.hard = true; return; }
+  // Each thing he falls for is worth a fifth of what's left, so all of them get used
+  const left = () => f.most * S.share * (5 - f.tried.length - (f.heard ? 1 : 0)); if (f.phase === 3 && ['caught', 'listen'].includes(f.st) && f.hp <= left() && f.tried.length + (f.heard ? 1 : 0) < 5) { go('shrug'); tell('shrugs', f.x, f.y, f.z); }
+  if (f.phase === 3 && coat && COATS4.includes(coat) && !['phase', 'caught', 'listen'].includes(f.st)) { if (f.tried.length >= 4) f.tried = []; if (f.tried.includes(coat)) tell('wise', f.x, f.y, f.z, coat); else { f.tried.push(coat); f.what = coat; go('caught'); tell('fooled', f.x, f.y, f.z, coat, f.id); } }
+  if (f.phase === 3 && !f.heard && g.time - f.since > 7 && f.st === 'hover') { f.heard = true; go('listen'); tell('whistle', f.x, f.y, f.z); }
+  if (f.phase === 2 && back && f.hours > 0 && f.st !== 'dazed') { f.hours--; tell('hourgone', f.x, f.y + 1, f.z, f.hours); if (f.hours <= 5 - S.hours) { go('dazed'); g.night = 0; g.shots.length = 0; tell('dazzled', f.x, f.y, f.z); } }
+  f.hard = !SOFT.includes(f.st); if (hit && f.hard && !back) tell('missed', f.x, f.y, f.z, 1); const quick = [1, 1.15, 1.4][f.phase - 1];
+  switch (f.st) {
+    case 'hover': { face(f, to, 7, dt); const a = Math.atan2(f.z - s.z, f.x - s.x) + 0.5 * f.side, r = 6, e = 1 - Math.exp(-dt * 1.8); let x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r; if (L.edge(x, z) > -2) { x = L.x + (x - L.x) * 0.6; z = L.z + (z - L.z) * 0.6; } f.x += (x - f.x) * e; f.z += (z - f.z) * e; if (f.t > 1.15 / quick) { f.n++; if (f.phase === 2 && f.n % 3) { go('throw'); f.sent = 0; tell('warn', f.x, f.y, f.z, f.k, f.id); } else if (f.n % 3 === 2) { go('feathers'); f.sent = 0; tell('warn', f.x, f.y, f.z, f.k, f.id); } else { f.dived = 0; go('aim'); tell('warn', f.x, f.y, f.z, f.k, f.id); } } break; }
+    case 'aim': face(f, to, f.t < 0.45 / quick ? 11 : 0, dt); if (f.t > 0.72 * feel.warn / quick) { go('dive'); f.landed = false; tell('lunge', f.x, f.y, f.z, f.k); } break;
+    case 'dive': f.x += Math.cos(f.face) * S.dive * dt; f.z += Math.sin(f.face) * S.dive * dt; if (!f.landed && d < 1.2) f.landed = hurt(g, 3, f.x, f.z, feel); if (f.t > 0.62 || L.edge(f.x, f.z) > -1.3) { f.dived++; if (f.phase === 1 && f.dived >= S.dives) { go('stuck'); tell('beaked', f.x, f.y, f.z); } else if (f.dived < S.dives) { go('aim'); f.t = 0.12; } else go('hover'); } break;
+    case 'stuck': if (f.t > S.stuck) { f.side = chance(g) < 0.5 ? 1 : -1; go('hover'); tell('unstuck2', f.x, f.y, f.z); } break;
+    case 'feathers': face(f, to, 4, dt); while (f.sent < 5 + f.phase && f.t > 0.55 + f.sent * 0.09) { const a = f.face + (f.sent - (4 + f.phase) / 2) * 0.2; f.sent++; g.shots.push({ x: f.x + Math.cos(a) * 0.8, z: f.z + Math.sin(a) * 0.8, y: 1, vx: Math.cos(a) * 10, vz: Math.sin(a) * 10, t: 0, by: f.id, plume: true, id: g.id++ }); tell('toss', f.x, 1, f.z); } if (f.t > 1.5) go('hover'); break;
+    case 'throw': face(f, to, 8, dt); if (f.sent < 1 && f.t > 0.75 * feel.warn) { f.sent++; const a = to; g.shots.push({ x: f.x + Math.cos(a), z: f.z + Math.sin(a), y: 1, vx: Math.cos(a) * 9.5, vz: Math.sin(a) * 9.5, t: 0, by: f.id, hour: true, id: g.id++ }); tell('flings', f.x, 1, f.z); } if (f.t > 1.7) go('hover'); break;
+    case 'dazed': if (f.t > S.dazed) { f.hours = 5; g.night = 1; go('hover'); tell('donned', f.x, f.y, f.z); } break;
+    case 'caught': if (f.what === 'fire') { f.x += Math.cos(g.time * 5) * 3 * dt; f.z += Math.sin(g.time * 5) * 3 * dt; } if (f.t > S.caught) { go('shrug'); tell('shrugs', f.x, f.y, f.z); } break;
+    case 'listen': if (f.t > S.listen) { go('shrug'); tell('shrugs', f.x, f.y, f.z); } break;
+    case 'shrug': if (f.t > 0.8) { if (d < 2.4) { g.kx = Math.cos(to) * 9; g.kz = Math.sin(to) * 9; } go('hover'); } break;
+    case 'phase': { const k = Math.min(1, f.t / 1.2); f.x += (L.x - f.x) * k * dt * 3; f.z += (L.z - 4 - f.z) * k * dt * 3; if (f.t > 2.6) go('hover'); break; }
+  }
+  f.x += f.vx * dt * 0.3; f.z += f.vz * dt * 0.3; f.vx *= Math.exp(-7 * dt); f.vz *= Math.exp(-7 * dt); f.up = false; g.place.bump(f); f.y = 0; f.pace = Math.hypot(f.x - ox, f.z - oz) / dt; f.ran += f.pace * dt;
+}

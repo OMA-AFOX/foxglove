@@ -47,27 +47,28 @@ The Golden Hours go home. The valley gets its days back. The Sundial, now that a
 
 **What this means for Tailwind:** its plan says the seventh world reveals why he wanted the wind. This is why, so keep the two in step. If Tailwind gets there first, it should end before the egg hatches.
 
+**As built (1 January 2027).** At the Great Sundial the King flies in and takes all five hours again, which is why he has to be followed. After the fight the door behind him opens and he goes to the nest. Fire, honey or the bare tail warms the egg, and water and static get told off. It hatches, steals a button, and they all go home. The credits are in the valley (`credits()` in `valley/page.js`), with the fox beside each person. Not built: the midwife's letter, the night market stall, the Teeth & Neon foxes as the band.
+
 ## Finding the Souldier
 
-*Changed by what was agreed above: five dungeons, not the ending and not the petals. The place and the hints still stand, reworded to suit.*
+*Built on 1 January 2027. Arthur said: "some random place on the map that's hard to access and only accessible after having beaten all 5 dungeons, it says something cryptic until you have beaten them". He hasn't been told where it is.*
 
-**The hints, faintest first**
+**Where.** The bare sandbar in the sea south-west of Glass Beach, at about (28, 191). A lone standing stone with foxgloves round it. Nothing in the valley mentions it, and it isn't on the map, in a list or in the percentage.
 
-- From the first day, one of the Standing Stones (C3) is a different colour from the rest. It's warm when you touch it.
-- The dancing Rattlers always leave a gap in the circle at that stone. Ask one and he says, "That's *his* place."
-- After the ending, foxgloves have grown round it, and there's a purple light on the hill at sunset that you can see from the village.
-- Corvin, if you ask about the light: "Not one of ours. He was here before us. He's very polite."
+**How.** One long leap in the springy boots, west-south-west from the last of the shallows at about (41, 187). The same leap gets him back.
 
-**The way in.** Stand in the gap at sunset with the sword put away (hold still for 5 seconds, no buttons). The stones hum, the mist comes up, and the ring is somewhere else. It's a shore between two places. He's already there, with his back to you. He turns round.
+**Before all five dungeons,** the stone says "Five lights. I count two." (however many it is) and "I'll wait. I'm good at it." Touch it again: "You're early. So was I." and "Mind the tide."
 
-**What he says.** Four lines at most in the whole fight. Drafts, for Arthur to change:
+**With all five:** "Five." "Come in, then." Then a shore between two places, at `shore/`.
+
+**What he says.** Every word of it, for Arthur to change:
 
 - On arriving: "Ah. A fox." Then: "Good. Ready when you are."
 - On losing to him: "Again?"
-- At the start of the third part: nothing. He takes his gauntlets off the sword, salutes, and picks it up again.
-- When beaten: "Thank you. That was a long wait."
+- At the start of the third part: nothing. He salutes.
+- When beaten: "Thank you." "That was a long wait."
 
-**Afterwards.** Back in the valley it's morning. His sword is in the gap in the circle. The Rattlers dance round it, and they no longer leave a space.
+**Afterwards.** It turns to morning, he walks off into it, and his sword stays in the ground with foxgloves coming up round it. The fox's tail keeps a little of the purple fire for good, and it does nothing but look nice. The stone's only a stone after that, and somebody's left flowers.
 
 ## Corvin's lost thing (quest 11)
 

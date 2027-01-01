@@ -61,6 +61,18 @@ TUNES = {
    A=('B5 r F#5 B5 C#6 r D6 r | C#6 B5 A#5 B5 F#5*2 r*2 | G5 r B5 r E6 r D6 r | C#6*2 A#5*2 F#5*2 r*2 | B5 r F#5 B5 C#6 r D6 r | E6 D6 C#6 D6 B5*2 r*2 | G5 B5 E6 D6 C#6 A#5 F#5 A#5 | B5*2 r*2 F#5 B5 r*2', ['Bm', 'Bm', 'Em', 'F#7', 'Bm', 'G', 'Em F#7', 'Bm']),
    B=('D6*3 C#6 A5*2 F#5*2 | E6*3 D6 C#6*4 | G6*2 F#6*2 E6*2 B5*2 | F#6*6 r*2 | D6*3 C#6 A5*2 F#5*2 | B5*2 D6*2 G6*4 | F#6 E6 D6 C#6 E6 D6 C#6 B5 | A#5*4 C#6*2 F#6*2', ['D', 'A', 'Em', 'Bm', 'D', 'G', 'Em', 'F#7'])),
   loop=['A', O('A', lead='marimba', answer='pizz'), O('B', lead='fiddle', octave=-1), O('A', **{'with': 'box'}), O('B', lead='whistle', octave=-1, answer='bells')]),
+ # The Souldier, which is called Stand Easy: a cello, taking its time
+ 'standeasy': dict(bpm=66, steps=8, beat_steps=2, lead='strings', comp='vibes', last='Cm', room=3.8, pad=0.14, comp_vol=0.07, bass_vol=0.4, **walk((0, 0, 7), stabs=[(4, 2)]),
+  drums=dict(main=dict(boom='o.....o.')), tunes=dict(
+   A=('C4*4 G4*3 Ab4 | G4*6 r*2 | F4*3 Eb4 D4*4 | G4*6 r*2 | C4*4 G4*3 Ab4 | Bb4*3 Ab4 G4*4 | F4*2 Eb4*2 D4*4 | C4*6 r*2', ['Cm', 'Cm', 'G7', 'G7', 'Cm', 'Eb', 'G7', 'Cm']),
+   B=('Eb5*4 D5*2 C5*2 | Bb4*3 C5 G4*4 | Ab4*4 C5*3 Bb4 | G4*6 r*2 | F5*4 Eb5*2 D5*2 | C5*3 D5 Eb5*4 | D5*4 B4*4 | C5*6 r*2', ['Cm', 'Eb', 'Fm', 'Cm', 'Bb', 'Ab', 'G7', 'Cm'])),
+  loop=[O('A', octave=-1), O('B', octave=-1, answer='bells'), O('A', lead='whistle'), O('B', lead='strings', vol=1.2)]),
+ # The castle: very grand, and slightly out of breath
+ 'castle': dict(bpm=96, steps=8, beat_steps=2, lead='strings', comp='pizz', last='Dm', room=2.6, comp_vol=0.15, bass_vol=0.5, pad=0.08, **walk((0, 0, 2), (4, 2, 2), (7, 'to', 1), stabs=[(2, 1), (6, 1)]),
+  drums=dict(main=dict(boom='o...o...', snap='..o...oo')), tunes=dict(
+   A=('D5*3 E5 F5*2 A5*2 | G5*3 F5 E5*2 C5*2 | D5*3 E5 F5*2 D5*2 | E5*6 r*2 | D5*3 E5 F5*2 A5*2 | Bb5*3 A5 G5*2 D5*2 | E5*2 G5*2 C#5*2 E5*2 | D5*4 r*4', ['Dm', 'C', 'Bb', 'A7', 'Dm', 'Gm', 'A7', 'Dm']),
+   B=('F5*3 G5 A5*2 C6*2 | Bb5*3 A5 G5*4 | E5*3 F5 G5*2 Bb5*2 | A5*6 r*2 | F5*3 G5 A5*2 D6*2 | C6*2 Bb5*2 A5*2 G5*2 | F5*2 E5*2 D5*2 C#5*2 | E5*4 A4*2 C#5*2', ['F', 'Gm', 'C', 'F', 'Dm', 'Gm', 'A7', 'A7'])),
+  loop=['A', O('A', lead='clarinet', answer='pizz'), O('B', lead='strings', answer='bells'), O('A', lead='fiddle', answer='pizz'), O('B', lead='clarinet')]),
  # The Windworks: everything turning, and somebody practising scales
  'clockwork': dict(bpm=132, steps=6, beat_steps=2, lead='clarinet', comp='pizz', last='D', room=1.8, comp_vol=0.16, bass_vol=0.42, **walk((0, 0, 1), (4, 2, 1), stabs=[(2, 1), (4, 1)]),
   drums=dict(main=dict(block='x.o.o.', shaker='..o.o.')), tunes=dict(

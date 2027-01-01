@@ -1,5 +1,6 @@
 // Written by files.mjs. Don't change it by hand.
 export const FILES = {
+  'models/baked/cloudnest.mesh': ['5595166568bb', 1137919],
   'models/baked/den.mesh': ['3cdd004c4caa', 670204],
   'models/baked/fight.mesh': ['4428df4c864f', 250982],
   'models/baked/foes.mesh': ['f7c3bde66e96', 360049],

@@ -531,21 +531,24 @@ When he's got all five hours he holds his sword up at the Great Sundial and it b
 
 ### The finale: Cloudnest
 
-**Looks like:** a castle of twigs and stolen silver on top of a sunlit cloud. Not a dark tower. It glitters. Every missing teaspoon in the world is here somewhere.
+*Built on 1 January 2027.* `world/cloudnest.js`, `sim/cloudnest.js` and `sim/crowking.js`. Its first plan had four wings and a stair. It's a straight climb of about ten minutes instead, because shorter is better.
 
-Four wings, one for each coat, in any order. Each lights one lamp on the great door.
+**Looks like:** a castle of stolen things in the clouds, with a royal blue checked floor, gold edges and red banners. Every missing teaspoon in the world is here somewhere.
 
-| Room | What's in it |
+**The way in** is off the top of the mountain, with the Kite Tail and Sunthorn.
+
+Each room belongs to one of the five dungeons he's beaten, and needs what he won there. None of them needs a key. There's a place to rest outside the royal door, and losing puts him back there.
+
+| Room | Whose it is |
 | --- | --- |
-| 1 Gatehouse | 4 Rook Guards with very fine lids |
-| 2 Cutlery Hall | The hub. Mountains of spoons that slide when you climb them |
-| 3 Kitchen wing (Fire) | Cook a breakfast by lighting stoves in order, while 5 Jackdaws put them out |
-| 4 Cellar wing (Water) | Flood the cellar to float up on barrels |
-| 5 Larder wing (Honey) | Stick yourself to a moving dumb waiter. 6 Hornets |
-| 6 Gallery wing (Static) | His portraits. The eyes are Sentries |
-| 7 The Long Stair | One enemy of every kind, a few at a time. Campfire at the top |
-| 8 Throne Room | **The Crow King, first and second parts** |
-| 9 The Roof | **The Crow King, third part** |
+| The Front Step | The Great Hive's |
+| The Cutlery Hall | Guards, and a lot of spoons |
+| The Royal Bath | The Sunken Temple's |
+| The Clock Room | The Hourglass's |
+| The Kitchen | The Kettle's |
+| The Laundry Drop | The Windworks's |
+| The Roof | **The Crow King**, in three parts |
+| The last room | See [SPOILERS.md](SPOILERS.md) |
 
 ---
 
@@ -560,8 +563,8 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 | The Late King | 190 | Thorn, 11 a combo | 17 | 3 min |
 | Mrs Scorch | 330 | Emberthorn, 14 a combo | 24 | 3 min |
 | The Clockwork Cockerel | 300 | Emberthorn, 14 a combo | 21 | 3–4 min |
-| The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
-| **The Souldier** (hidden) | 420 | Sunthorn, 18 a combo | 24 | 8–10 min |
+| The Crow King | 520 | Sunthorn, 18 a combo | 14 | 5–6 min |
+| **The Souldier** (hidden) | 780 | Sunthorn, 18 a combo | 24 | 8–10 min |
 
 **The Wasp Baroness.** Enormous, wearing a stolen crown of wax.
 1. She dives along a line you can see. Honey the floor and she sticks for 3.5 s.
@@ -591,9 +594,9 @@ She shakes herself free at each third, so no single chance can finish her. (Her 
 3. *Below a third:* the middle of the roof goes, and he's left on a cog in the hole. Spark a fan, then glide over and land behind him. He spins round when the wind drops.
 
 **The Crow King.** He remembers you. Indigo feathers, a tall gold crown with coloured jewels, a red waistcoat with gold buttons, and a collar and chain that he certainly didn't pay for. Sculpted in `models/king.mjs`, put together in `view/king.js`.
-1. *240 to 160, the throne room.* He fights as he did in Tailwind: he dives, and his beak gets stuck in the floor for 3 s. This time the floor's silver, so heat it first and he can't pull free for 5.
-2. *160 to 80.* He puts on the five Golden Hours, and wherever he isn't becomes night. Rattlers climb out. They don't like him either: knock a Golden Hour loose and light falls on them, and they turn on him.
-3. *80 to 0, the roof.* He takes to the air over a sea of cloud. You follow on warm air, using any coat you like, with every one you've learned to use somewhere on that roof.
+1. *520 to 354.* He fights as he did in Tailwind: he dives. The third dive sticks his beak in the roof.
+2. *354 to 190.* He puts on the five Golden Hours and it goes dark. He throws them one at a time. Knock one back three times and it dazes him.
+3. *190 to 0.* He's learned. Each of the four coats stops him once, and then he's ready for it. When they've all been used, Corvin whistles from the chimney, and he stops to listen.
 
 ### The Souldier: the hidden last fight
 
@@ -603,13 +606,13 @@ She shakes herself free at each third, so no single chance can finish her. (Her 
 
 **What he's like.** Courteous, tired and kind. He isn't guarding anything, hasn't stolen anything and doesn't hate anyone. He's waiting for someone good enough to beat him, because that's how he gets to move on. He has the only serious lines in the game, and very few of them. *Arthur's character: nothing about his past gets made up here. Ask Arthur.*
 
-**Where he is.** Only for players who've finished the story and gone looking. How to find him is in [SPOILERS.md](SPOILERS.md).
+**Where he is.** Only for players who've beaten all five dungeons and gone looking. He has nothing to do with the last boss or the ending. How to find him is in [SPOILERS.md](SPOILERS.md).
 
 **How the fight should feel.** The hardest thing in the game, and completely fair. No helpers, no tricks with the scenery, no crowd. He salutes before the first blow. Every attack is slow to start, clear to read and heavy when it lands: 3 or 4 half hearts. You get 1.5 to 2.5 seconds to answer, where other bosses give you 3 or 4. Lose, and you're standing in front of him again within two seconds. He nods and lifts the sword.
 
-1. *420 to 280: the sword.* Long sweeps, a rising cut and a plunge that leaves the blade in the ground for 2 s. He never swings more than three times in a row. This part is all rolling and swordplay.
-2. *280 to 140: the fire.* His aura comes off and leaves trails on the ground, and he can step through the mist from one side of the ring to the other. The mist thickens where he'll appear, 0.6 s before he does. **His fire can be picked up:** dip your tail in a trail and you're wearing **Soul**, the fifth coat, found nowhere else. It's the only thing that breaks his guard.
-3. *140 to 0: the man.* The fire goes out. He lands, on his own two feet for the first time, and fights at your speed with everything he's shown you so far, one move flowing into the next. There's nothing new to learn here. It's only you and him.
+1. *780 to 530: the sword.* Long sweeps, a rising cut and a plunge that leaves the blade in the ground for 2 s. He never swings more than three times in a row. This part is all rolling and swordplay.
+2. *530 to 280: the fire.* His aura comes off and leaves trails on the ground, and he can step through the mist from one side of the ring to the other. The mist thickens where he'll appear, 0.6 s before he does. **His fire can be picked up:** dip your tail in a trail and you're wearing **Soul**, the fifth coat, found nowhere else. It's the only thing that breaks his guard.
+3. *280 to 0: the man.* The fire goes out. He lands, on his own two feet for the first time, and fights at your speed with everything he's shown you so far, one move flowing into the next. There's nothing new to learn here. It's only you and him.
 
 **When he's beaten** he doesn't fall. He kneels, thanks you, and looks up. The mist clears, it's morning, and he walks into it and is gone. His sword stays standing in the ring with foxgloves growing round it, and it's there for good.
 

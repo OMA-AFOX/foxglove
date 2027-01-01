@@ -1,8 +1,9 @@
 /* What the dungeons after the Hive need on top of the valley's own styles. Each has its own dark colour behind everything */
-body.temple { --dark: #04161c; --cover: #0b5c6c; } body.hourglass { --dark: #1c0f06; --cover: #8a5a1e; } body.windworks { --dark: #1a130a; --cover: #9a6a24; } body.kettle { --dark: #16080a; --cover: #8e3a22; }
+body.temple { --dark: #04161c; --cover: #0b5c6c; } body.hourglass { --dark: #1c0f06; --cover: #8a5a1e; } body.shore { --dark: #0b0a1a; --cover: #3a2a5a; } body.cloudnest { --dark: #100c20; --cover: #4a3a7a; } body.windworks { --dark: #1a130a; --cover: #9a6a24; } body.kettle { --dark: #16080a; --cover: #8e3a22; }
 body { background: var(--dark); } #wait { background: var(--cover); }
 #found { display: flex; align-items: center; min-height: 0; } #found .bit { width: 40px; margin: -4px -8px -4px 0; filter: drop-shadow(0 2px 2px #0008); } #found:empty { display: none; }
 #map canvas { width: min(92vw, calc((100vh - 120px) * 1.12)); cursor: default; }
 [data-card] #hint, [data-card] #sling, [data-card] #boss { visibility: hidden; } #fade { background: var(--dark); } #keys, #purse { text-shadow: 0 0 6px var(--dark), 0 1px 3px var(--dark); }
 #boss { top: auto; bottom: 18px; } #toasts { bottom: 92px; }
 body.den { --dark: #120c08; --cover: #5b3a22; } body.small #mapped { display: none; }
+body:has(#boss:not([hidden])) #keys { visibility: hidden; }

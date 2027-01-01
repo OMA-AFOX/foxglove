@@ -15,5 +15,7 @@ export const LENGTHS = {
  "deep": 84.7059,
  "ticking": 80.0,
  "simmer": 92.3077,
- "clockwork": 54.5455
+ "clockwork": 54.5455,
+ "castle": 100.0,
+ "standeasy": 116.3636
 };
