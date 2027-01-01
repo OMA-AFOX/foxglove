@@ -1,10 +1,17 @@
 // Things people ask for in the first hour. The rules only: valley/errands.js shows them and does the talking.
 // Each one is short, is on the way to somewhere, and changes something you can see. mine.errands says how far each has got:
-// hide: 1 to 4 is which hiding place, 5 is done. sheep and lamp: 1 is asked, 2 is done. fair: 1 once it's been thrown. ducks: the best score.
-export const KEYS = { hide: 5, sheep: 2, lamp: 2, fair: 1, ducks: 99 };
+// hide: 1 to 4 is which hiding place, and 5 is the first game done. 6 to 9 and 10, then 11 to 14 and 15, are the second and third.
+// sheep and lamp: 1 is asked, 2 is done. fair: 1 once it's been thrown. ducks: the best score.
+export const KEYS = { hide: 15, sheep: 2, lamp: 2, fair: 1, ducks: 99 };
 export const FOLD = { x: 78, z: 140, w: 2.05, d: 2.05 }, BRAZIER = [142.5, 189.5], LIGHT = { x: 150.6, z: 211.2, reach: 3.6 }, GREEN = [112, 176];
 /** Where Pip and Fig are for each go: Pip, Fig */
-export const HIDES = [[[111.4, 137.7], [112.6, 137.7]], [[134.2, 138.6], [135.2, 139.2]], [[177.4, 145.4], [178.6, 145.6]], [[202.6, 146.7], [203.7, 145.9]]];
+export const HIDES = [[[111.4, 137.7], [112.6, 137.7]], [[134.2, 138.6], [135.2, 139.2]], [[177.4, 145.4], [178.6, 145.6]], [[202.6, 146.7], [203.7, 145.9]],
+  [[152.6, 206.5], [153.6, 206.8]], [[80, 80.6], [81, 80.3]], [[200.2, 77.9], [200.9, 78.7]], [[44.4, 137.4], [45.2, 138]],
+  [[204.4, 189.4], [205.2, 189.8]], [[322.8, 124.4], [323.2, 125.6]], [[284.4, 82.8], [285.2, 82.4]], [[109.8, 69.6], [110.6, 69.4]]];
+/** Which hiding place that is, or nothing between games. From which part of the story each game can be played */
+export const hidden = (n) => (n % 5 ? HIDES[n - 1 - Math.floor(n / 5)] : null), GAMES = [0, 2, 4];
+/** What the note in the satchel says for each */
+export const CLUES = ['by the biggest clock in the world', 'somewhere that goes trip, trap', 'somewhere pink that smells of pie', 'where there ought to be buzzing', 'at the bottom of two hundred steps', 'in the middle of ten stones that never finish', 'where the trees go to lie down', 'at a café that’s opening soon', 'where it’s night all day, and smells of socks', 'where it was ten to three for a hundred years', 'where you could fry an egg on the doorstep', 'at the bottom of the mountain, where the rocks fell'];
 /** The shooting gallery: where he stands, and the three rows of ducks behind the counter. Wick runs it */
 export const GALLERY = { x: 98, z: 192, wick: [95.1, 190.4], rows: [{ z: 188.6, y: 0.95, wide: 2.4, speed: 1.7 }, { z: 187.8, y: 1.5, wide: 2.4, speed: -2.5 }, { z: 187, y: 2.05, wide: 2.4, speed: 3.3 }], secs: 40, acorns: 20, prize: 14 };
 const FAIR = { stalls: [[104, 171.2, 0.1], [115.2, 184, 0]], bunting: [[104.6, 175.6, 1.57], [119.4, 176.4, 1.57], [112, 168.4, 0], [112, 184.6, 0]] };

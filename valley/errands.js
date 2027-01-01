@@ -3,17 +3,26 @@
 import { AdditiveBlending, CircleGeometry, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, ShaderMaterial, SphereGeometry } from '../vendor/three.js';
 import { solid } from '../view/stuff.js';
 import * as E from '../sim/errands.js';
+import { GEAR, take } from '../sim/journey.js';
 
 const FOUND = [
   [['fig', 'We’re the shadow.'], ['pip', 'You said it’d WORK, Fig.'], ['pip', 'Next one! Trip, trap. Trip, trap.'], ['fig', 'He means the bridge.']],
   [['pip', 'I was a troll.'], ['fig', 'I was a goat. We didn’t agree on it.'], ['pip', 'Next one’s all pink, and it smells of pie.']],
   [['pip', 'We’re apples.'], ['fig', 'I’m a pear.'], ['pip', 'Last one! Listen for the buzzing.'], ['fig', 'There isn’t any. Listen for that.']],
   [['fig', 'Bzz.'], ['pip', 'You found us FOUR TIMES. Are you a wizard?'], ['fig', 'Have our treasure. Three of them are licked.']],
+  [['pip', 'We’ve been here for AGES. Did you go up all the steps?'], ['fig', 'There weren’t any steps. That was the clue. It’s the bottom.']],
+  [['fig', 'I was being a stone.'], ['pip', 'He was a really good stone. I kept leaning on him.']],
+  [['pip', 'A beaver nearly cut me down!'], ['fig', 'He said sorry. He said I had nice bark.']],
+  [['fig', 'The café’s still not open.'], ['pip', 'That’s the second game! You’re quite good at this. For a grown-up.']],
+  [['pip', 'It STINKS in here.'], ['fig', 'That’s why it’s clever.']],
+  [['fig', 'I’ve got sand in everything.'], ['pip', 'We asked what time it was and a mummy shouted at us.']],
+  [['pip', 'My feet are hot. My feet are so hot.'], ['fig', 'Mum thinks we’re at the library.']],
+  [['pip', 'You found us EVERYWHERE. There’s nowhere left!'], ['fig', 'Mum packed us two breakfasts. We saved you one.']],
 ];
 export function makeErrands(at) {
   const { mine, view, land, people, packs, herd, say, prize, pause, tween, play, save, hud, fray, lock } = at, { scene, puff } = view, done = mine.errands, person = (id) => people.folk.find((p) => p.id === id), flock = herd.filter((c) => c.k === 'sheep').slice(0, 5);
   const place = (id, [x, z], face) => { const p = person(id); p.x = x; p.z = z; p.y = land.height(x, z); if (face !== undefined) p.base = face; }, home = (id) => { const p = person(id); place(id, p.home, p.face); };
-  const hiding = () => done.hide >= 1 && done.hide <= 4, cubs = () => { const h = hiding() && E.HIDES[done.hide - 1]; if (h) { place('pip', h[0], 1.57); place('fig', h[1], 1.57); } else { home('pip'); home('fig'); } }, fair = () => at.part() >= 2;
+  const hiding = () => !!(done.hide % 5), cubs = () => { const h = hiding() && E.hidden(done.hide); if (h) { place('pip', h[0], 1.57); place('fig', h[1], 1.57); } else { home('pip'); home('fig'); } }, fair = () => at.part() >= 2;
   const giggle = (id) => { const p = person(id); puff(p.x, p.y + 0.5, p.z, 12, { colour: '#FFFFFF', push: 2, up: 1.4, fall: 0, size: 0.8, slow: 2 }); };
 
   // ---- Things to look at
@@ -33,8 +42,9 @@ export function makeErrands(at) {
     async talk(p) {
       const part = at.part(); if (part < 1 || mine.free) return false;
       if ((p.id === 'pip' || p.id === 'fig') && !done.hide) { await say([['pip', 'Hide and seek! You count. We hide.'], ['pip', 'First one’s easy. It’s by the biggest clock in the world.'], ['fig', 'It’s not a clock. It’s a stone that’s guessing.']], p); giggle('pip'); giggle('fig'); play(['appear', 0, 0, 0]); done.hide = 1; cubs(); hud.say('Pip and Fig are hiding', 'The note in your satchel has the clue', 'gold'); return true; }
+      if ((p.id === 'pip' || p.id === 'fig') && (done.hide === 5 || done.hide === 10) && at.part() >= E.GAMES[done.hide / 5]) { const third = done.hide === 10; await say(third ? [['pip', 'Last game. The BIG one. We’ve got a map and a packed lunch.'], ['fig', 'And nobody’s told Mum how far it is.']] : [['pip', 'Hide and seek again! Harder this time. We’ve been practising.'], ['fig', 'I hid from Mum for a whole bath.']], p); giggle('pip'); giggle('fig'); play(['appear', 0, 0, 0]); done.hide++; cubs(); hud.say(third ? 'The third and last game' : 'The second game', 'The note in your satchel has the clue', 'gold'); return true; }
       if ((p.id === 'pip' || p.id === 'fig') && hiding()) {
-        const n = done.hide; await say(FOUND[n - 1], p); if (n === 4) { mine.buttons += 100; await prize('buttons', 'Pip and Fig’s treasure', '100 buttons, and a bit of toffee', 'coin'); } giggle('pip'); giggle('fig'); play(['appear', 0, 0, 0]); done.hide = n + 1; cubs(); hud.say(n === 4 ? 'They’ve gone home for tea' : `Found them! That’s ${n} of 4`, n === 4 ? 'There’s a kite in it, by the look of things' : 'There’s a new clue in your satchel', 'gold'); return true; }
+        const n = done.hide; await say(FOUND[n - 1], p); const last = n % 5 === 4; if (n === 4) { mine.buttons += 60; await prize('buttons', 'Pip and Fig’s treasure', '60 buttons, and a bit of toffee', 'coin'); } if (n === 9) { mine.buttons += 150; await prize('buttons', 'Pip and Fig’s savings', '150 buttons, and the same bit of toffee', 'coin'); } if (n === 14) { const room = take(mine, 'feast'); await prize('feast', GEAR.feast[0], room ? GEAR.feast[1] : `${GEAR.feast[1]}. Your pockets are full, so choose what to wear in your satchel`); } giggle('pip'); giggle('fig'); play(['appear', 0, 0, 0]); done.hide = n + 1; cubs(); hud.say(last ? 'They’ve gone home for tea' : `Found them! That’s ${n % 5} of 4`, last ? (n === 4 ? 'There’s a kite in it, by the look of things' : n === 9 ? 'They looked as if they were planning something' : 'They’ve retired') : 'There’s a new clue in your satchel', 'gold'); return true; }
       if (p.id === 'dray' && !(done.sheep >= 1)) { await say([['dray', 'You’ve got legs. I’ve five sheep that want to be in the fold.'], ['dray', 'It’s at the top of the pasture. Three walls. You can’t miss the fourth, there isn’t one.'], ['dray', 'Run at one and it goes the other way. That’s the whole of farming.']], p); done.sheep = 1; return true; }
       if (p.id === 'morwenna' && !(done.lamp >= 1)) { await say([['morwenna', 'The lamp’s gone out. In a lighthouse, that’s most of the job.'], ['morwenna', 'There’s a fire by the footbridge. Carry me some on your tail, would you?'], ['morwenna', 'The sea’ll spit at you all the way. It’s aiming for where you’re going to be.']], p); done.lamp = 1; return true; }
       if (p.id === 'morwenna' && done.lamp === 2 && !(at.chats().morwlit > 0)) { at.chats().morwlit = 1; await say([['morwenna', 'A ship’s just changed its mind about that rock.'], ['morwenna', 'That was you, that was.']], p); return true; }
@@ -78,7 +88,7 @@ export function makeErrands(at) {
       if (stage.visible) for (const { d, m, wave } of birds) { const y = land.height(d.x, d.z), k = d.down > 0 ? Math.min(1, (2.4 - d.down) / 0.12) * Math.min(1, d.down / 0.15) : 0; m.position.set(d.x, y + d.y + Math.sin(t * 5 + d.x * 2) * 0.05, d.z); m.rotation.set(-1.5 * k, d.r.speed > 0 ? 0 : Math.PI, 0); m.scale.setScalar(1.5 * Math.max(0.01, d.edge)); wave.position.set(d.x, y + d.y / 2, d.z - 0.04); wave.scale.set(1, d.y, 1); wave.visible = d.edge > 0.2; }
       rings.forEach((m, i) => { const d = water.drops[i], b = blobs[i]; m.visible = !!d && !d.done; b.visible = m.visible; if (m.visible) { const k = d.t / E.SPIT.fall, y = land.height(d.x, d.z); m.position.set(d.x, y + 0.07, d.z); m.scale.setScalar(0.35 + 0.65 * k); b.position.set(d.x + (1 - k) * 3, y + 0.3 + (1 - k * k) * 7, d.z + (1 - k) * 5); } });
       if (done.lamp === 2) lit = Math.min(1, lit + dt * 0.8); lamp.visible = lit > 0; if (lamp.visible) { lamp.rotation.y = t * 0.55; glass.uniforms.much.value = lit * (0.08 + 0.55 * dusk); bulb.scale.setScalar(lit); }
-      kite.visible = done.hide === 5 && Math.hypot(s.x - 112, s.z - 176) < 26; if (kite.visible) { kite.position.set(111 + Math.sin(t * 0.7) * 1.6, land.height(112, 176) + 5 + Math.sin(t * 1.3) * 0.5, 173.6 + Math.cos(t * 0.5) * 0.8); kite.rotation.set(-0.5, 0, Math.sin(t * 1.1) * 0.35); }
+      kite.visible = done.hide >= 5 && !hiding() && Math.hypot(s.x - 112, s.z - 176) < 26; if (kite.visible) { kite.position.set(111 + Math.sin(t * 0.7) * 1.6, land.height(112, 176) + 5 + Math.sin(t * 1.3) * 0.5, 173.6 + Math.cos(t * 0.5) * 0.8); kite.rotation.set(-0.5, 0, Math.sin(t * 1.1) * 0.35); }
       if (going) { score ??= document.body.appendChild(Object.assign(document.createElement('div'), { id: 'score' })); const words = `${range.score} hit · ${Math.max(0, range.left)} left`; if (score.textContent !== words) score.textContent = words; }
     },
   };

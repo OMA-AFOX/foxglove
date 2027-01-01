@@ -28,7 +28,7 @@ export function makeFox(p, out = 0) {
   const legs = [1, -1].map((s) => { const boot = solid(p.boot), thigh = solid(p.thigh); boot.scale.set(1.04, 1.12, 1.04); thigh.scale.y = 1.2; const knee = joint(0, -0.23, 0, boot), hip = joint(0, -0.13, 0.108 * s, thigh, knee); hips.add(hip); return { hip, knee }; });
   const t = bendy(p.tail, 0, [0, -0.23, -0.46, -0.7]); t.mesh.position.set(-0.17, -0.03, 0); hips.add(t.mesh);
   const c = bendy(p.cape, 1, [0, -0.16, -0.32, -0.48], THIN); c.mesh.position.set(-0.15, 0.42, 0); chest.add(c.mesh);
-  return { root, hips, chest, head, eyes, ears, arms, legs, tail: t.bones, cape: c.bones, sword, tall: 0.7 };
+  return { root, hips, chest, head, eyes, ears, arms, legs, tail: t.bones, cape: c.bones, cloth: c.mesh, sword, tall: 0.7 };
 }
 
 /** A brass spring under each boot, for the springy boots */

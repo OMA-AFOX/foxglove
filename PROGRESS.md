@@ -7,8 +7,8 @@
 4. **The Great Hive:** built on 27 December 2026 and enjoyed by Arthur (15 minutes from a new game), at [`hive/`](https://afox.im/experiments/foxglove/hive/), reached through its door in the valley. All 12 rooms, the acorn sling, the Roll Brothers, the Wasp Baroness and the first Golden Hour.
 5. **The first hour** (27 December 2026): the opening, the errands, the Hive, the Honey Fair, the drawbridge and the coast with the springy boots.
 6. **The Sunken Temple and the Hourglass** are built (27 December 2026), at `temple/` and `hourglass/`, through their doors in the valley. Arthur asked for these before playing again, so that he can come to it fresh and play the first three dungeons in one go. He played them, and on into the volcano and mountain, on 31 December 2026: see "What Arthur said" below.
-7. **Now:** working through that list.
-8. **After that:** the Kettle (J2), which wants its rooms and boss designing in SPEC.md first and gives something for cracked rock, then the Windworks, then Cloudnest.
+7. **The list is done** (1 January 2027). Waiting for what he thinks of it.
+8. **Next:** the Kettle (J2), which wants its rooms and boss designing in SPEC.md first and gives something for cracked rock, then the Windworks, then Cloudnest.
 
 This replaces the order in SPEC.md section 19.
 
@@ -20,31 +20,40 @@ He played from the start to the top of the mountain: "overall great work", and w
 - [x] Fell off the path near the top of the mountain and was stuck behind the ice for good, even after a refresh. Also got stuck during a roll, and in the volcano. He wants an automatic rewind when he can't get anywhere, **not** a "return to the village" button: making your own way back is part of it **Done:** `sim/unstuck.js`. Corvin lifts him out after five seconds in a hole with no way out, or when he pushes every way and goes nowhere. In dungeons he goes back a few steps.
 - [x] Sunken Temple, royal key room: a jelly can end up in the water where it can't be hit, so the chest never comes **Done:** flying things never fall in, and anything else that does is put back.
 - [x] The count says 69 of 70 chests, and he thinks he has them all **Done:** the map says how many are in each place. The missing one was most likely in a dungeon.
-- [ ] Satchel: a long to-do list is cut off at the bottom. Water glitch at the bottom of the Reed Beds. Bridge glitch at the Hot Springs. Semolina half hidden by scenery. Two post boxes very close together in the village
+- [x] Satchel: a long to-do list is cut off at the bottom. Water glitch at the bottom of the Reed Beds. Bridge glitch at the Hot Springs. Semolina half hidden by scenery. Two post boxes very close together in the village **Done:** all four. The pool that ran into the sea has gone, and the banks are cut back under the rope bridges.
 
 **Too strong, too soon**
-- [ ] Three sizes of reward: buttons (low), heart petals (middle), things that change him (high). High ones come later and are earned in little dungeons: a puzzle, or waves of monsters. Some little dungeons can end in less. Not in open fields, and not near the village
-- [ ] Extras stack up too much (bubble, sleeve, three ciders). Weaken some. Likes: three parts for a good item, a sword for each country, going back to break things seen earlier
+- [x] Three sizes of reward: buttons (low), heart petals (middle), things that change him (high). High ones come later and are earned in little dungeons: a puzzle, or waves of monsters. Some little dungeons can end in less. Not in open fields, and not near the village **Done:** nine burrows hold the big things now. See "Little places" below.
+- [x] Extras stack up too much (bubble, sleeve, three ciders). Weaken some. Likes: three parts for a good item, a sword for each country, going back to break things seen earlier **Done:** charms only work from a pocket, and he starts with two. Cider heals two hearts, not three. The Hourglass bosses hit harder.
 - [x] The bubble shouldn't be round him all the time. Show it when it's hit **Done:** only when it pops and comes back. 45 seconds now, not 20.
 - [x] Springy boots jump over half the puzzles in the dungeons **Done:** a roll is an ordinary roll under a roof.
 - [x] Lady Voltaire is too easy: the same post works over and over. The Hall of Minutes can be passed by hugging the wall **Done:** each column sticks her once, then it is flat. After each bite she goes to the middle and sends out a ring. The blades reach the walls.
 
 **The land**
-- [ ] Ridges, walls, up and down. You should see a place and wonder how to get there. At the moment it's explored tile by tile
-- [ ] Use the tail's powers out in the world, and day and night in a few puzzles
-- [ ] Some houses to go into, clearly marked, with something worth having inside
-- [ ] More interesting things to spend buttons on
+- [x] Ridges, walls, up and down. You should see a place and wonder how to get there. At the moment it's explored tile by tile **Done:** `RISES`, `DENS` and `RIDGES` in `world/plan.js`.
+- [x] Use the tail's powers out in the world, and day and night in a few puzzles **Done:** dry bushes and hot coals want water, copper gates want static, and some mushrooms only open at night.
+- [x] Some houses to go into, clearly marked, with something worth having inside **Done:** Nan’s, Stitch the tailor, the Three Cups and the Scrapyard.
+- [x] More interesting things to spend buttons on **Done:** pockets, dyes for the cape, the cup game and the fighting ring.
 - [x] Post boxes should bring up the map to choose from, not a list **Done:** and Old Town's box moved to Glowcap Hollow.
 - [x] Chests shouldn't all appear on the map. It turns exploring into a chore **Done:** the bell still rings near one.
-- [ ] Pip and Fig: three games in all, each harder, with a good prize at the end
+- [x] Pip and Fig: three games in all, each harder, with a good prize at the end **Done:** the third ends with second breakfast.
 
 **Words and polish**
 - [x] Bosses talk in riddles: he couldn't follow Old Barnacle or the Late King. Clear first, funny second **Done:** 
 - [x] Rooms having a name and a second line is odd **Done:** names are only on the map in there now.
 - [x] Tail swish going all the way round looks like a sword spin but does no harm **Done:** he turns his back and swats.
-- [ ] Breaking rocks should feel better. Music perhaps changes too often. Golden Hours should show in the satchel
+- [x] Breaking rocks should feel better. Music perhaps changes too often. Golden Hours should show in the satchel **Done:** they go one after another, and the bits bounce. The music waits nine seconds before changing.
 
 **Keep:** Old Barnacle, the Late King, Little Hand and Big Hand, the sheep, the shooting gallery, post boxes, Corvin, ice that wants a fiery tail.
+
+## Little places (1 January 2027)
+
+- `world/dens.js` is every burrow and house in numbers, `sim/den.js` the rules, `view/den.js` the drawing and `den/page.js` the talking. One page for all of them: `den/?at=press`. They run on the same engine as the dungeons (`small: true`), and the chest at the end is an ordinary chest in `world/hoard.js` with `den: true`.
+- A burrow is one idea: `slabs` to step on once each, `lamps` to light before the first goes out, copper `posts`, `blades`, and `who` comes at him in `waves`. To add one, put it in `BURROWS`, give it a hill in `DENS` (`world/plan.js`), a chest in `world/hoard.js`, then `node world/bake.mjs` and `node files.mjs`. `test/dens.test.mjs` has a computer player that finishes each of them.
+- **Charms and pockets:** `CHARMS`, `POCKETS`, `take()`, `pocket()` and `sew()` in `sim/journey.js`. Always give him things with `take()`, never `gear.add()`, so that a charm finds a pocket.
+- What's in the way: `WANTS` and `KINDS` in `sim/journey.js` say what shifts each kind. `world/hoard.js` is kept by hand now (the script that wrote it has gone).
+- The journey tests leap from everywhere with the springy boots, so a hill that's too low near another one gets caught there. Make it higher in `world/plan.js`.
+- Keep the fighting test's yard flat (x 123 to 146, z 145 to 160). The demo uses it.
 
 ## How to pick this up
 
@@ -92,7 +101,7 @@ He loved the look but found it all "green countryside-ish", so the map grew east
 
 ## The journey (24 December 2026)
 
-- `sim/journey.js` holds all the rules: countries, dangers, gear, levels, deals and barriers. `world/hoard.js` is where the chests and barriers are, written by `node world/hide.mjs`. Run that again if the land changes.
+- `sim/journey.js` holds all the rules: countries, dangers, gear, levels, deals and barriers. `world/hoard.js` is where the chests and barriers are.
 - `view/journey.js` draws them, `ui/journey.js` is the satchel, messages and champion bar, and `models/loot.mjs` has the sculptures.
 - `valley/page.js` ties it together: `settle()` puts what he's earned into effect, `deal()` is the people who make and sell things, `perils()` is bad air and hot ground.
 - The menu has "Open everything and just look round", which brings back the old free roaming, with story and sword choices.

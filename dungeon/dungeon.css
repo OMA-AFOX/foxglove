@@ -5,3 +5,4 @@ body { background: var(--dark); } #wait { background: var(--cover); }
 #map canvas { width: min(92vw, calc((100vh - 120px) * 1.12)); cursor: default; }
 [data-card] #hint, [data-card] #sling, [data-card] #boss { visibility: hidden; } #fade { background: var(--dark); } #keys, #purse { text-shadow: 0 0 6px var(--dark), 0 1px 3px var(--dark); }
 #boss { top: auto; bottom: 18px; } #toasts { bottom: 92px; }
+body.den { --dark: #120c08; --cover: #5b3a22; } body.small #mapped { display: none; }

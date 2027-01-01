@@ -42,8 +42,8 @@ export const FOES = {
   voltaire: { hp: 120, hits: 2, speed: 5, warn: 0.7, dash: 0, reach: 1.2, from: 0, rest: 1, r: 0.55, light: 0, turn: 8, steady: true, brain: voltaire }, barnacle: { hp: 250, hits: 2, speed: 2.4, warn: 0.7, dash: 0, reach: 3.1, from: 0, rest: 1, r: 1.55, light: 0, turn: 3.4, steady: true, brain: barnacle, stays: true },
   // The Hourglass. beat means it only moves on the tick, or the tock: [seconds, how late]
   ticker: { hp: 18, hits: 2, speed: 5.0, warn: 0.42, dash: 1.4, reach: 1.35, from: 1.8, rest: 0.6, r: 0.4, light: 0.3, turn: 9, sight: 8, steady: true, beat: [1, 0] },
-  little: { hp: 60, hits: 1, speed: 7.2, warn: 0.36, dash: 1.8, reach: 1.3, from: 2.1, rest: 0.45, r: 0.42, light: 0.2, turn: 12, sight: 12, steady: true, beat: [1.1, 0] }, big: { hp: 84, hits: 2, speed: 4.4, warn: 0.62, dash: 1.2, reach: 2.7, from: 2.5, rest: 0.9, r: 0.62, light: 0, turn: 5, sight: 12, steady: true, round: true, beat: [1.1, 0.5] },
-  pharaoh: { hp: 190, hits: 2, speed: 3, warn: 0.8, dash: 0, reach: 1.3, from: 0, rest: 1, r: 0.6, light: 0, turn: 6, steady: true, fly: true, brain: pharaoh, stays: true },
+  little: { hp: 60, hits: 2, speed: 7.2, warn: 0.36, dash: 1.8, reach: 1.3, from: 2.1, rest: 0.45, r: 0.42, light: 0.2, turn: 12, sight: 12, steady: true, beat: [1.1, 0] }, big: { hp: 84, hits: 3, speed: 4.4, warn: 0.62, dash: 1.2, reach: 2.7, from: 2.5, rest: 0.9, r: 0.62, light: 0, turn: 5, sight: 12, steady: true, round: true, beat: [1.1, 0.5] },
+  pharaoh: { hp: 190, hits: 3, speed: 3, warn: 0.8, dash: 0, reach: 1.3, from: 0, rest: 1, r: 0.6, light: 0, turn: 6, steady: true, fly: true, brain: pharaoh, stays: true },
   dummy: { hp: 1e9, hits: 0, speed: 0, warn: 9, dash: 0, reach: 0, from: 0, rest: 1, r: 0.32, light: 0, turn: 0 },
 };
 export const WAVES = [['jackdaw', 'jackdaw'], ['jackdaw', 'jackdaw', 'jackdaw', 'jackdaw'], ['guard', 'jackdaw', 'jackdaw'], ['rattler', 'rattler', 'rattler'], ['guard', 'guard', 'rattler', 'rattler', 'jackdaw', 'jackdaw']];

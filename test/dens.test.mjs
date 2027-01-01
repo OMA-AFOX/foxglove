@@ -1,0 +1,7 @@
+// The burrows: every one can be finished with the buttons a person has, and every set of slabs has a way round.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { BURROWS, HOUSES, make } from '../world/dens.js'; import { path, run } from './denner.mjs';
+test('every set of slabs can be walked in one go', () => { for (const k in BURROWS) { const M = make(k); if (M.SLABS.length) assert.ok(path(M.SLABS), k); } });
+test('everything in the little places is on the floor, and nothing is in a wall', () => { for (const k of [...Object.keys(BURROWS), ...Object.keys(HOUSES)]) { const M = make(k); for (const [n, list] of Object.entries({ lamp: M.LAMPS.map((p) => [p.x, p.z]), post: M.POSTS.map((p) => [p.x, p.z]), slab: M.SLABS.map((p) => [p.x, p.z]), chest: Object.values(M.CHESTS), pot: M.POTS })) for (const [x, z] of list) { assert.ok(M.hall(x, z) < -0.4, `${k} ${n} ${x - M.OX},${z - M.OZ}`); assert.ok(M.pit(x, z) > 0.3, `${k} ${n} in a hole`); } } });
+const KIT = { press: [], maze: ['thorn'], pools: ['thorn'], falls: ['thorn'], marsh: ['thorn', 'whet'], moor: ['thorn', 'whet'], oasis: ['ember', 'whet'], white: ['ember', 'whet', 'whet2'], caves: ['ember', 'whet', 'whet2'] };
+for (const id in BURROWS) test(`${id} can be finished`, { timeout: 120000 }, () => { const r = run(id, KIT[id], { press: 0, maze: 2, pools: 4, falls: 4 }[id] ?? 7); if (process.env.TELL) console.log(JSON.stringify(r)); assert.ok(r.downs < 3, JSON.stringify(r)); });

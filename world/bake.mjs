@@ -52,8 +52,17 @@ for (const [kind, x, z, a, b] of P.PATCHES) blob(x, z, a, b, 1.3, (k, d) => { co
 
 for (const [x, z, a, b] of P.LEVEL) { const y = high[Math.floor(z / CELL) * W + Math.floor(x / CELL)]; for (let k = 0; k < N; k++) { const d = max(abs(X(k) - x) - a, abs(Z(k) - z) - b); if (d < 1.6) high[k] = mix(y, high[k], smooth(0, 1.6, d)); } }
 
+// ---- Rises, dens and ridges: things to look up at. Steep all round, except where a slope runs up to a rise
+const level = (x, z, r) => { let t = 0, n = 0; blob(x, z, r, r, 1, (k) => { t += high[k]; n++; }); return t / n; }, edge = (k) => wob(X(k), Z(k), 0.55, 0.3);
+for (const [x, z, way, up] of P.RISES) { const y = level(x, z, 3.5) + up, c = Math.cos(way), n = sin(way), long = up * 1.95; blob(x, z, 9.5, 9.5, 1, (k, q) => { const dx = X(k) - x, dz = Z(k) - z, u = dx * c + dz * n, v = abs(dz * c - dx * n), d = q * 9.5, on = smooth(3.45, 3.0, d + edge(k)); let h = mix(high[k], y, on); if (u > 1.5) { const t = clamp((u - 2.9) / long), slope = mix(y, high[k], t); h = max(h, mix(high[k], slope, smooth(1.55, 1.2, v))); } high[k] = h; }); }
+for (const [x, z, up] of P.DENS) { const y = level(x, z, 3.5) + up; blob(x, z, 3.9, 3.5, 1.3, (k, d) => { /* flat across the front, where the door is */ const e = max(d, ((Z(k) - z) / 2.75)) + edge(k) * (Z(k) > z + 1.5 && abs(X(k) - x) < 1.8 ? 0 : 0.28); high[k] = mix(high[k], y + 0.5 * (1 - min(1, d)), smooth(1.05, 0.96, e)); }); }
+for (const points of P.RIDGES) { const [ax, az] = points[0], [bx, bz] = points.at(-1); stroke(curve(points), 2.6, (k, d) => { const end = min(hypot(X(k) - ax, Z(k) - az), hypot(X(k) - bx, Z(k) - bz)), up = 2.0 + wob(X(k), Z(k), 0.16, 0.7); high[k] += up * smooth(1.55, 1.1, d + edge(k)) * smooth(-0.2, 0.9, end + edge(k)); }); }
+
 // ---- The ground comes up, or down, to meet the end of every bridge and jetty, so he can walk on and off
 for (const d of P.DECKS) for (const e of [-1, 1]) { const c = Math.cos(d.turn) * e, n = Math.sin(d.turn) * e, ex = d.x + c * d.long / 2, ez = d.z + n * d.long / 2, y = d.y[e > 0 ? 1 : 0] - 0.06, far = Math.floor((ez + n * 2.2) / CELL) * W + Math.floor((ex + c * 2.2) / CELL); if (water[far] > high[far] || abs(high[far] - y) > 2) continue; for (let k = 0; k < N; k++) { const dx = X(k) - ex, dz = Z(k) - ez, u = dx * c + dz * n, v = abs(dz * c - dx * n); if (u < -0.5 || u > 3.4 || v > d.half + 1.8) continue; high[k] = mix(high[k], y, smooth(3.4, 0.5, u) * smooth(d.half + 1.8, d.half + 0.3, v)); } }
+
+// ---- Rope bridges sag, so the banks are cut back to let them
+for (const d of P.DECKS) if (d.kind === 'rope') blob(d.x, d.z, d.long / 2 + 0.3, d.half + 1.6, 1.3, (k) => { const u = (X(k) - d.x) / (d.long / 2), v = abs(Z(k) - d.z); if (abs(u) > 0.97 || v > d.half + 0.9) return; const y = mix(d.y[0], d.y[1], u * 0.5 + 0.5) + d.arch * (1 - u * u) - 0.3; high[k] = min(high[k], mix(y, high[k], smooth(d.half + 0.3, d.half + 0.9, v))); });
 
 // ---- What it's all made of
 const rgb = (h) => [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }), PAL = Object.fromEntries(Object.entries(P.GRASS).map(([k, v]) => [k, v.map(rgb)])), look = (i, j) => PAL[P.LOOKS[P.COLS[clamp(i, 0, P.COLS.length - 1)] + (clamp(j, 0, 6) + 1)] ?? 'meadow'];

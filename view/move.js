@@ -4,6 +4,10 @@ import { coils, goggles, kilns, padding, pose } from './fox.js';
 const to = (j, x, y, z, w) => { const r = j.rotation; r.x += (x - r.x) * w; r.y += (y - r.y) * w; r.z += (z - r.z) * w; }, calm = (now, want, dt, slow) => now + (want - now) * (1 - Math.exp(-dt / slow)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 const ease = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+/** Changes the cape's colour, leaving the gold round the edge alone. null puts it back */
+function dye(cape, colour) {
+  const to = colour && [1, 3, 5].map((i) => (parseInt(colour.slice(i, i + 2), 16) / 255) ** 2.2), done = new Set(); for (const j of cape) j.traverse((m) => { if (!m.isMesh || done.has(m) || !m.geometry.attributes.color) return; done.add(m); m.userData.plain ??= m.geometry.attributes.color; if (!to) { m.geometry.attributes.color = m.userData.plain; return; } const was = m.userData.plain, c = was.clone(), n = was.count, lum = (i) => was.getX(i) * 0.3 + was.getY(i) * 0.6 + was.getZ(i) * 0.1, green = (i) => was.getY(i) > was.getX(i) * 1.15; let t = 0, k = 0; for (let i = 0; i < n; i++) if (green(i)) { t += lum(i); k++; } const mid = t / Math.max(1, k); for (let i = 0; i < n; i++) if (green(i)) { const q = Math.min(1.7, lum(i) / mid); c.setXYZ(i, ...to.map((v) => Math.min(1, v * q))); } if (m.geometry === (m.userData.g ?? m.geometry)) { m.geometry = m.geometry.clone(); m.userData.g = m.geometry; } m.geometry.attributes.color = c; });
+}
 /** Swings, the spin and the tail. s.act is { kind, n, t, long } */
 function fight(f, s, t) {
   const { kind, n = 0, t: e, long } = s.act, [right, left] = f.arms, [rl, ll] = f.legs, w = Math.min(ease(0, 0.03, e), 1 - ease(long * 0.72, long, e) * 0.85), u = ease(0.045, 0.17, e), legs = (r, l) => { to(rl.hip, -0.12, 0, r, w); to(rl.knee, 0, 0, -0.55, w); to(ll.hip, 0.18, 0, l, w); to(ll.knee, 0, 0, -0.35, w); }, hold = (x, y, z) => { f.sword.rotation.x += (x - f.sword.rotation.x) * w; f.sword.rotation.y += (y - f.sword.rotation.y) * w; f.sword.rotation.z += (z - f.sword.rotation.z) * w; };
@@ -18,14 +22,14 @@ function draw(f, k, w) { const [right, left] = f.arms; to(left.shoulder, 0, 0, 1
 function charge(f, s, t) { const w = ease(0.12, 0.28, s.charge), [right] = f.arms, q = s.ready ? Math.sin(t * 60) * 0.03 : 0; f.hips.position.y -= 0.07 * w; to(right.shoulder, -0.15 + q, -1.9, 1.35, w); to(right.elbow, 0, 0, 0.25, w); f.sword.rotation.x += -f.sword.rotation.x * w; f.sword.rotation.z += (-2.95 - f.sword.rotation.z) * w; to(f.chest, 0, -0.55, -0.08, w); to(f.head, 0, 0.5, 0.08, w); }
 
 export function mover(f) {
-  let going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0, lift = 0, coat = null, springs = null, specs = null, kiln = null, hop = 9;
+  let dyed = '', going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0, lift = 0, coat = null, springs = null, specs = null, kiln = null, hop = 9;
   /** s is where he is now: x, y, z, face, pace, ran, rolling, up. feel is how he's set up to move */
   return {
     land(hard) { squash = Math.min(1, 0.35 + hard * 0.09); },
     show(s, feel, t, dt) {
       const [right, left] = f.arms, [rl, ll] = f.legs, quick = Math.min(1.25, s.pace / 5.2); facing ??= s.face; const swing = wrap(s.face - facing) / Math.max(dt, 1e-3); facing = s.face;
       going = calm(going, s.up ? 0.75 : Math.min(1, s.pace / 2.2), dt, 0.045); bank = calm(bank, Math.max(-1, Math.min(1, swing / 9)) * Math.min(1, s.pace / 4), dt, 0.06); squash = calm(squash, 0, dt, 0.075); wind = calm(wind, Math.min(1, s.pace / 5), dt, 0.16);
-      pose(f, 'stand', t); f.root.position.set(s.x, s.y, s.z); if (feel.padded) coat ??= padding(f); if (coat) coat.visible = !!feel.padded; f.tail[0].scale.setScalar(feel.fluffy ? 1.38 : 1); f.cape[0].scale.set(1, feel.scarf ? 1.5 : 1, feel.scarf ? 1.12 : 1); if (feel.coils) springs ??= coils(f); if (springs) springs.forEach((c) => { c.visible = !!feel.coils; }); if (feel.goggles) specs ??= goggles(f); if (specs) specs.visible = !!feel.goggles; if (feel.kiln) kiln ??= kilns(f); if (kiln) kiln.forEach((c) => { c.visible = !!feel.kiln; }); f.root.rotation.set(0, -s.face, 0);
+      pose(f, 'stand', t); f.root.position.set(s.x, s.y, s.z); if (feel.padded) coat ??= padding(f); if (coat) coat.visible = !!feel.padded; f.tail[0].scale.setScalar(feel.fluffy ? 1.38 : 1); f.cape[0].scale.set(1, feel.scarf ? 1.5 : 1, feel.scarf ? 1.12 : 1); if ((feel.cape ?? '') !== dyed) { dyed = feel.cape ?? ''; dye([f.cloth], dyed); } if (feel.coils) springs ??= coils(f); if (springs) springs.forEach((c) => { c.visible = !!feel.coils; }); if (feel.goggles) specs ??= goggles(f); if (specs) specs.visible = !!feel.goggles; if (feel.kiln) kiln ??= kilns(f); if (kiln) kiln.forEach((c) => { c.visible = !!feel.kiln; }); f.root.rotation.set(0, -s.face, 0);
       const w = going, p = (s.ran / 1.9) * 6.283, a = Math.sin(p), b = -a, up = Math.cos(p), air = s.up ? 1 : 0, reach = 0.72 + 0.3 * quick;
       f.hips.position.y += (f.tall - 0.075 + 0.1 * a * a - f.hips.position.y) * w; to(f.hips, bank * 0.3, 0.16 * a, -0.2 * quick, w); to(f.chest, bank * 0.08, -0.34 * a, -0.1, w); to(f.head, -bank * 0.16, 0.18 * a, 0.24 * quick, w);
       // Each knee folds as its leg comes forward

@@ -894,3 +894,12 @@ In this order. The first ones cost least to lose.
 6. Dungeon 3 joins Cloudnest as one big finale
 
 **Never drop:** the feel of the fox, the tail and its reactions, the daylight, a proper ending, or the Souldier.
+
+## 21. What changed after Arthur played three dungeons (1 January 2027)
+
+- **Three sizes of reward.** Small: buttons, lying about for whoever explores. Middle: heart petals and parts, for a champion or a climb. Big: anything that changes him, and always at the end of a burrow, a dungeon, a shop that costs, or a long errand. Nothing big in an open field, and nothing big near the village.
+- **Charms need a pocket.** He starts with two, and Stitch sews in two more for 150 and 400 buttons. Charms: padded tunic, long scarf, thorny sleeve, spinning top, lucky button, second breakfast, pearl bubble, sun glass hilt.
+- **See it, then work out how to reach it.** Chests stand on rises with the way up round the back. Chests aren't marked on the map.
+- **The tail opens things outside too:** fire for thorns and ice, water for dry bushes and coals, static for copper gates. Some things only open after dark.
+- **Springy boots don't leap indoors.**
+- **Bosses say what they mean,** then make the joke. What they say holds a clue to the fight.

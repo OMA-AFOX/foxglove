@@ -1,6 +1,6 @@
 // The demo: one night by the Stone Bridge. Seven hours of visitors, and a present from the fox's own satchel after each.
 import { bring } from './fight.js';
-import { CHAMPIONS, apply, fresh } from './journey.js';
+import { CHAMPIONS, apply, fresh, take } from './journey.js';
 const J = 'jackdaw', G = 'guard', R = 'rattler', H = 'hornet', K = 'conker';
 /** at: the time on the clock, past midnight if it's over 24. come: who turns up, a group at a time; the next lot comes once there's only one left */
 export const HOURS = [
@@ -22,7 +22,7 @@ const AFTER = { ember: 'thorn', whet2: 'whet', brush2: 'brush' };
 
 /** g is a fight in the yard. feel and move are how he fights and walks, which presents can change */
 export function makeNight(g, feel, move) {
-  const base = { feel: { ...feel }, move: { ...move } }, mine = fresh(); let seed = 1 + Math.floor(Math.random() * 1e9); const roll = () => (seed = (seed * 16807) % 2147483647) / 2147483647, alive = () => g.foes.filter((f) => f.st !== 'dead'), tell = (what, ...rest) => g.news.push([what, g.s.x, g.s.y, g.s.z, ...rest]);
+  const base = { feel: { ...feel }, move: { ...move } }, mine = fresh(); mine.pockets = 9; let seed = 1 + Math.floor(Math.random() * 1e9); const roll = () => (seed = (seed * 16807) % 2147483647) / 2147483647, alive = () => g.foes.filter((f) => f.st !== 'dead'), tell = (what, ...rest) => g.news.push([what, g.s.x, g.s.y, g.s.z, ...rest]);
   /** Everyone's tougher as the night goes on, and hits harder after three */
   const send = (lot) => { for (const k of lot) bring(g, k, undefined, undefined, { times: 1 + night.n * 0.22, plus: night.n > 3 ? 1 : 0 }); };
   const night = {
@@ -33,7 +33,7 @@ export function makeNight(g, feel, move) {
     again() { night.tries++; night.fit(); g.hp = g.full; night.begin(); },
     /** Three different things worth having. The first choice always has the sword in it */
     offer() { const has = (k) => mine.gear.has(k), can = Object.keys(GIFTS).filter((k) => (k === 'petal' ? mine.petals < 16 : !has(k) && (!AFTER[k] || has(AFTER[k])))), out = []; if (can.includes('thorn') && (night.n === 0 || roll() < 0.7)) out.push('thorn'); if (g.hp <= g.full / 2 && can.includes('petal')) out.push('petal'); while (out.length < 3) { const k = can[Math.floor(roll() * can.length)]; if (!out.includes(k)) out.push(k); } for (let i = 2; i > 0; i--) { const j = Math.floor(roll() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; },
-    take(k) { if (k === 'petal') mine.petals += 4; else mine.gear.add(k); night.gifts.push(k); night.fit(); g.hp = k === 'petal' ? g.full : Math.min(g.full, g.hp + 2); night.begin(night.n + 1); },
+    take(k) { if (k === 'petal') mine.petals += 4; else take(mine, k); night.gifts.push(k); night.fit(); g.hp = k === 'petal' ? g.full : Math.min(g.full, g.hp + 2); night.begin(night.n + 1); },
     /** Call after every slice of the fight */
     tick(dt) {
       const goal = night.stage === 'won' ? DAWN : night.now.at; night.hour += (goal - night.hour) * (1 - Math.exp(-dt * (night.stage === 'won' ? 0.55 : 0.9))); if (g.out > 0 || night.stage === 'wait' || night.stage === 'gift' || night.stage === 'won') return; night.time += dt; const h = night.now;
