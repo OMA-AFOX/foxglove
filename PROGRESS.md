@@ -9,7 +9,8 @@
 6. **The Sunken Temple and the Hourglass** are built (27 December 2026), at `temple/` and `hourglass/`, through their doors in the valley. Arthur asked for these before playing again, so that he can come to it fresh and play the first three dungeons in one go. He played them, and on into the volcano and mountain, on 31 December 2026: see "What Arthur said" below.
 7. **The list is done** (1 January 2027). Waiting for what he thinks of it.
 8. **The Kettle** is built (1 January 2027), at `kettle/`, through a hatch in the crater wall. SPEC.md has its rooms. Emberthorn moved there from Clinker, whose ember iron now makes Hot Heels. Games saved before this swap the one for the other.
-9. **Next:** the Windworks, then the ending. Arthur agreed the ending on 1 January 2027 and it's in SPOILERS.md.
+9. **The Windworks** is built (1 January 2027), at `windworks/`, through its front door. All five hours turn the sword into Sunthorn at the Great Sundial.
+10. **Next:** the ending. Arthur agreed the ending on 1 January 2027 and it's in SPOILERS.md.
 
 This replaces the order in SPEC.md section 19.
 

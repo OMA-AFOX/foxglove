@@ -7,12 +7,13 @@ import { fresh as other } from './dungeon.js';
 import * as T from '../world/temple.js';
 import * as G from '../world/hourglass.js';
 import * as K from '../world/kettle.js';
+import * as W from '../world/windworks.js';
 import { PLACES, POSTS } from '../world/people.js';
 export const KEEP = 'foxglove-journey', ASIDE = 'foxglove-aside';
 const num = (v, lo, hi, other = lo) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : other), whole = (v, hi) => Math.floor(num(v, 0, hi)), list = (v, ok) => (Array.isArray(v) ? [...new Set(v)].filter(ok) : []), word = (v) => typeof v === 'string' && /^[a-z0-9]{1,16}$/i.test(v), obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const DUNGEONS = ['hive', 'temple', 'hourglass', 'kettle', 'windworks'], RESTS = ['front', 'hub', 'stair'];
 /** The dungeons that keep their own notes, under their own names */
-export const OWN = { temple: T, hourglass: G, kettle: K };
+export const OWN = { temple: T, hourglass: G, kettle: K, windworks: W };
 /** Makes sure whatever was read is a real save, whoever wrote it. Gives null if there's no game in it */
 export function tidy(v) {
   if (!v || typeof v !== 'object' || !v.mine || typeof v.mine !== 'object') return null; const m = v.mine, parts = obj(m.parts), chests = new Set(J.CHESTS.map((c) => c.id)), names = new Set(POSTS.map((p) => p[0])), h = v.hive && obj(v.hive);

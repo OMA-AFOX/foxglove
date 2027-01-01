@@ -1,4 +1,6 @@
 // Running, rolling and hopping off ledges, anywhere. Steps in equal slices of time, with no drawing.
+/** With the Kite Tail on, going off an edge isn't falling. How long it holds him up, how fast he goes, and how slowly he comes down after */
+export const GLIDE = { long: 0.8, fast: 6.4, fall: 5 };
 export const SLICE = 1 / 120, EARLY = 0.15, WIDE = 0.3;
 export const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)); const near = (from, to, by) => (Math.abs(to - from) <= by ? to : from + Math.sign(to - from) * by);
 export const body = (at) => ({ x: at.x, y: at.y ?? 0, z: at.z, vx: 0, vy: 0, vz: 0, face: at.face ?? 0, rolling: 0, way: 0, gap: 0, asked: 0, ran: 0, time: 0, up: false, pace: 0, news: [] });
@@ -19,7 +21,7 @@ export function walk(s, push, roll, feel, place) {
       if (s.over < 1.7) { s.over += v * dt; s.rolling = feel.rollTime; } else { if (place.wet(s.x, s.z, s.leap[2]) > 0.3) s.news.push(['splash', s.x, s.y, s.z]); [s.x, s.z, s.y] = s.leap; s.rolling = 0; s.leap = null; s.up = false; s.vx = s.vz = s.vy = 0; s.gap = 0.25; return; } }
     else if (s.rolling >= feel.rollTime) { s.rolling = 0; s.leap = null; s.gap = feel.rollGap; s.vx = Math.cos(s.way) * feel.run * size; s.vz = Math.sin(s.way) * feel.run * size; s.news.push(['rolled', s.x, s.y, s.z]); }
   } else {
-    const wx = px * feel.run, wz = pz * feel.run, dx = wx - s.vx, dz = wz - s.vz, d = Math.hypot(dx, dz), rate = (feel.run / Math.max(dt, size > 0.05 ? feel.start : feel.stop)) * dt, before = Math.hypot(s.vx, s.vz);
+    const top = s.air > 0 ? GLIDE.fast : feel.run, wx = px * top, wz = pz * top, dx = wx - s.vx, dz = wz - s.vz, d = Math.hypot(dx, dz), rate = (feel.run / Math.max(dt, size > 0.05 ? feel.start : feel.stop)) * dt, before = Math.hypot(s.vx, s.vz);
     if (d <= rate) { s.vx = wx; s.vz = wz; } else { s.vx += (dx / d) * rate; s.vz += (dz / d) * rate; }
     if (size > 0.05) { const to = wrap(Math.atan2(pz, px) - s.face); if (Math.abs(to) > 2.2 && before > feel.run * 0.7 && !(s.skid > s.time)) { s.skid = s.time + 0.3; s.news.push(['turn', s.x, s.y, s.z]); } s.face = wrap(s.face + near(0, to, ((feel.turn * Math.PI) / 180) * dt)); if (before < 0.3) s.news.push(['off', s.x, s.y, s.z]); }
   }
@@ -28,7 +30,7 @@ export function walk(s, push, roll, feel, place) {
   const went = Math.hypot(s.x - ox, s.z - oz); s.pace = went / dt; if (!s.rolling && !s.up) { const steps = Math.floor(s.ran / 0.95); s.ran += went; if (Math.floor(s.ran / 0.95) > steps) s.news.push(['step', s.x, s.y, s.z]); }
   // In the springy boots a roll is a leap: he keeps his height over dips, streams and holes until it's done
   if (s.rolling && s.leap) { s.y = Math.max(s.leap[2], place.floor(s.x, s.z, s.leap[2])); s.up = false; s.vy = 0; return; }
-  const g = place.floor(s.x, s.z, s.y); if (s.y > g + 0.3 || s.up) { s.up = true; s.vy -= 26 * dt; s.y += s.vy * dt; if (s.y <= g) { s.news.push(['land', s.x, g, s.z, -s.vy]); s.y = g; s.vy = 0; s.up = false; } } else { s.y = g; s.vy = 0; }
+  const g = place.floor(s.x, s.z, s.y); if (s.y > g + 0.3 || s.up) { s.up = true; if (feel.kite) { if (!(s.air > 0)) s.news.push(['glide', s.x, s.y, s.z]); s.air = (s.air ?? 0) + dt; s.vy = place.glides && s.air < GLIDE.long ? 0 : Math.max(s.vy - 26 * dt, -GLIDE.fall); } else s.vy -= 26 * dt; s.y += s.vy * dt; if (s.y <= g) { s.news.push(['land', s.x, g, s.z, -s.vy]); s.y = g; s.vy = 0; s.up = false; s.air = 0; } } else { s.y = g; s.vy = 0; s.air = 0; }
 }
 /** Pushes something out of a round post */
 export const out = (s, x, z, r) => { const dx = s.x - x, dz = s.z - z, q = dx * dx + dz * dz; if (q < r * r) { const d = Math.sqrt(q) || 1e-6; s.x = x + (dx / d) * r; s.z = z + (dz / d) * r; } };

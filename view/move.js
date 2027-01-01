@@ -1,5 +1,5 @@
 // The fox in motion: standing, running, rolling, landing and leaning into turns, all blended. Reads the game, never changes it.
-import { coils, goggles, kilns, padding, pose } from './fox.js';
+import { coils, goggles, kilns, kite, padding, pose } from './fox.js';
 
 const to = (j, x, y, z, w) => { const r = j.rotation; r.x += (x - r.x) * w; r.y += (y - r.y) * w; r.z += (z - r.z) * w; }, calm = (now, want, dt, slow) => now + (want - now) * (1 - Math.exp(-dt / slow)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -22,7 +22,7 @@ function draw(f, k, w) { const [right, left] = f.arms; to(left.shoulder, 0, 0, 1
 function charge(f, s, t) { const w = ease(0.12, 0.28, s.charge), [right] = f.arms, q = s.ready ? Math.sin(t * 60) * 0.03 : 0; f.hips.position.y -= 0.07 * w; to(right.shoulder, -0.15 + q, -1.9, 1.35, w); to(right.elbow, 0, 0, 0.25, w); f.sword.rotation.x += -f.sword.rotation.x * w; f.sword.rotation.z += (-2.95 - f.sword.rotation.z) * w; to(f.chest, 0, -0.55, -0.08, w); to(f.head, 0, 0.5, 0.08, w); }
 
 export function mover(f) {
-  let dyed = '', going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0, lift = 0, coat = null, springs = null, specs = null, kiln = null, hop = 9;
+  let dyed = '', going = 0, bank = 0, facing, squash = 0, tuck = 0, wind = 0, lift = 0, coat = null, springs = null, specs = null, kiln = null, sail = null, aloft = 0, hop = 9;
   /** s is where he is now: x, y, z, face, pace, ran, rolling, up. feel is how he's set up to move */
   return {
     land(hard) { squash = Math.min(1, 0.35 + hard * 0.09); },
@@ -38,6 +38,8 @@ export function mover(f) {
       // The sword trails low behind him; the other arm pumps
       to(right.shoulder, -0.42, 0, -0.62 + b * 0.22, w); to(right.elbow, 0, 0, 0.5, w); f.sword.rotation.x += (2.95 - f.sword.rotation.x) * w; f.sword.rotation.z += (0.5 - f.sword.rotation.z) * w; to(left.shoulder, 0.3 + air * 0.8, 0, a * 0.85, w); to(left.elbow, 0, 0, 1.25, w);
       const k = wind; f.tail.forEach((j, i) => to(j, Math.sin(p * 0.5 - i * 0.8) * 0.12 - bank * 0.1, Math.sin(p * 0.5 - i * 0.9) * (0.1 + i * 0.05) - bank * 0.22, [-0.1, 0.02, 0.06, 0.12][i] + Math.sin(p - i * 0.7) * 0.06, k)); f.cape.forEach((j, i) => to(j, Math.sin(t * 9 - i * 0.8) * 0.08, 0, [-1.28, 0.04, 0.12, 0.08][i] + Math.sin(t * 13 - i) * (0.07 + i * 0.04), k)); f.ears.forEach((e, i) => { e.rotation.z = 0.06 + k * 0.34; e.rotation.x = 0.3 * (i ? -1 : 1); });
+      // Gliding: the kite's up, he hangs under it and his legs trail out behind
+      const flying = feel.kite && s.up && !s.rolling ? 1 : 0; aloft = calm(aloft, flying, dt, flying ? 0.05 : 0.09); if (feel.kite) sail ??= kite(f); if (sail) { sail.visible = aloft > 0.03; if (sail.visible) { const z = aloft; sail.position.set(-0.1 + 0.05 * Math.sin(t * 5), 2.45 + 0.06 * Math.sin(t * 7), 0); sail.scale.setScalar(0.2 + 0.95 * z); sail.rotation.set(Math.sin(t * 6) * 0.07 - bank * 0.3, 0, 0.16 + Math.sin(t * 8) * 0.04); sail.bows.forEach((b, i) => { b.position.set(-1.5 - i * 0.26, -0.06 - 0.05 * i + Math.sin(t * 12 - i) * 0.07, Math.sin(t * 9 - i * 1.2) * 0.12); b.rotation.y = Math.sin(t * 10 - i) * 0.5; }); sail.string.position.set(-0.35, -1.1, 0); sail.string.rotation.z = -0.35; sail.string.scale.y = 1.15; to(f.hips, 0, 0, -0.55, z); to(f.head, 0, 0, 0.5, z); to(right.shoulder, -0.3, 0, 2.7, z); to(right.elbow, 0, 0, 0.3, z); to(left.shoulder, 0.3, 0, 2.7, z); to(left.elbow, 0, 0, 0.3, z); for (const [l, k] of [[rl, 0], [ll, 1]]) { to(l.hip, 0, 0, -0.35 + Math.sin(t * 7 + k * 2) * 0.12, z); to(l.knee, 0, 0, -0.5, z); } f.tail.forEach((j, i) => to(j, Math.sin(t * 8 - i) * 0.08, 0, [1.0, 0.35, 0.3, 0.2][i], z)); } }
       // Rolling: a tight ball, once round
       const e = s.rolling ? Math.min(1, s.rolling / feel.rollTime) : 0; tuck = s.rolling ? Math.min(1, e / 0.16, (1 - e) / 0.2) : 0;
       if (s.rolling) { const c = Math.max(0, tuck); f.hips.position.y = f.tall + (0.44 - f.tall) * c; to(f.hips, 0, 0, 0, c); to(f.chest, 0, 0, -0.75, c); to(f.head, 0, 0, -0.7, c); for (const l of [rl, ll]) { to(l.hip, 0, 0, 1.75, c); to(l.knee, 0, 0, -2.1, c); } to(right.shoulder, -0.2, 0, 0.9, c); to(right.elbow, 0, 0, 1.5, c); to(left.shoulder, 0.2, 0, 0.9, c); to(left.elbow, 0, 0, 1.5, c); f.tail.forEach((j, i) => to(j, 0, 0, [0.9, 0.75, 0.7, 0.5][i], c)); f.cape.forEach((j) => to(j, 0, 0, -0.1, c)); const turn = e < 0.08 ? 0 : Math.min(1, (e - 0.08) / 0.84); f.hips.rotation.z -= 6.283 * turn * (1.25 - 0.25 * turn); }

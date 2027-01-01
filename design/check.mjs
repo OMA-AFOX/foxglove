@@ -14,10 +14,15 @@ export const DUNGEONS = {
     ways: [[1, 2], [2, 3], [3, 4, 'key'], [2, 5, 'low water'], [5, 6], [6, 7], [7, 8, 'diving cap'], [8, 9], [8, 13], [9, 2, 'high water'], [2, 10, 'high water'], [10, 11, 'key'], [2, 12, 'boss key']],
     finds: { 3: ['key'], 4: ['low water'], 7: ['diving cap'], 9: ['high water'], 10: ['key'], 11: ['boss key'], 13: ['petal'] },
   },
+  'The Kettle': {
+    boss: 8, start: ['jar', 'sling', 'water'],
+    ways: [[1, 2], [2, 3], [2, 4, 'key'], [4, 5], [5, 6, 'emberthorn'], [2, 7, 'emberthorn'], [2, 8, 'boss key']],
+    finds: { 3: ['key'], 5: ['emberthorn'], 6: ['boss key'], 7: ['petal'] },
+  },
   'The Windworks': {
-    boss: 11, start: ['jar', 'sling', 'diving cap'],
-    ways: [[1, 2], [2, 3, 'static'], [3, 4, 'key'], [2, 5, 'dynamo B'], [5, 6], [6, 7], [7, 2, 'kite tail'], [2, 8, 'kite tail'], [8, 9], [8, 12], [9, 10, 'key'], [9, 11, 'boss key']],
-    finds: { 1: ['static'], 3: ['key'], 4: ['dynamo B'], 7: ['kite tail'], 9: ['key'], 10: ['boss key'], 12: ['petal'] },
+    boss: 8, start: ['jar', 'sling', 'static'],
+    ways: [[1, 2], [2, 3], [2, 4, 'key'], [4, 5], [2, 6, 'kite tail'], [6, 7, 'kite tail'], [6, 8, 'boss key']],
+    finds: { 3: ['key'], 5: ['kite tail'], 6: ['boss key'], 7: ['petal'] },
   },
 };
 

@@ -509,36 +509,25 @@ In the plans, `───` is open, `═══` needs a small key, `╫` needs so
 
 ### Dungeon 5: the Windworks (D1)
 
-**Looks like:** brass, canvas and pale wood, huge turning cogs, and clouds going past the windows.
-**Is about:** power and wind. Static starts machines, honey holds you still, and gusts carry you.
-**12 rooms, 2 small keys, 1 boss key.**
+*Built on 1 January 2027.* `world/windworks.js`, `sim/windworks.js` and `sim/cockerel.js`. Its first plan had 12 rooms. It has 8, because shorter is better.
 
-```
-                        [11 BOSS] the roof
-                            ║ boss key
-        [10 boss key]══[9 key 2]──[8 shaft]──[12 petal]
-                     key 2           ╫ needs the Kite Tail
-     [6]──[7 ★]┄┄┄┄ drops to ┄┄┄┄ [2 HALL]
-      │                            │  ╫ dynamo A
-     [5]──╫────────────────────────┘ [3 key 1]══[4 dynamo B]
-       dynamo B                    │
-                                 [1 IN]
-```
+**Looks like:** brass, pale boards, huge turning cogs, and clouds a long way down. The map of it is a pinwheel.
+**Is about:** static starts machines, honey keeps your feet on the floor, and wind carries you.
 
-| Room | What's in it | What it teaches |
-| --- | --- | --- |
-| 1 Loading Bay | A flock of sheep has wandered in. So that's handy | Where the static is |
-| 2 Dynamo Hall | The hub. Three dead dynamos, three dead doors. **A** is in reach | Powering doors |
-| 3 Belt Room | Belts that change direction when shocked. 2 Sentries. **Key 1** | Using machines against each other |
-| 4 Spring Loft | Giant springs. Weigh them down and let go. Wakes **dynamo B** | Launching things, and yourself |
-| 5 Fan Corridor | Wind that blows you off. Honeyed feet hold you | Honey on yourself |
-| 6 Sentry Gallery | Turn 3 Sentries to your side to shoot down a barricade | Borrowing enemies |
-| 7 Conductors' Box | **The Maestro and the Understudy,** two Raven Conductors, 30 health each, who take turns. **★ Kite Tail** | Making them hit each other |
-| 8 Updraught Shaft | Rise up the middle of the mill on warm air | Gliding |
-| 9 The Sails | Outside. Glide between turning sails, with the valley far below. **Key 2** | Showing off |
-| 10 Bellows Room | Pump three bellows so that all the flames lean the same way. **Boss key** | Fire and wind |
-| 11 Weathervane Roof | **The Clockwork Cockerel** | |
-| 12 Cuckoo's Attic | A very large cuckoo clock. **Petal 11** | |
+**The Kite Tail** holds him up for 0.8 seconds when he goes off an edge, which is about 6 units (`GLIDE` in `sim/walk.js`). Warm air holds him up for as long as he's in it. In the valley it only breaks his fall.
+
+| Room | What happens |
+| --- | --- |
+| The Loading Bay | Two sheep, full of static |
+| The Dynamo Hall | A spark starts the dynamo and opens the Belt Room |
+| The Belt Room | Moving floors. The last one's faster than he can run, and the small key's at the top of it. A spark in the motor turns them all round for 9 seconds |
+| The Draughty Corridor | A wind nobody can stand up in, unless there's honey on his tail |
+| The Bandstand | **The Maestro and the Understudy.** Whatever the Maestro does, the Understudy does a second later. Kite Tail |
+| The Updraught | One big hole. Spark the coil from the ledge and ride the warm air to the royal key |
+| The Loft | A petal and some buttons, over another hole |
+| The Weathervane | **The Clockwork Cockerel** |
+
+When he's got all five hours he holds his sword up at the Great Sundial and it becomes **Sunthorn**.
 
 ### The finale: Cloudnest
 
@@ -570,7 +559,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 | Old Barnacle | 250 | Thorn, 11 a combo | 23 | 3 min |
 | The Late King | 190 | Thorn, 11 a combo | 17 | 3 min |
 | Mrs Scorch | 330 | Emberthorn, 14 a combo | 24 | 3 min |
-| The Clockwork Cockerel | 132 | Thorn, 11 a combo | 12 | 3–4 min |
+| The Clockwork Cockerel | 300 | Emberthorn, 14 a combo | 21 | 3–4 min |
 | The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
 | **The Souldier** (hidden) | 420 | Sunthorn, 18 a combo | 24 | 8–10 min |
 
@@ -596,10 +585,10 @@ She shakes herself free at each third, so no single chance can finish her. (Her 
 2. *Below two-thirds:* two hands, turning against each other, and he tips the sand out of half the floor.
 3. *Below a third:* faster, and he comes at you himself.
 
-**The Clockwork Cockerel.** The mill's weathervane, wound up far too tight.
-1. He turns with the wind and breathes fire the way he faces. Shock the fan switches to turn him round, and hit the key in his back.
-2. *Below 88:* he crows, and the whole roof tips. Honeyed feet hold you. Whatever isn't stuck down slides off, including his own guards.
-3. *Below 44:* he takes off with the roof in bits. Glide between the pieces on the warm air from his fire, and pull the key out.
+**The Clockwork Cockerel.** He always faces you, and only the key in his back can be hurt. But he's a weathercock, so when a fan blows he has to turn and face it (`sim/cockerel.js`).
+1. He pecks, breathes fire, lays eggs that go off, and jumps on you. Spark one of four fans and get round behind him. The wind pushes you away from his back, and honey stops it.
+2. *Below two-thirds:* it blows harder, and he lays eggs behind him.
+3. *Below a third:* the middle of the roof goes, and he's left on a cog in the hole. Spark a fan, then glide over and land behind him. He spins round when the wind drops.
 
 **The Crow King.** He remembers you. Indigo feathers, a tall gold crown with coloured jewels, a red waistcoat with gold buttons, and a collar and chain that he certainly didn't pay for. Sculpted in `models/king.mjs`, put together in `view/king.js`.
 1. *240 to 160, the throne room.* He fights as he did in Tailwind: he dives, and his beak gets stuck in the floor for 3 s. This time the floor's silver, so heat it first and he can't pull free for 5.
@@ -846,7 +835,7 @@ Plain files with no build step, like the other experiments, so it's published by
 
 ### The bigger valley: stronger enemies and two more dungeons
 
-*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. The Hourglass and the Kettle are built.*
+*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. All five are built.*
 
 | Order | Country | Dungeon | Theme | Ordinary enemies' health | Sword by then |
 | --- | --- | --- | --- | --- | --- |

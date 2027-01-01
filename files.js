@@ -18,6 +18,7 @@ export const FILES = {
   'models/baked/title.mesh': ['1b55675820d4', 769029],
   'models/baked/town.mesh': ['3bcec9b6df3a', 1078263],
   'models/baked/wild.mesh': ['305899317f2a', 290956],
+  'models/baked/windworks.mesh': ['53a70625940f', 967381],
   'view/land.webp': ['39929825c2de', 820504],
   'view/stuff.webp': ['0ce0cc3c3d28', 1212252],
   'world/land.gz': ['6eab3b22bd82', 855528],

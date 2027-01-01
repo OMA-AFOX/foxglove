@@ -24,7 +24,7 @@ export function makeDungeon({ id, M, hidden = {}, rules, small = false }, me, fe
   const R = rules(D), empty0 = R.empty ?? ALWAYS, /* true if there's nothing to stand on there just now */ hole = (x, z) => M.pit(x, z, (p) => !R.full?.(p)) < 0 && !R.pad?.(x, z), gap = (x, z) => M.pit(x, z, (p) => !R.full?.(p)), rise = (x, z) => R.rise?.(x, z) ?? 0;
   const land = { height: (x, z) => (M.hall(x, z) > 0.05 ? 4 : hole(x, z) ? DEEP : rise(x, z)), level: () => -99, made: () => 0 }, push = (s, f, w) => { for (let i = 0; i < 4; i++) { const e = f(s.x, s.z) + w; if (e <= 1e-4) break; const gx = f(s.x + 0.01, s.z) - f(s.x - 0.01, s.z), gz = f(s.x, s.z + 0.01) - f(s.x, s.z - 0.01), l = Math.hypot(gx, gz) || 1; s.x -= (gx / l) * e; s.z -= (gz / l) * e; } };
   const place = {
-    land, cells: new Map(), shut: (x, z) => (M.hall(x, z) > 0 ? 1 : -1), deck: () => undefined, top: (x, z) => rise(x, z), wet: (x, z, y) => R.wet?.(x, z, y) ?? -1, surface: (x, z) => R.surface?.(x, z) ?? 'stone', lava: R.lava,
+    land, glides: true, cells: new Map(), shut: (x, z) => (M.hall(x, z) > 0 ? 1 : -1), deck: () => undefined, top: (x, z) => rise(x, z), wet: (x, z, y) => R.wet?.(x, z, y) ?? -1, surface: (x, z) => R.surface?.(x, z) ?? 'stone', lava: R.lava,
     floor: (x, z, y) => (y < rise(x, z) - 0.75 || hole(x, z) ? DEEP : rise(x, z)), stand: (x, z) => !hole(x, z),
     bump(s) {
       const w = s.vy !== undefined && s.room === undefined ? WIDE : s.wide ?? 0.36; for (let round = 0; round < 2; round++) {
@@ -71,7 +71,7 @@ export function makeDungeon({ id, M, hidden = {}, rules, small = false }, me, fe
     const s = g.s; time += dt; const k = M.roomAt(s.x, s.z); if (k && k !== room && M.inRoom(k, s.x, s.z) < -0.9) enter(k);
     if (room && !g.out && wave !== room && M.inRoom(room, s.x, s.z) < -1.7) { if (wave) empty(); if (M.GUARDS[room] && !h.done.has(room)) fill(room); } else if (wave && wave !== room && !g.out && !M.GUARDS[wave].shut) empty();
     if (wave && !g.out && !here().length) { if ((clear += dt) > (M.GUARDS[wave].waves ? 0.9 : 0.45)) { clear = 0; const k2 = wave; if (++turnNow < (M.GUARDS[k2].waves?.length ?? 0)) { fill(k2); news('more', M.ROOMS[k2].x, M.ROOMS[k2].z, turnNow); } else { turnNow = 0; beaten(k2); } } } else clear = 0;
-    if (!s.rolling && !s.up && gap(s.x, s.z) > 0.55 && M.hall(s.x, s.z) < -0.5 && !R.unsure?.(s.x, s.z)) s.sure = [s.x, s.z]; if (s.y < FALL) { const [x, z] = s.sure ?? M.RESTS[M.first]; news('fell', s.x, s.z); Object.assign(s, { x, z, y: rise(x, z), vx: 0, vy: 0, vz: 0, up: false, rolling: 0, leap: null, safe: [x, z, 0] }); g.act = null; g.safe = 0; if (g.hp > 0) lose('oops'); if (g.hp > 0) g.coat = null; g.kx = g.kz = 0; }
+    if (!s.rolling && !s.up && gap(s.x, s.z) > 0.55 && M.hall(s.x, s.z) < -0.5 && !R.unsure?.(s.x, s.z)) s.sure = [s.x, s.z]; if (s.y < FALL) { const [x, z] = s.sure ?? M.RESTS[M.first]; news('fell', s.x, s.z); Object.assign(s, { x, z, y: rise(x, z), vx: 0, vy: 0, vz: 0, up: false, air: 0, rolling: 0, leap: null, safe: [x, z, 0] }); g.act = null; g.safe = 0; if (g.hp > 0) lose('oops'); if (g.hp > 0) g.coat = null; g.kx = g.kz = 0; }
     R.tick?.(dt);
   }
   const again = () => { empty(); const [x, z] = M.RESTS[h.rest]; Object.assign(g.s, { x, z, y: 0, vx: 0, vz: 0, vy: 0, up: false, safe: [x, z, 0], sure: [x, z], face: -Math.PI / 2, rolling: 0, leap: null }); g.coat = null; g.act = null; g.kx = g.kz = 0; g.hearts.length = 0; for (const p of pots) { p.gone = false; h.pots.delete(p.i); } R.again?.(); sync(); room = null; news('again', x, z); };
@@ -79,4 +79,4 @@ export function makeDungeon({ id, M, hidden = {}, rules, small = false }, me, fe
   function run(pushed, hits, holding, aim) { const o = g.out; step(g, pushed, hits, holding, aim, move, feel); if (o > 0 && g.out <= 0) again(); else tick(SLICE); }
   Object.assign(D, { R, place, near, act, run, fit, again, enter, hole, gap, bossRoom, boss: () => bossRoom && g.foes.find((f) => f.k === M.GUARDS[bossRoom].boss) }); return Object.defineProperty(D, 'safe', { get: () => !wave || !here().length });
 }
-const FLYING = new Set(['jelly', 'hornet', 'jackdaw']);
+const FLYING = new Set(['jelly', 'hornet', 'jackdaw', 'pilot', 'maestro', 'understudy']);
