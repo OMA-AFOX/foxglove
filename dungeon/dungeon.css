@@ -1,5 +1,5 @@
 /* What the dungeons after the Hive need on top of the valley's own styles. Each has its own dark colour behind everything */
-body.temple { --dark: #04161c; --cover: #0b5c6c; } body.hourglass { --dark: #1c0f06; --cover: #8a5a1e; }
+body.temple { --dark: #04161c; --cover: #0b5c6c; } body.hourglass { --dark: #1c0f06; --cover: #8a5a1e; } body.kettle { --dark: #16080a; --cover: #8e3a22; }
 body { background: var(--dark); } #wait { background: var(--cover); }
 #found { display: flex; align-items: center; min-height: 0; } #found .bit { width: 40px; margin: -4px -8px -4px 0; filter: drop-shadow(0 2px 2px #0008); } #found:empty { display: none; }
 #map canvas { width: min(92vw, calc((100vh - 120px) * 1.12)); cursor: default; }

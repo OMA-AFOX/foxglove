@@ -61,6 +61,12 @@ TUNES = {
    A=('B5 r F#5 B5 C#6 r D6 r | C#6 B5 A#5 B5 F#5*2 r*2 | G5 r B5 r E6 r D6 r | C#6*2 A#5*2 F#5*2 r*2 | B5 r F#5 B5 C#6 r D6 r | E6 D6 C#6 D6 B5*2 r*2 | G5 B5 E6 D6 C#6 A#5 F#5 A#5 | B5*2 r*2 F#5 B5 r*2', ['Bm', 'Bm', 'Em', 'F#7', 'Bm', 'G', 'Em F#7', 'Bm']),
    B=('D6*3 C#6 A5*2 F#5*2 | E6*3 D6 C#6*4 | G6*2 F#6*2 E6*2 B5*2 | F#6*6 r*2 | D6*3 C#6 A5*2 F#5*2 | B5*2 D6*2 G6*4 | F#6 E6 D6 C#6 E6 D6 C#6 B5 | A#5*4 C#6*2 F#6*2', ['D', 'A', 'Em', 'Bm', 'D', 'G', 'Em', 'F#7'])),
   loop=['A', O('A', lead='marimba', answer='pizz'), O('B', lead='fiddle', octave=-1), O('A', **{'with': 'box'}), O('B', lead='whistle', octave=-1, answer='bells')]),
+ # The Kettle: a slow simmer, with somebody at the anvil
+ 'simmer': dict(bpm=104, steps=8, beat_steps=2, lead='clarinet', comp='pizz', last='Gm', room=1.8, comp_vol=0.16, bass_vol=0.5, **walk((0, 0, 1), (3, 0, 1), (4, 2, 1), (7, 'to', 1), stabs=[(2, 1), (6, 1)]),
+  drums=dict(main=dict(block='....x...', shaker='x.o.x.o.')), tunes=dict(
+   A=('G4*3 Bb4 D5*2 C#5 D5 | Bb4*3 A4 G4*2 r*2 | C5*3 Eb5 G5*2 F5 Eb5 | D5*6 r*2 | G4*3 Bb4 D5*2 C#5 D5 | Eb5*2 D5 C5 Bb4*2 A4 G4 | C5 Bb4 A4 G4 F#4*2 A4*2 | G4*4 r*4', ['Gm', 'Gm', 'Cm', 'D7', 'Gm', 'Cm', 'D7', 'Gm']),
+   B=('Bb4*2 D5*2 F5*3 Eb5 | D5*2 C5*2 Bb4*4 | Ab4*2 C5*2 Eb5*3 D5 | C5*6 r*2 | Bb4*2 D5*2 G5*3 F5 | Eb5*2 D5*2 C5*4 | A4*2 C5*2 Eb5 D5 C5 A4 | D5*4 F#5*2 A5*2', ['Bb', 'Gm', 'Ab', 'Cm', 'Gm', 'Cm', 'D7', 'D7'])),
+  loop=['A', O('A', lead='marimba', answer='pizz'), O('B', lead='fiddle'), O('A', lead='fiddle', octave=1, answer='bells'), O('B', lead='clarinet', answer='pizz')]),
  # The mountain
  'highwind': dict(bpm=76, steps=8, beat_steps=2, lead='whistle', comp='vibes', last='Dm', low='bass', room=3.6, pad=0.12, comp_vol=0.08, bass_vol=0.34, **walk((0, 0, 7), stabs=[(2, 2), (6, 2)]),
   drums=dict(main=dict(boom='o.....o.')), tunes=dict(

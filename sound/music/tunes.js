@@ -13,5 +13,6 @@ export const LENGTHS = {
  "honey": 77.1429,
  "champion": 57.1429,
  "deep": 84.7059,
- "ticking": 80.0
+ "ticking": 80.0,
+ "simmer": 92.3077
 };

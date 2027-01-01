@@ -41,7 +41,7 @@ export const CHESTS = [
   {id: 'ash1', square: 'I1', x: 274.5, z: 19.3, gives: ['iron']},
   {id: 'ash2', square: 'K1', x: 335.58, z: 20.35, gives: ['iron'], champ: 'auntie'},
   {id: 'ash3', square: 'K3', x: 321.7, z: 77, gives: ['iron']},
-  {id: 'kettle', square: 'K2', x: 340.12, z: 52.48, gives: ['petal']},
+  {id: 'kettle', square: 'K2', x: 340.12, z: 52.48, gives: ['buttons', 150]},
   {id: 'slag', square: 'J3', x: 311.8, z: 85.8, gives: ['buttons', 90]},
   {id: 'caves', square: 'C2', x: 83.4, z: 58.85, gives: ['brush'], den: true},
   {id: 'quarry', square: 'G2', x: 219.73, z: 55.15, gives: ['petal']},

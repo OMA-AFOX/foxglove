@@ -22,6 +22,13 @@ He'd never say so. The clues are there for anyone looking:
 - In his portraits, the last one is turned to the wall. It shows two crows.
 - During the last fight, he never once dives towards the throne.
 
+## What was agreed with Arthur (1 January 2027)
+
+- No sixth dungeon. A climb of about ten minutes through the castle, with one room for each dungeon he's beaten, using what he won there.
+- The Crow King on the roof, in three parts. Corvin helps once.
+- A quiet ending where you find out why, and the last thing you do isn't a fight. Then the credits, with everybody he helped.
+- **The Souldier has nothing to do with the last boss or the ending.** He's a separate, hidden boss, somewhere on the map that's hard to get to. He only fights somebody who's beaten all five dungeons. Until then there's only something cryptic there. Arthur hasn't been told where.
+
 ## The ending
 
 You win. He's on his back on the roof, crownless, and the five Golden Hours float up. The fox reaches for them, and hears a tap.
@@ -42,9 +49,7 @@ The Golden Hours go home. The valley gets its days back. The Sundial, now that a
 
 ## Finding the Souldier
 
-*A proposal. Arthur may have a better place for him.*
-
-He appears only after the ending, and only to a fox with all 12 petals, so everyone who meets him has 10 hearts and Sunthorn.
+*Changed by what was agreed above: five dungeons, not the ending and not the petals. The place and the hints still stand, reworded to suit.*
 
 **The hints, faintest first**
 

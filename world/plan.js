@@ -99,7 +99,7 @@ export const AREAS = {
 /** How much a place belongs to one of those, from 0 to 1. wide is how gradually it fades in */
 export const area = (name, x, z, wide = 0.22) => { let d = 9; for (const [a, b, p, q] of AREAS[name]) d = Math.min(d, Math.hypot((x - a) / p, (z - b) / q)); const t = Math.min(1, Math.max(0, (1 - d) / wide + 0.5)); return t * t * (3 - 2 * t); };
 /** Where nothing wild grows, so there's room for towns and paths: [x, z, across, down] */
-export const CLEAR = [[31, 155.4, 7, 2.6], [210, 186, 5, 4], [288, 167, 15, 10], [330, 134, 8, 14], [330, 121, 9, 8], [286, 82, 20, 7], [304.4, 104, 4, 12], [296, 36, 4, 6], [276, 184, 7, 4]];
+export const CLEAR = [[31, 155.4, 7, 2.6], [210, 186, 5, 4], [288, 167, 15, 10], [330, 134, 8, 14], [330, 121, 9, 8], [286, 82, 20, 7], [304.4, 104, 4, 12], [296, 36, 4, 6], [302, 30.5, 5, 3], [276, 184, 7, 4]];
 /** Grass in each of them */
 export const TURF = { snow: ['#7FA58C', '#A9C7AC', '#D3E4D4'], coral: ['#5FB06A', '#8CCB74', '#C6DE8A'], swamp: ['#23594D', '#357A62', '#6C62A0'], autumn: ['#8E7A2C', '#BC9438', '#DDB34A'], blossom: ['#4FA556', '#8ACB66', '#F2BCD0'], desert: ['#A89A48', '#CDB55C', '#E2CB80'], ash: ['#3E3A34', '#5A5042', '#7E6A4C'] };
 /** Where nobody fights: [x, z, radius]. Monsters won't come in, and give up if he goes in */

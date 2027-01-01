@@ -124,7 +124,7 @@ He's sculpted in `models/fox.mjs` and put together in `view/fox.js`.
 | --- | --- | --- | --- | --- |
 | Wooden sword | 2 / 2 / 3 | 7 | 4 | The harbour, at the start |
 | Thorn | 3 / 3 / 5 | 11 | 7 | Tansy the smith, after Act 1 |
-| Emberthorn | 4 / 4 / 6 | 14 | 9 | Clinker the smith, during Act 4 |
+| Emberthorn | 4 / 4 / 6 | 14 | 9 | In the Kettle's forge |
 | Sunthorn | 5 / 5 / 8 | 18 | 12 | The Sundial, after Act 5 |
 
 - Swings land at 0.10 s and take 0.28, 0.28 and 0.42 s. A roll can cut any of them short.
@@ -214,7 +214,7 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 | The Great Hive | Acorn sling | The drawbridge: ring the bell across the gap. The coast |
 | The Sunken Temple | Diver’s goggles | The desert |
 | The Hourglass | Kiln boots | The Kettle |
-| The Kettle | Something for cracked rock | The Mountain Gate |
+| The Kettle | Emberthorn | The Mountain Gate |
 | The Windworks | Kite Tail | Cloudnest |
 
 - The green valley, the orchards and the thorny east are open from the start. Everything the smiths make is still worth having, for a better sword and better odds, but none of it is the only way through. **Until a dungeon is built, the older way past its country (in the table below) stays, so nobody gets stuck.** Only the coast has changed over so far.
@@ -229,7 +229,7 @@ The heart of the game. Dip the tail in something and it keeps that **coat** unti
 | Russet Wood | Thorn, 5 hearts | Tougher monsters | |
 | The desert | Thorn, 6 hearts | Blown sand hurts | Diver’s goggles, from the Sunken Temple |
 | The Kettle | Thorn, 6 hearts | Hot ground hurts | Kiln boots, from the Hourglass |
-| The mountain | Emberthorn, 6 hearts | A rockfall at the Mountain Gate | Emberthorn, for 3 ember iron from the Kettle and 100 buttons. Clinker |
+| The mountain | Emberthorn, 6 hearts | A rockfall at the Mountain Gate | Emberthorn, from the Kettle |
 | The snowfields | Emberthorn, 6 hearts | Walls of ice | Fire, carried up on the tail |
 
 - **Three sorts of barrier.** Thorns burn, or fall to the sword Thorn (3 star iron and 40 buttons, from Tansy). Cracked rock needs Emberthorn. Ice only melts. They also ring some of the chests.
@@ -490,6 +490,23 @@ In the plans, `───` is open, `═══` needs a small key, `╫` needs so
 | Long Wait | Three shutters that are only open together for a moment. The sun has to get through for nearly two seconds. **Boss key** |
 | Court of the Late King | **The Late King** |
 
+### Dungeon 4: the Kettle (J2)
+
+**Theme:** lava. Water sets it hard for 6.5 seconds, so a wet tail is a way across. Brick, copper pipes and black iron. Its map is a teapot. The door's in the crater wall, at the end of the road down from the rim.
+
+**Emberthorn** is in here, and breaks cracked rock. Clinker's ember iron makes **Hot Heels** instead: in a fight, each roll leaves a trail of fire.
+
+| Room | What happens |
+| --- | --- |
+| The Hearth | The way in |
+| The Boiler Room | A giant kettle on a fire. Lava across the middle. The royal door's on the far side, and so is some cracked rock |
+| The Drip Tray | Drops from the roof land on the lava and leave a stepping stone for a moment, which is the whole lesson. Small key |
+| The Range | Four burners, which all have to be alight at once and go out after 8 seconds. Three can be reached from the near side and the fourth's behind a screen over the lava, where there's another bowl of fire and a clear shot at the other three |
+| The Forge | **Sir Poker.** Nothing gets through while his poker's red hot. Put it out. Emberthorn |
+| The Spout | Cracked rock on the way in, two lakes of lava with steam blowing across, the royal key, and the cold tap. Turning it sets all the lava in the Kettle for good |
+| The Coal Hole | A petal, behind more cracked rock |
+| Under the Lid | **Mrs Scorch** |
+
 ### Dungeon 5: the Windworks (D1)
 
 **Looks like:** brass, canvas and pale wood, huge turning cogs, and clouds going past the windows.
@@ -552,6 +569,7 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 | The Wasp Baroness | 120 | Wooden, 7 a combo | 17 | 2–3 min |
 | Old Barnacle | 250 | Thorn, 11 a combo | 23 | 3 min |
 | The Late King | 190 | Thorn, 11 a combo | 17 | 3 min |
+| Mrs Scorch | 330 | Emberthorn, 14 a combo | 24 | 3 min |
 | The Clockwork Cockerel | 132 | Thorn, 11 a combo | 12 | 3–4 min |
 | The Crow King | 240 | Sunthorn, 18 a combo | 14 | 5–6 min |
 | **The Souldier** (hidden) | 420 | Sunthorn, 18 a combo | 24 | 8–10 min |
@@ -562,6 +580,11 @@ Every boss teaches its trick in the first 30 seconds, gives you **3 to 4 seconds
 3. *Below 40:* she throws slabs of wax. Hit one back at her with the sword or a clean tail.
 
 She shakes herself free at each third, so no single chance can finish her. (Her health went up from 72 when a computer player got through it in half a minute.)
+
+**Mrs Scorch.** A dragon in a tea cosy, glasses and a shawl, so warm that she's molten and a sword goes straight through (`sim/scorch.js`). Wet her (2, 3 and then 4 splashes, close together) and she sets like toffee. Four hits with Emberthorn crack her, and then she's soft for 4.6 s.
+1. She swipes, breathes fire in a slow sweep, and coughs up lava where you're about to be.
+2. *Below two-thirds:* she dives through the floor, follows you about underneath and comes up where you stop.
+3. *Below a third:* she comes up twice, and two bits of the floor go.
 
 **Old Barnacle.** A hermit crab the size of a house, wearing the temple's bell. The sword bounces off unless he's dizzy (`sim/depths.js`).
 1. He snips twice, heaves the bell up and slams it, and a ring goes out along the floor to roll through. While it's still ringing, ring it again with the sword or an acorn, and he's dizzy for 4.4 s.
@@ -643,7 +666,7 @@ He's sculpted in `models/souldier.mjs` and put together in `view/foes.js`. *The 
 6. Ring the bell at the drawbridge (C5) with the sling. Cross to Glass Beach (B5).
 7. **The Sunken Temple** (A6). Second Golden Hour.
 8. Cross to Sandwich (I6) and the desert. **The Hourglass** (K4). Third Golden Hour.
-9. Through the Slot (J4) to Little Scorching (I3). Clinker reforges Thorn as **Emberthorn**. **The Kettle** (J2). Fourth Golden Hour.
+9. Through the Slot (J4) to Little Scorching (I3). **The Kettle** (J2), for **Emberthorn** and the fourth Golden Hour. Clinker makes Hot Heels from the ember iron.
 10. Swim under Silver Falls (E3) and open the Mountain Gate (D3).
 11. Climb by Highwind Pass (D2) or the Rope Bridges (E2). Either way works.
 12. **The Windworks** (D1). Fifth Golden Hour. The Sundial wakes, and your sword becomes **Sunthorn**.
@@ -823,14 +846,14 @@ Plain files with no build step, like the other experiments, so it's published by
 
 ### The bigger valley: stronger enemies and two more dungeons
 
-*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. The Hourglass is built. The Kettle still needs its rooms and boss designing to the same detail as section 11.*
+*Agreed with Arthur on 24 December 2026: five dungeons, each with the theme of its country, and five Golden Hours. The Hourglass and the Kettle are built.*
 
 | Order | Country | Dungeon | Theme | Ordinary enemies' health | Sword by then |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Meadow, orchards | The Great Hive | Honey and wax | 4 to 10 | Wooden, 7 a combo |
 | 2 | Lagoon | The Sunken Temple | Water and tides | 8 to 16 | Thorn, 11 |
 | 3 | Desert | **The Hourglass** | Sand, mirrors and time: turn the glass over and the rooms fill or empty with sand | 12 to 20 | Thorn, 11 |
-| 4 | Volcano | **The Kettle** | Fire, forges and steam: water on lava makes a path for a few seconds | 16 to 26 | **New: Emberthorn, 4 / 4 / 6, spin 9, 14 a combo.** Clinker reforges Thorn in Little Scorching |
+| 4 | Volcano | **The Kettle** | Fire, forges and steam: water on lava makes a path for a few seconds | 16 to 26 | **New: Emberthorn, 4 / 4 / 6, spin 9, 14 a combo.** It's in the Kettle's forge, guarded by Sir Poker |
 | 5 | Snowy mountains | The Windworks | Wind and ice | 20 to 32 | Emberthorn, 14 |
 | End | The clouds | Cloudnest | Night | 24 to 40 | Sunthorn, 18 |
 

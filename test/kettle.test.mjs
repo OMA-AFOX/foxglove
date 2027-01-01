@@ -1,0 +1,50 @@
+// A computer player goes through the Kettle from the hearth to the fourth Golden Hour.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as J from '../sim/journey.js';
+import * as M from '../world/kettle.js';
+import { makeKettle } from '../sim/kettle.js';
+import { ticks, walker } from './walker.mjs';
+
+export const visitor = (o = {}) => walker(makeKettle, { gear: ['sling', 'thorn', 'goggles', 'boots'], dungeons: ['hive', 'temple', 'hourglass'], petals: 8, ...o });
+const springs = (kind, room) => M.SPRINGS.filter((q) => q[0] === kind && M.roomAt(q[1], q[2]) === room);
+/** Straight over the lava, putting water down in front of him as he goes */
+export function cross(p, x, z, near = 0.6) {
+  const { H, g } = p; for (let i = 0; i < 1800 && g.out <= 0; i++) { const s = g.s, d = Math.hypot(x - s.x, z - s.z); if (d < near) return true; const u = (x - s.x) / d, v = (z - s.z) / d, bad = (e) => e < d && H.R.lavaAt(s.x + u * e, s.z + v * e) && !H.R.pad(s.x + u * e, s.z + v * e); if (bad(0.35) || bad(0.6) || bad(0.85)) { if (g.coat?.kind !== 'water') return false; p.tail(x, z); } else p.slice({ x: u, z: v }); } return false;
+}
+/** Dips his tail without stopping to fight anybody he can't reach */
+const soak = (p, kind, [, x, z]) => { for (let i = 0; i < 4 && !(p.g.coat?.kind === kind && p.g.coat.n > 5); i++) { if (!p.go(x, z, 1.5, { brave: true })) return false; p.tail(x, z); } return p.g.coat?.kind === kind; };
+/** Dips at the nearest basin he can walk to, then crosses between two places */
+export const over = (p, room, from, to) => { const { g } = p, b = springs('water', room).filter((q) => p.route(q[1], q[2], 1.4)).sort((a, c) => Math.hypot(a[1] - g.s.x, a[2] - g.s.z) - Math.hypot(c[1] - g.s.x, c[2] - g.s.z))[0]; return !!b && soak(p, 'water', b) && p.go(...from, 0.5, { brave: true }) && cross(p, ...to); };
+export function finish(p, stop) {
+  const { H, g, me } = p, h = H.h, R = M.ROOMS, S = H.R, at = M.at, to = (k, x, z) => at(k, x, z);
+  p.steps([
+    ['into the drip tray', () => H.room === 'drip' && !p.foes().length, () => p.go(...to('drip', 6, 1)) && p.fight(), 'pass'], ['over the drip tray', () => g.s.x < R.drip.x - 4, () => over(p, 'drip', to('drip', 3, 0), to('drip', -5, 0)), 'pass'], ['the first key', () => H.boxes.key1.open, () => { if (g.s.x > R.drip.x) over(p, 'drip', to('drip', 3, 0), to('drip', -5, 0)); if (p.foes().length) p.fight(); p.take('key1'); }],
+    ['back over', () => g.s.x > R.drip.x + 2.4, () => over(p, 'drip', to('drip', -4.2, 0), to('drip', 4, 0)), 'pass'], ['the range door', () => H.door.key1.open, () => p.go(H.door.key1.x, H.door.key1.z, 1.9) && p.press()],
+    ['into the range', () => H.room === 'range' && !p.foes().length, () => p.go(...to('range', -5, 0)) && p.fight(), 'pass'], ['over the range', () => h.done.has('burners') || g.s.x > R.range.x + 7.2, () => over(p, 'range', to('range', 0.8, 2.4), to('range', 8.4, 2.4)), 'pass'],
+    ['the burners', () => h.done.has('burners'), () => { if (g.s.x < R.range.x + 7) over(p, 'range', to('range', 0.8, 2.4), to('range', 8.4, 2.4)); if (!soak(p, 'fire', springs('fire', 'range')[1])) return; const b = M.BURNERS; if (!p.go(b[3][0], b[3][1] + 1.2, 0.6, { brave: true })) return; p.tail(...b[3]); p.go(...to('range', 7.9, 0.6), 0.4, { brave: true }); for (const i of [0, 1, 2]) for (let n = 0; n < 2 && !(S.burners[i].left > 0) && g.coat; n++) p.shoot(...b[i]); }],
+    ['back from the range', () => H.door.burners.open && (g.s.x < R.range.x + 1.5), () => { p.wait(1); over(p, 'range', to('range', 7.9, 2.4), to('range', 0.6, 2.4)); }, 'pass'],
+    ['Sir Poker', () => h.done.has('forge'), () => { if (g.s.x > R.range.x + 2 && H.room === 'range') over(p, 'range', to('range', 7.9, 2.4), to('range', 0.6, 2.4)); if (p.go(R.forge.x, R.forge.z + 4, 0.8, { brave: true })) sir(p); }], ['Emberthorn', () => me.gear.has('ember'), () => p.take('ember')],
+    ['the cracked rock', () => H.door.rockspout.open, () => { const d = H.door.rockspout; if (p.go(d.x, d.z + 1.5, 0.5)) p.sword(d.x, d.z); }],
+    ['the spout', () => h.turned, () => { const Z = R.spout.z, X = R.spout.x; if (g.s.z > Z + 2) { if (!p.go(X, Z + 12, 1, { brave: true })) return; if (!over(p, 'spout', [X + 1, Z + 10.5], [X + 1, Z + 0.6])) return; } if (g.s.z > Z - 2.6) { p.fight(20); if (!over(p, 'spout', [X + 1, Z - 2], [X + 1, Z - 11.4])) return; } p.fight(30); p.go(...M.TAP, 1.5) && p.press(); p.wait(3); }],
+    ['the royal key', () => H.boxes.royal.open, () => p.take('royal')], ['the coal hole', () => H.door.rockcoal.open, () => { const d = H.door.rockcoal; if (p.go(d.x + 1.5, d.z, 0.5)) p.sword(d.x, d.z); }], ['the petal', () => H.boxes.petal.open, () => p.take('petal')], ['the ledge', () => H.boxes.ledge.open, () => p.take('ledge')],
+    ['the royal door', () => H.door.royal.open, () => p.go(H.door.royal.x, H.door.royal.z, 1.9) && p.press()], ['Mrs Scorch', () => h.won, () => scorch(p)], ['the new heart', () => H.boxes.heart.open, () => p.take('heart')], ['the hour', () => H.boxes.hour.open, () => p.take('hour')],
+  ], stop);
+}
+/** Both fights are the same idea: get wet, get near, swish, then hit it while it lasts. avoid(f, d) gives a way to roll when something's coming */
+function duel(p, boss, ready, avoid, secs, done) {
+  const { g } = p, end = p.log.t + secs; let cool = 0, sw = 0, path = null, plan = 0; while (!done() && p.log.t < end && g.out <= 0) {
+    const s = g.s, f = boss(), hits = {}; let push = { x: 0, z: 0 }; if (!f || f.st === 'phase') { p.slice(); continue; } cool -= 1 / 120; sw -= 1 / 120; plan -= 1 / 120; const dx = f.x - s.x, dz = f.z - s.z, d = Math.hypot(dx, dz) || 1, r = p.g.foes.length && f.k === 'scorch' ? 1.3 : 0.5;
+    const go = (x, z, near) => { if (Math.hypot(x - s.x, z - s.z) < near) return true; if (plan <= 0 || !path) { path = p.route(x, z, near); plan = 0.4; } while (path?.length > 1 && Math.hypot(path[0][0] - s.x, path[0][1] - s.z) < 0.45) path.shift(); if (path?.length) { const [a, b] = path[0], e = Math.hypot(a - s.x, b - s.z) || 1; push = { x: (a - s.x) / e, z: (b - s.z) / e }; } return false; };
+    const out = cool <= 0 && avoid(f, d, dx, dz); if (out) { push = out; hits.roll = true; cool = 0.62; }
+    else if (cool > 0.3) push = { x: 0, z: 0 }; else if (ready(f) === 'hit') { if (d > r + 1.5) go(f.x, f.z, r + 1.3); else { push = { x: dx / d * 0.2, z: dz / d * 0.2 }; if (sw <= 0) { hits.sword = true; sw = 0.26; } } }
+    else if (g.coat?.kind === 'water') { if (ready(f) === 'wet') { if (d > r + 2) go(f.x, f.z, r + 1.9); else { push = { x: dx / d * 0.2, z: dz / d * 0.2 }; if (sw <= 0) { hits.tail = true; sw = 0.45; } } } else if (d < 4) push = { x: -dx / d, z: -dz / d }; }
+    else { const b = springs('water', p.H.room).sort((a, c) => Math.hypot(a[1] - s.x, a[2] - s.z) - Math.hypot(c[1] - s.x, c[2] - s.z))[0]; if (b && go(b[1], b[2], 1.4) && sw <= 0) { hits.tail = true; sw = 0.45; } }
+    p.slice(push, hits); }
+}
+export const sir = (p) => duel(p, () => p.g.foes.find((f) => f.k === 'poker'), (f) => (f.hot ? 'wet' : 'hit'), (f, d, dx, dz) => ((f.st === 'aim' && f.t > 0.5 && d < 7) || (f.st === 'thrust' && d < 3) ? { x: -dz / d, z: dx / d } : f.st === 'twirl' && f.t > 0.3 && f.t < 0.9 && d < 3.2 ? { x: -dx / d, z: -dz / d } : null), 160, () => p.H.h.done.has('forge'));
+export const scorch = (p, secs = 420) => { const L = M.ROOMS.lid, { g } = p; if (!p.go(L.x, L.z + 9, 1, { brave: true })) return; p.wait(0.3); duel(p, () => p.H.boss(), (f) => (['stone', 'bare'].includes(f.st) ? 'hit' : ['walk', 'rest2', 'cough', 'aim'].includes(f.st) ? 'wet' : ''), (f, d, dx, dz) => { const s = g.s, b = (g.blobs ?? []).find((q) => q.t < 0.45 && Math.hypot(q.x - s.x, q.z - s.z) < 1.5); const safe = (v) => (p.H.gap(s.x + v.x * 3, s.z + v.z * 3) > 0.3 && M.inRoom('lid', s.x + v.x * 3, s.z + v.z * 3) < -0.3 ? v : { x: -v.x, z: -v.z }); if (b) return safe({ x: -dz / d, z: dx / d }); if (f.st === 'swipe' && f.t > 0.35 && f.t < 0.72 && d < 4) return safe({ x: -dx / d, z: -dz / d }); if (f.st === 'rumble' && f.t > 0.25 && d < 3) return safe(d > 0.3 ? { x: -dx / d, z: -dz / d } : { x: 1, z: 0 }); if (f.st === 'breath' && d < 9.5) { const off = Math.atan2(Math.sin(Math.atan2(-dz, -dx) - f.face), Math.cos(Math.atan2(-dz, -dx) - f.face)) * -f.side; if (off > 0 && off < 0.5) { const a = f.face + f.side * 1.57; return { x: Math.cos(a), z: Math.sin(a) }; } } return null; }, secs, () => p.H.h.won); };
+if (!process.env.QUIET) {
+test('the Kettle can be finished from start to end, and nobody needs luck', { timeout: 900000 }, () => { for (const [seed, gear] of [[91, ['sling', 'thorn', 'goggles', 'boots']], [7, ['sling', 'thorn', 'goggles', 'boots', 'springs']], [4242, ['sling', 'thorn', 'goggles', 'boots', 'springs', 'whet', 'brush', 'heels']]]) { const p = visitor({ seed, gear }); finish(p); if (process.env.TELL) console.log(`${seed}: ${(p.log.t / 60).toFixed(1)} min, lost ${p.log.lost} halves of ${p.g.full}, down ${p.log.downs}`, JSON.stringify(p.log.rooms), p.log.marks.join(' | ')); assert.ok(p.H.h.won && p.H.h.chests.has('hour') && p.me.gear.has('ember')); assert.equal(J.hearts(p.me), 10); } });
+test('a roll isn’t enough to get over any of the lava', () => { for (const gear of [['sling', 'thorn'], ['sling', 'thorn', 'springs']]) for (const P of M.PITS.filter((q) => q.sort === 'a')) for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const early of [0.2, 0.5, 0.9, 1.4]) { const p = visitor({ gear, immortal: true }), { g, H } = p, across = u ? P[2] : P[3], x = P[0] - u * (across + early + 0.5), z = P[1] - v * (across + early + 0.5); if (M.hall(x, z) > -0.4 || (u && P[3] > 8) || M.hall(x + u * (2 * across + 2), z + v * (2 * across + 2)) > -0.3) continue; H.h.done.add(M.roomAt(x, z)); Object.assign(g.s, { x, z, sure: [x, z], safe: [x, z, 0] }); for (let i = 0; i < 150; i++) p.slice({ x: u, z: v }, { roll: i === Math.round((early / 6) * 120) || i === 70 }); const along = (g.s.x - P[0]) * u + (g.s.z - P[1]) * v; assert.ok(along < across, `rolled over the lava in ${M.roomAt(P[0], P[1])}`); } });
+}
